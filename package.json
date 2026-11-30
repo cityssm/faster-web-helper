@@ -33,7 +33,7 @@
   },
   "overrides": {
     "cypress-axe": {
-      "cypress": "16.2.0"
+      "cypress": "16.4.0"
     }
   },
   "dependencies": {
@@ -82,7 +82,7 @@
     "@types/node-windows": "^0.1.6",
     "@types/papaparse": "^5.5.2",
     "@types/session-file-store": "^1.2.6",
-    "cypress": "^16.2.0",
+    "cypress": "^16.4.0",
     "cypress-axe": "^1.7.0",
     "eslint-config-cityssm": "^58.0.0",
     "nodemon": "^3.1.14",
