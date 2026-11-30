@@ -1,4 +1,4 @@
-import { DatabaseSync as sqlite } from 'node:sqlite'
+import { DatabaseSync } from 'node:sqlite'
 
 import { databasePath } from '../helpers/database.helpers.js'
 import { getWorkOrderTypeFromWorkOrderNumber } from '../helpers/workOrders.helpers.js'
@@ -21,7 +21,7 @@ export function updateScannerRecord(
   recordForm: UpdateScannerRecordForm,
   updateUser: FasterWebHelperSessionUser
 ): boolean {
-  const database = new sqlite(databasePath)
+  const database = new DatabaseSync(databasePath)
 
   const workOrderType =
     recordForm.workOrderType ??

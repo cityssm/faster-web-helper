@@ -1,5 +1,5 @@
 import { dateIntegerToString, dateStringToInteger, timeIntegerToString } from '@cityssm/utils-datetime';
-import { DatabaseSync as sqlite } from 'node:sqlite';
+import { DatabaseSync } from 'node:sqlite';
 import { databasePath } from '../helpers/database.helpers.js';
 const defaultOptions = {
     limit: -1
@@ -110,7 +110,7 @@ export default function getScannerRecords(filters, userOptions = {}, connectedDa
      * Do Query
      */
     const database = connectedDatabase ??
-        new sqlite(databasePath, {
+        new DatabaseSync(databasePath, {
             readOnly: true
         });
     database.function('userFunction_dateIntegerToString', dateIntegerToString);

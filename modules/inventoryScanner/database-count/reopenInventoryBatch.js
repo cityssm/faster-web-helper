@@ -1,4 +1,4 @@
-import { DatabaseSync as sqlite } from 'node:sqlite';
+import { DatabaseSync } from 'node:sqlite';
 import { databasePath } from '../helpers/database.helpers.js';
 import { getOpenedInventoryBatch } from './getInventoryBatch.js';
 export default function reopenInventoryBatch(batchId, user) {
@@ -9,7 +9,7 @@ export default function reopenInventoryBatch(batchId, user) {
             message: 'Another inventory batch is already open.'
         };
     }
-    const database = new sqlite(databasePath);
+    const database = new DatabaseSync(databasePath);
     const result = database
         .prepare(`update InventoryBatches
         set closeDate = null,

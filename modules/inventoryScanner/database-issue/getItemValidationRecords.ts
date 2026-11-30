@@ -1,4 +1,4 @@
-import { DatabaseSync as sqlite } from 'node:sqlite'
+import { DatabaseSync } from 'node:sqlite'
 
 import { databasePath } from '../helpers/database.helpers.js'
 import type { ItemValidationRecord } from '../types.js'
@@ -6,7 +6,7 @@ import type { ItemValidationRecord } from '../types.js'
 export default function getItemValidationRecords(
   itemNumberPrefix?: string
 ): ItemValidationRecord[] {
-  const database = new sqlite(databasePath, {
+  const database = new DatabaseSync(databasePath, {
     readOnly: true
   })
 
@@ -36,11 +36,11 @@ export default function getItemValidationRecords(
 export function getItemValidationRecordsByItemNumber(
   itemNumber: string,
   itemNumberPrefix: string,
-  connectedDatabase?: sqlite
+  connectedDatabase?: DatabaseSync
 ): ItemValidationRecord[] {
   const database =
     connectedDatabase ??
-    new sqlite(databasePath, {
+    new DatabaseSync(databasePath, {
       readOnly: true
     })
 

@@ -1,6 +1,6 @@
 import { FasterUnofficialAPI } from '@cityssm/faster-unofficial-api';
 import { ScheduledTask } from '@cityssm/scheduled-task';
-import { DatabaseSync as sqlite } from 'node:sqlite';
+import { DatabaseSync } from 'node:sqlite';
 import camelCase from 'camelcase';
 import Debug from 'debug';
 import { DEBUG_NAMESPACE } from '../../../../debug.config.js';
@@ -30,7 +30,7 @@ async function refreshFasterInventory() {
      * Update the database
      */
     debug(`Updating cached ${fasterInventoryResponse.length} FASTER storerooms...`);
-    const database = new sqlite(databasePath, {
+    const database = new DatabaseSync(databasePath, {
         timeout: timeoutMillis
     });
     const rightNowMillis = Date.now();

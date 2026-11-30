@@ -1,6 +1,6 @@
 import { ScheduledTask } from '@cityssm/scheduled-task'
 import { WorkTechAPI } from '@cityssm/worktech-api'
-import { DatabaseSync as sqlite } from 'node:sqlite'
+import { DatabaseSync } from 'node:sqlite'
 import camelCase from 'camelcase'
 import Debug from 'debug'
 
@@ -37,7 +37,7 @@ async function refreshWorktechEquipment(): Promise<void> {
     return
   }
 
-  const database = new sqlite(databasePath, {
+  const database = new DatabaseSync(databasePath, {
     timeout: timeoutMillis
   })
 

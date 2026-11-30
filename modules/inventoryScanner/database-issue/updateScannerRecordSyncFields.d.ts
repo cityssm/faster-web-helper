@@ -1,4 +1,4 @@
-import { DatabaseSync as sqlite } from 'node:sqlite';
+import { DatabaseSync } from 'node:sqlite';
 import type { WorkOrderType } from '../types.js';
 export interface UpdateScannerRecordSyncFieldsForm {
     recordId: number;
@@ -7,4 +7,4 @@ export interface UpdateScannerRecordSyncFieldsForm {
     syncedRecordId?: string;
     message?: string;
 }
-export declare function updateScannerRecordSyncFields(recordForm: UpdateScannerRecordSyncFieldsForm, connectedDatabase?: sqlite): boolean;
+export declare function updateScannerRecordSyncFields(recordForm: UpdateScannerRecordSyncFieldsForm, connectedDatabase?: DatabaseSync): boolean;

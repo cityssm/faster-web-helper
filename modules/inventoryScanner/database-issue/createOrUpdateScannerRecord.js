@@ -1,5 +1,5 @@
 import { dateStringToInteger, dateToInteger, dateToTimeInteger, timeStringToInteger } from '@cityssm/utils-datetime';
-import { DatabaseSync as sqlite } from 'node:sqlite';
+import { DatabaseSync } from 'node:sqlite';
 import { getConfigProperty } from '../../../helpers/config.helpers.js';
 import { databasePath } from '../helpers/database.helpers.js';
 import { scannerKeyToUserName } from '../helpers/scanner.helpers.js';
@@ -10,7 +10,7 @@ const secondarySyncIsEnabled = getConfigProperty('modules.inventoryScanner.faste
 // eslint-disable-next-line complexity
 export default function createOrUpdateScannerRecord(scannerRecord) {
     const rightNow = new Date();
-    const database = new sqlite(databasePath);
+    const database = new DatabaseSync(databasePath);
     const itemNumber = scannerRecord.itemType === 'stock'
         ? scannerRecord.itemNumber
         : scannerRecord.itemNumberSuffix;

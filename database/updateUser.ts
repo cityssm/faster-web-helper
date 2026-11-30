@@ -1,4 +1,4 @@
-import { DatabaseSync as sqlite } from 'node:sqlite'
+import { DatabaseSync } from 'node:sqlite'
 
 import { userSettingNames } from '../helpers/userSettings.helpers.js'
 
@@ -17,7 +17,7 @@ export default function updateUser(
 ): boolean {
   const rightNow = Date.now()
 
-  const database = new sqlite(databasePath)
+  const database = new DatabaseSync(databasePath)
 
   database
     .prepare(

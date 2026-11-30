@@ -3,7 +3,7 @@ import {
   dateToInteger,
   timeIntegerToString
 } from '@cityssm/utils-datetime'
-import { DatabaseSync as sqlite } from 'node:sqlite'
+import { DatabaseSync } from 'node:sqlite'
 
 import { databasePath } from '../helpers/database.helpers.js'
 import type { InventoryBatch } from '../types.js'
@@ -53,7 +53,7 @@ function _getInventoryBatches(
 
     order by b.openDate desc, b.openTime desc, b.batchId desc`
 
-  const database = new sqlite(databasePath, {
+  const database = new DatabaseSync(databasePath, {
     readOnly: true
   })
 

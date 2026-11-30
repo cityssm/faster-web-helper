@@ -1,7 +1,7 @@
-import { DatabaseSync as sqlite } from 'node:sqlite';
+import { DatabaseSync } from 'node:sqlite';
 import { databasePath } from '../helpers/database.helpers.js';
 export default function getWorkOrderValidationJsonData(workOrderNumber, workOrderType, repairId) {
-    const database = new sqlite(databasePath, {
+    const database = new DatabaseSync(databasePath, {
         readOnly: true
     });
     const sqlParameters = [workOrderNumber, workOrderType];

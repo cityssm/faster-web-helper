@@ -1,11 +1,11 @@
-import { DatabaseSync as sqlite } from 'node:sqlite'
+import { DatabaseSync } from 'node:sqlite'
 
 import type { WorktechEquipmentIntegrityRecord } from '../types.js'
 
 import { databasePath } from './helpers.database.js'
 
 export default function getWorktechEquipmentIntegrityRecords(): WorktechEquipmentIntegrityRecord[] {
-  const database = new sqlite(databasePath, {
+  const database = new DatabaseSync(databasePath, {
     readOnly: true
   })
 

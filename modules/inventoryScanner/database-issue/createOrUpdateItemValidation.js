@@ -1,8 +1,8 @@
-import { DatabaseSync as sqlite } from 'node:sqlite';
+import { DatabaseSync } from 'node:sqlite';
 import { databasePath } from '../helpers/database.helpers.js';
 import getItemValidation from './getItemValidation.js';
 export default function createOrUpdateItemValidation(validationRecord, timeMillis) {
-    const database = new sqlite(databasePath);
+    const database = new DatabaseSync(databasePath);
     const databaseRecord = getItemValidation(validationRecord.itemStoreroom, validationRecord.itemNumber, true, database);
     if (databaseRecord === undefined) {
         database

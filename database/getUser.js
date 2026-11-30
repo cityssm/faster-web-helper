@@ -1,8 +1,8 @@
-import { DatabaseSync as sqlite } from 'node:sqlite';
+import { DatabaseSync } from 'node:sqlite';
 import { getUserSettings } from './getUserSettings.js';
 import { databasePath } from './helpers.userDatabase.js';
 function getUserByField(userDataField, userDataValue) {
-    const database = new sqlite(databasePath, {
+    const database = new DatabaseSync(databasePath, {
         readOnly: true
     });
     const user = database

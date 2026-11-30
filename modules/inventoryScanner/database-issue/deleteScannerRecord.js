@@ -1,8 +1,8 @@
-import { DatabaseSync as sqlite } from 'node:sqlite';
+import { DatabaseSync } from 'node:sqlite';
 import { databasePath } from '../helpers/database.helpers.js';
 import { scannerKeyToUserName } from '../helpers/scanner.helpers.js';
 export default function deleteScannerRecord(recordId, deleteUser, scannerKey) {
-    const database = new sqlite(databasePath);
+    const database = new DatabaseSync(databasePath);
     let userName = '';
     if (deleteUser !== undefined) {
         userName = deleteUser.userName;

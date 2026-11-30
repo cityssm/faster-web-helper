@@ -1,4 +1,4 @@
-import { DatabaseSync as sqlite } from 'node:sqlite'
+import { DatabaseSync } from 'node:sqlite'
 import Debug from 'debug'
 
 import { DEBUG_NAMESPACE } from '../debug.config.js'
@@ -31,7 +31,7 @@ const createStatements = [
 export function initializeUserDatabase(): boolean {
   let success = false
 
-  const database = new sqlite(databasePath)
+  const database = new DatabaseSync(databasePath)
 
   const row = database
     .prepare(

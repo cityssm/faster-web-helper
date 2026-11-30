@@ -1,5 +1,5 @@
 import { dateIntegerToString, dateToInteger, dateToTimeInteger, timeIntegerToString } from '@cityssm/utils-datetime';
-import { DatabaseSync as sqlite } from 'node:sqlite';
+import { DatabaseSync } from 'node:sqlite';
 import { databasePath } from '../helpers/database.helpers.js';
 import { getInventoryBatchItems } from './getInventoryBatchItems.js';
 function _getInventoryBatch(filters, includeBatchItems = false, connectedDatabase) {
@@ -34,7 +34,7 @@ function _getInventoryBatch(filters, includeBatchItems = false, connectedDatabas
         sqlParameters.push(filters.batchId);
     }
     const database = connectedDatabase ??
-        new sqlite(databasePath, {
+        new DatabaseSync(databasePath, {
             readOnly: true
         });
     database.function('userFunction_dateIntegerToString', dateIntegerToString);
@@ -60,7 +60,7 @@ export default function getInventoryBatch(batchId, batchItemFilters = {}) {
     }, true);
 }
 export function getOpenedInventoryBatch(includeBatchItems = false, createIfNotExists = false, user) {
-    const database = new sqlite(databasePath);
+    const database = new DatabaseSync(databasePath);
     let openBatch = _getInventoryBatch({ isOpened: true }, includeBatchItems, database);
     if (openBatch === undefined && createIfNotExists) {
         const rightNow = new Date();

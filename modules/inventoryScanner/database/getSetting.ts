@@ -1,11 +1,11 @@
-import { DatabaseSync as sqlite } from 'node:sqlite'
+import { DatabaseSync } from 'node:sqlite'
 
 import { type SettingName, databasePath } from '../helpers/database.helpers.js'
 
 export default function getSetting(
   settingName: SettingName
 ): string | null | undefined {
-  const database = new sqlite(databasePath, {
+  const database = new DatabaseSync(databasePath, {
     readOnly: true
   })
 
@@ -31,7 +31,7 @@ interface SettingValues {
 export function getSettingValues(
   settingName: SettingName
 ): SettingValues | undefined {
-  const database = new sqlite(databasePath, {
+  const database = new DatabaseSync(databasePath, {
     readOnly: true
   })
 

@@ -1,10 +1,10 @@
-import type { DatabaseSync as sqlite } from 'node:sqlite'
+import type { DatabaseSync } from 'node:sqlite'
 
 import type { IntegrityFasterAsset } from '../types.js'
 
 export function createOrUpdateFasterAsset(
   fasterAsset: IntegrityFasterAsset,
-  connectedDatabase: sqlite
+  connectedDatabase: DatabaseSync
 ): boolean {
   const sql = `insert or replace into FasterAssets (
       assetNumber, organization,

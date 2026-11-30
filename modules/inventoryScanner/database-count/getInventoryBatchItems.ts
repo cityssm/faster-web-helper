@@ -2,7 +2,7 @@ import {
   dateIntegerToString,
   timeIntegerToString
 } from '@cityssm/utils-datetime'
-import { DatabaseSync as sqlite } from 'node:sqlite'
+import { DatabaseSync } from 'node:sqlite'
 
 import { databasePath } from '../helpers/database.helpers.js'
 import type { InventoryBatchItem } from '../types.js'
@@ -16,11 +16,11 @@ export interface GetInventoryBatchItemsFilters {
 export function getInventoryBatchItems(
   batchId: number | string,
   filters: GetInventoryBatchItemsFilters = {},
-  connectedDatabase?: sqlite
+  connectedDatabase?: DatabaseSync
 ): InventoryBatchItem[] {
   const database =
     connectedDatabase ??
-    new sqlite(databasePath, {
+    new DatabaseSync(databasePath, {
       readOnly: true
     })
 

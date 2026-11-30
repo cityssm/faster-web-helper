@@ -1,4 +1,4 @@
-import { DatabaseSync as sqlite } from 'node:sqlite'
+import { DatabaseSync } from 'node:sqlite'
 
 import { databasePath } from '../helpers/database.helpers.js'
 import type { WorkOrderType, WorkOrderValidationRecord } from '../types.js'
@@ -7,7 +7,7 @@ export default function getWorkOrderValidationRecords(
   workOrderNumber: string,
   workOrderType: WorkOrderType
 ): WorkOrderValidationRecord[] {
-  const database = new sqlite(databasePath, {
+  const database = new DatabaseSync(databasePath, {
     readOnly: true
   })
 

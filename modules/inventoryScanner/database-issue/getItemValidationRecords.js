@@ -1,7 +1,7 @@
-import { DatabaseSync as sqlite } from 'node:sqlite';
+import { DatabaseSync } from 'node:sqlite';
 import { databasePath } from '../helpers/database.helpers.js';
 export default function getItemValidationRecords(itemNumberPrefix) {
-    const database = new sqlite(databasePath, {
+    const database = new DatabaseSync(databasePath, {
         readOnly: true
     });
     let sql = `select itemStoreroom, itemNumberPrefix, itemNumber,
@@ -22,7 +22,7 @@ export default function getItemValidationRecords(itemNumberPrefix) {
 }
 export function getItemValidationRecordsByItemNumber(itemNumber, itemNumberPrefix, connectedDatabase) {
     const database = connectedDatabase ??
-        new sqlite(databasePath, {
+        new DatabaseSync(databasePath, {
             readOnly: true
         });
     const result = database

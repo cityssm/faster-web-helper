@@ -1,6 +1,6 @@
 import { ScheduledTask } from '@cityssm/scheduled-task'
 import { DecodeVinValues } from '@shaggytools/nhtsa-api-wrapper'
-import { DatabaseSync as sqlite } from 'node:sqlite'
+import { DatabaseSync } from 'node:sqlite'
 import camelcase from 'camelcase'
 import Debug from 'debug'
 
@@ -44,7 +44,7 @@ async function refreshNhtsaVehicles(): Promise<void> {
 
   const database =
     vinNumbersToCheck.length > 0
-      ? new sqlite(databasePath, {
+      ? new DatabaseSync(databasePath, {
           timeout: timeoutMillis
         })
       : undefined
@@ -73,7 +73,7 @@ async function refreshNhtsaVehicles(): Promise<void> {
 
         recordUpdate_timeMillis: Date.now()
       },
-      database as sqlite
+      database as DatabaseSync
     )
   }
 

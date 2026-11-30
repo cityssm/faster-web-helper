@@ -1,4 +1,4 @@
-import { DatabaseSync as sqlite } from 'node:sqlite'
+import { DatabaseSync } from 'node:sqlite'
 
 import { databasePath } from '../helpers/database.helpers.js'
 import type { WorkOrderType } from '../types.js'
@@ -6,7 +6,7 @@ import type { WorkOrderType } from '../types.js'
 export default function getMaxWorkOrderValidationRecordUpdateMillis(
   workOrderType?: WorkOrderType
 ): number {
-  const database = new sqlite(databasePath, {
+  const database = new DatabaseSync(databasePath, {
     readOnly: true
   })
 

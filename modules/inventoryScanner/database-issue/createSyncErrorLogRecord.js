@@ -1,8 +1,8 @@
 import { dateToInteger, dateToTimeInteger } from '@cityssm/utils-datetime';
-import { DatabaseSync as sqlite } from 'node:sqlite';
+import { DatabaseSync } from 'node:sqlite';
 import { databasePath } from '../helpers/database.helpers.js';
 export default function createSyncErrorLogRecord(syncLogError, connectedDatabase) {
-    const database = connectedDatabase ?? new sqlite(databasePath);
+    const database = connectedDatabase ?? new DatabaseSync(databasePath);
     database
         .prepare(`insert into InventoryScannerSyncErrorLog (
           workOrderType, logId, logDate, logTime, logMessage,

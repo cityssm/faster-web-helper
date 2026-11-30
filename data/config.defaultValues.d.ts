@@ -5,9 +5,6 @@ import type { config as MSSQLConfig } from 'mssql';
 import type { ConfigFileSuffixXlsx, ConfigScheduledFtpReport } from '../types/config.helperTypes.js';
 import type { ConfigFasterWeb } from '../types/config.types.js';
 export declare const configDefaultValues: {
-    'modules.tempFolderCleanup.isEnabled': boolean;
-    'modules.tempFolderCleanup.maxAgeDays': number;
-    'modules.tempFolderCleanup.schedule': nodeSchedule.Spec;
     'modules.integrityChecker.isEnabled': boolean;
     'modules.integrityChecker.fasterAssets.isEnabled': boolean;
     'modules.integrityChecker.nhtsaVehicles.isEnabled': boolean;
@@ -17,7 +14,7 @@ export declare const configDefaultValues: {
     'modules.integrityChecker.fasterItems.storerooms': string[];
     'modules.integrityChecker.fasterItems.validation.source': string;
     'modules.integrityChecker.fasterItems.validation.gpLocationCodesToFasterStorerooms': Record<string, string>;
-    'modules.integrityChecker.fasterItems.validation.gpItemFilter': ((item: import("@cityssm/dynamics-gp").GPItemWithQuantity) => boolean) | undefined;
+    'modules.integrityChecker.fasterItems.validation.gpItemFilter': ((item: ActiveDirectoryAuthenticatorConfiguration) => boolean) | undefined;
     'modules.integrityChecker.fasterItems.validation.updateFaster': boolean;
     'modules.integrityChecker.fasterItems.validation.createInvoiceDefaults': import("../modules/integrityChecker/config/types.js").ConfigIntegrityCheckerItemValidationDynamicsGPCreateInvoiceDefaults | undefined;
     'modules.integrityChecker.fasterVendors.isEnabled': boolean;
@@ -38,7 +35,7 @@ export declare const configDefaultValues: {
     'modules.inventoryScanner.workOrders.fasterRegex': RegExp;
     'modules.inventoryScanner.workOrders.acceptWorkTech': boolean;
     'modules.inventoryScanner.workOrders.workTechRegex': RegExp;
-    'modules.inventoryScanner.workOrders.validationSources': Array<"fasterApi" | "worktech">;
+    'modules.inventoryScanner.workOrders.validationSources': Array<'fasterApi' | 'worktech'>;
     'modules.inventoryScanner.items.acceptNotValidated': boolean;
     'modules.inventoryScanner.items.itemNumberRegex': RegExp | undefined;
     'modules.inventoryScanner.items.placeholder': string;
@@ -55,17 +52,17 @@ export declare const configDefaultValues: {
     'webServer.httpPort': number;
     'webServer.urlPrefix': string;
     'webServer.session.cookieName': string;
-    'webServer.session.maxAgeMillis': number;
+    'webServer.session.maxAgeMillis': any;
     'webServer.session.secret': string;
     'login.authentication': {
         config: ActiveDirectoryAuthenticatorConfiguration;
-        type: "activeDirectory";
+        type: 'activeDirectory';
     } | {
         config: ADWebAuthAuthenticatorConfiguration;
-        type: "adWebAuth";
+        type: 'adWebAuth';
     } | {
         config: PlainTextAuthenticatorConfiguration;
-        type: "plainText";
+        type: 'plainText';
     } | undefined;
     'login.domain': string;
     fasterWeb: ConfigFasterWeb;
@@ -77,4 +74,7 @@ export declare const configDefaultValues: {
     'modules.autocomplete.runOnStartup': boolean;
     'modules.autocomplete.reports.w114': ConfigScheduledFtpReport<ConfigFileSuffixXlsx> | undefined;
     'modules.autocomplete.reports.w200': ConfigScheduledFtpReport<ConfigFileSuffixXlsx> | undefined;
+    'modules.tempFolderCleanup.isEnabled': boolean;
+    'modules.tempFolderCleanup.maxAgeDays': number;
+    'modules.tempFolderCleanup.schedule': nodeSchedule.Spec;
 };

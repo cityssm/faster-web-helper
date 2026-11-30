@@ -1,7 +1,7 @@
 import { extractInventoryImportErrors } from '@cityssm/faster-report-parser/advanced';
 import { FasterUnofficialAPI } from '@cityssm/faster-unofficial-api';
 import { ScheduledTask } from '@cityssm/scheduled-task';
-import { DatabaseSync as sqlite } from 'node:sqlite';
+import { DatabaseSync } from 'node:sqlite';
 import camelcase from 'camelcase';
 import Debug from 'debug';
 import { DEBUG_NAMESPACE } from '../../../debug.config.js';
@@ -42,7 +42,7 @@ async function downloadFasterMessageLog() {
     /*
      * Get the last recorded log id
      */
-    const database = new sqlite(databasePath);
+    const database = new DatabaseSync(databasePath);
     const latestLogEntry = getLatestSyncErrorLog('faster', database);
     const lastRecordedLogId = latestLogEntry === undefined ? 0 : Number.parseInt(latestLogEntry.logId, 10);
     /*

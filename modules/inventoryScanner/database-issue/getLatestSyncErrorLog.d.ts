@@ -1,3 +1,3 @@
-import { DatabaseSync as sqlite } from 'node:sqlite';
+import { DatabaseSync } from 'node:sqlite';
 import type { InventoryScannerSyncErrorLogRecord, WorkOrderType } from '../types.js';
-export default function getLatestSyncErrorLog(workOrderType: WorkOrderType, connectedDatabase?: sqlite): InventoryScannerSyncErrorLogRecord | undefined;
+export default function getLatestSyncErrorLog(workOrderType: WorkOrderType, connectedDatabase?: DatabaseSync): InventoryScannerSyncErrorLogRecord | undefined;

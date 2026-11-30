@@ -1,4 +1,4 @@
-import { DatabaseSync as sqlite } from 'node:sqlite'
+import { DatabaseSync } from 'node:sqlite'
 
 import { databasePath } from '../helpers/database.helpers.js'
 
@@ -10,7 +10,7 @@ export function updateScannerRecordField(
   fieldValue: number | string,
   updateUserName: string
 ): boolean {
-  const database = new sqlite(databasePath)
+  const database = new DatabaseSync(databasePath)
 
   const result = database
     .prepare(

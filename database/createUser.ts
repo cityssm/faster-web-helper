@@ -1,4 +1,4 @@
-import { DatabaseSync as sqlite } from 'node:sqlite'
+import { DatabaseSync } from 'node:sqlite'
 
 import { generateKeyGuid } from '../helpers/users.helpers.js'
 
@@ -9,7 +9,7 @@ export default function createUser(
 ): boolean {
   const rightNow = Date.now()
 
-  const database = new sqlite(databasePath)
+  const database = new DatabaseSync(databasePath)
 
   const userRecord = database
     .prepare(

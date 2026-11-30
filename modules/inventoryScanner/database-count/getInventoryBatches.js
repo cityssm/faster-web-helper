@@ -1,5 +1,5 @@
 import { dateIntegerToString, dateToInteger, timeIntegerToString } from '@cityssm/utils-datetime';
-import { DatabaseSync as sqlite } from 'node:sqlite';
+import { DatabaseSync } from 'node:sqlite';
 import { databasePath } from '../helpers/database.helpers.js';
 function _getInventoryBatches(filters) {
     const sql = `select b.batchId,
@@ -39,7 +39,7 @@ function _getInventoryBatches(filters) {
       b.recordUpdate_userName, b.recordUpdate_timeMillis
 
     order by b.openDate desc, b.openTime desc, b.batchId desc`;
-    const database = new sqlite(databasePath, {
+    const database = new DatabaseSync(databasePath, {
         readOnly: true
     });
     database.function('userFunction_dateIntegerToString', dateIntegerToString);

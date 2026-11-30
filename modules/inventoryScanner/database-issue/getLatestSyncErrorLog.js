@@ -1,8 +1,8 @@
 import { dateIntegerToString, timeIntegerToString } from '@cityssm/utils-datetime';
-import { DatabaseSync as sqlite } from 'node:sqlite';
+import { DatabaseSync } from 'node:sqlite';
 import { databasePath } from '../helpers/database.helpers.js';
 export default function getLatestSyncErrorLog(workOrderType, connectedDatabase) {
-    const database = connectedDatabase ?? new sqlite(databasePath);
+    const database = connectedDatabase ?? new DatabaseSync(databasePath);
     database.function('userFunction_dateIntegerToString', dateIntegerToString);
     database.function('userFunction_timeIntegerToString', timeIntegerToString);
     const row = database.prepare(`select recordId, workOrderType,

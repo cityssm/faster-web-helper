@@ -1,9 +1,9 @@
-import { DatabaseSync as sqlite } from 'node:sqlite';
+import { DatabaseSync } from 'node:sqlite';
 import { generateKeyGuid } from '../helpers/users.helpers.js';
 import { databasePath } from './helpers.userDatabase.js';
 export default function createUser(user) {
     const rightNow = Date.now();
-    const database = new sqlite(databasePath);
+    const database = new DatabaseSync(databasePath);
     const userRecord = database
         .prepare(`select recordDelete_timeMillis
         from Users

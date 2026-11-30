@@ -4,7 +4,7 @@ import {
   dateToTimeInteger,
   timeIntegerToString
 } from '@cityssm/utils-datetime'
-import { DatabaseSync as sqlite } from 'node:sqlite'
+import { DatabaseSync } from 'node:sqlite'
 
 import { databasePath } from '../helpers/database.helpers.js'
 import type { InventoryBatch } from '../types.js'
@@ -20,7 +20,7 @@ function _getInventoryBatch(
     isOpened?: boolean
   },
   includeBatchItems = false,
-  connectedDatabase?: sqlite
+  connectedDatabase?: DatabaseSync
 ): InventoryBatch | undefined {
   const sqlParameters: unknown[] = []
 
@@ -58,7 +58,7 @@ function _getInventoryBatch(
 
   const database =
     connectedDatabase ??
-    new sqlite(databasePath, {
+    new DatabaseSync(databasePath, {
       readOnly: true
     })
 
@@ -100,7 +100,7 @@ export function getOpenedInventoryBatch(
   createIfNotExists = false,
   user?: FasterWebHelperSessionUser
 ): InventoryBatch | undefined {
-  const database = new sqlite(databasePath)
+  const database = new DatabaseSync(databasePath)
 
   let openBatch = _getInventoryBatch(
     { isOpened: true },

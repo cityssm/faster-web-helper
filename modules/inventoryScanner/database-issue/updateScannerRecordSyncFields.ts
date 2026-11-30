@@ -1,4 +1,4 @@
-import { DatabaseSync as sqlite } from 'node:sqlite'
+import { DatabaseSync } from 'node:sqlite'
 
 import { databasePath } from '../helpers/database.helpers.js'
 import type { WorkOrderType } from '../types.js'
@@ -13,9 +13,9 @@ export interface UpdateScannerRecordSyncFieldsForm {
 
 export function updateScannerRecordSyncFields(
   recordForm: UpdateScannerRecordSyncFieldsForm,
-  connectedDatabase?: sqlite
+  connectedDatabase?: DatabaseSync
 ): boolean {
-  const database = connectedDatabase ?? new sqlite(databasePath)
+  const database = connectedDatabase ?? new DatabaseSync(databasePath)
 
   let result = database
     .prepare(
