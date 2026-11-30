@@ -1,5 +1,5 @@
 import { dateIntegerToString, dateToInteger, dateToTimeInteger, timeIntegerToString } from '@cityssm/utils-datetime';
-import sqlite from 'better-sqlite3';
+import { DatabaseSync } from 'node:sqlite';
 import { databasePath } from '../helpers/database.helpers.js';
 import { getInventoryBatchItems } from './getInventoryBatchItems.js';
 function _getInventoryBatch(filters, includeBatchItems = false, connectedDatabase) {
@@ -34,13 +34,12 @@ function _getInventoryBatch(filters, includeBatchItems = false, connectedDatabas
         sqlParameters.push(filters.batchId);
     }
     const database = connectedDatabase ??
-        sqlite(databasePath, {
-            readonly: true
+        new DatabaseSync(databasePath, {
+            readOnly: true
         });
-    const result = database
-        .function('userFunction_dateIntegerToString', dateIntegerToString)
-        .function('userFunction_timeIntegerToString', timeIntegerToString)
-        .prepare(sql)
+    database.function('userFunction_dateIntegerToString', dateIntegerToString);
+    database.function('userFunction_timeIntegerToString', timeIntegerToString);
+    const result = database.prepare(sql)
         .get(...sqlParameters);
     if (result !== undefined && includeBatchItems) {
         result.batchItems = getInventoryBatchItems(result.batchId, {
@@ -61,7 +60,7 @@ export default function getInventoryBatch(batchId, batchItemFilters = {}) {
     }, true);
 }
 export function getOpenedInventoryBatch(includeBatchItems = false, createIfNotExists = false, user) {
-    const database = sqlite(databasePath);
+    const database = new DatabaseSync(databasePath);
     let openBatch = _getInventoryBatch({ isOpened: true }, includeBatchItems, database);
     if (openBatch === undefined && createIfNotExists) {
         const rightNow = new Date();

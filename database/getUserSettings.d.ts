@@ -1,3 +1,3 @@
-import type sqlite from 'better-sqlite3';
+import type { DatabaseSync } from 'node:sqlite';
 import type { userSettingNames } from '../helpers/userSettings.helpers.js';
-export declare function getUserSettings(userName: string, connectedDatabase: sqlite.Database): Partial<Record<(typeof userSettingNames)[number], string | null>>;
+export declare function getUserSettings(userName: string, connectedDatabase: DatabaseSync): Partial<Record<(typeof userSettingNames)[number], string | null>>;

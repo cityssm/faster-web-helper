@@ -2,7 +2,7 @@ import { DynamicsGP } from '@cityssm/dynamics-gp';
 import { FasterApi } from '@cityssm/faster-api';
 import fasterInventoryItemConstants from '@cityssm/faster-constants/inventory/items';
 import { FasterUnofficialAPI } from '@cityssm/faster-unofficial-api';
-import sqlite from 'better-sqlite3';
+import { DatabaseSync } from 'node:sqlite';
 import camelCase from 'camelcase';
 import Debug from 'debug';
 import { DEBUG_NAMESPACE } from '../../../../debug.config.js';
@@ -33,7 +33,7 @@ export async function refreshDynamicsGpInventory() {
      * Update the database
      */
     debug(`Updating ${inventory.length} Dynamics GP inventory records...`);
-    const database = sqlite(databasePath, {
+    const database = new DatabaseSync(databasePath, {
         timeout: timeoutMillis
     });
     const rightNowMillis = Date.now();

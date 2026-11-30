@@ -1,4 +1,4 @@
-import sqlite from 'better-sqlite3'
+import { DatabaseSync } from 'node:sqlite'
 import Debug from 'debug'
 
 import { DEBUG_NAMESPACE } from '../../../debug.config.js'
@@ -22,10 +22,10 @@ export default function updateSetting(
     return false
   }
 
-  let database: sqlite.Database | undefined = undefined
+  let database: DatabaseSync | undefined = undefined
 
   try {
-    database = sqlite(databasePath)
+    database = new DatabaseSync(databasePath)
 
     const result = database
       .prepare(

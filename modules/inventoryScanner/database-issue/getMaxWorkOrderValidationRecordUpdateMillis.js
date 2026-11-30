@@ -1,10 +1,10 @@
-import sqlite from 'better-sqlite3';
+import { DatabaseSync } from 'node:sqlite';
 import { databasePath } from '../helpers/database.helpers.js';
 export default function getMaxWorkOrderValidationRecordUpdateMillis(workOrderType) {
-    const database = sqlite(databasePath, {
-        readonly: true
+    const database = new DatabaseSync(databasePath, {
+        readOnly: true
     });
-    let sql = `select max(recordUpdate_timeMillis)
+    let sql = `select max(recordUpdate_timeMillis) as maxValue
     from WorkOrderValidationRecords
     where recordDelete_timeMillis is null`;
     const sqlParameters = [];
@@ -12,7 +12,7 @@ export default function getMaxWorkOrderValidationRecordUpdateMillis(workOrderTyp
         sql += ' and workOrderType = ?';
         sqlParameters.push(workOrderType);
     }
-    const result = database.prepare(sql).pluck().get(sqlParameters);
+    const result = database.prepare(sql).get(sqlParameters);
     database.close();
-    return result ?? 0;
+    return result?.maxValue ?? 0;
 }

@@ -1,12 +1,12 @@
-import sqlite from 'better-sqlite3'
+import { DatabaseSync } from 'node:sqlite'
 
 import type { FasterAssetIntegrityRecord } from '../types.js'
 
 import { databasePath } from './helpers.database.js'
 
 export default function getFasterAssetIntegrityRecords(): FasterAssetIntegrityRecord[] {
-  const database = sqlite(databasePath, {
-    readonly: true
+  const database = new DatabaseSync(databasePath, {
+    readOnly: true
   })
 
   const result = database

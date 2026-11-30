@@ -3,7 +3,7 @@ import {
   dateToInteger,
   timeIntegerToString
 } from '@cityssm/utils-datetime'
-import sqlite from 'better-sqlite3'
+import { DatabaseSync } from 'node:sqlite'
 
 import { databasePath } from '../helpers/database.helpers.js'
 import type { InventoryBatch } from '../types.js'
@@ -53,14 +53,13 @@ function _getInventoryBatches(
 
     order by b.openDate desc, b.openTime desc, b.batchId desc`
 
-  const database = sqlite(databasePath, {
-    readonly: true
+  const database = new DatabaseSync(databasePath, {
+    readOnly: true
   })
 
-  const batches = database
-    .function('userFunction_dateIntegerToString', dateIntegerToString)
-    .function('userFunction_timeIntegerToString', timeIntegerToString)
-    .prepare(sql)
+  database.function('userFunction_dateIntegerToString', dateIntegerToString)
+  database.function('userFunction_timeIntegerToString', timeIntegerToString)
+  const batches = database.prepare(sql)
     .all() as InventoryBatch[]
 
   database.close()

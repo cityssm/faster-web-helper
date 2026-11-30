@@ -1,4 +1,4 @@
-import type sqlite from 'better-sqlite3'
+import type { DatabaseSync } from 'node:sqlite'
 
 type RecordTable =
   | 'DynamicsGpInventoryItems'
@@ -9,7 +9,7 @@ type RecordTable =
 export function deleteExpiredRecords(
   recordTable: RecordTable,
   recordUpdateTimeMillis: number,
-  connectedDatabase: sqlite.Database
+  connectedDatabase: DatabaseSync
 ): number {
   const changeCount = connectedDatabase
     .prepare(

@@ -1,7 +1,7 @@
-import sqlite from 'better-sqlite3';
+import { DatabaseSync } from 'node:sqlite';
 import { databasePath } from '../helpers/database.helpers.js';
 export function updateScannerRecordSyncFields(recordForm, connectedDatabase) {
-    const database = connectedDatabase ?? sqlite(databasePath);
+    const database = connectedDatabase ?? new DatabaseSync(databasePath);
     let result = database
         .prepare(`update InventoryScannerRecords
         set recordSync_isSuccessful = ?,

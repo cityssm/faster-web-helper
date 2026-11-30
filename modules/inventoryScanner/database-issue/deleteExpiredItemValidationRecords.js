@@ -1,7 +1,7 @@
-import sqlite from 'better-sqlite3';
+import { DatabaseSync } from 'node:sqlite';
 import { databasePath } from '../helpers/database.helpers.js';
 export default function deleteExpiredItemValidationRecords(minUpdateTimeMillis) {
-    const database = sqlite(databasePath);
+    const database = new DatabaseSync(databasePath);
     const result = database
         .prepare(`update ItemValidationRecords
         set recordDelete_timeMillis = ?

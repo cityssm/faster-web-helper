@@ -1,12 +1,11 @@
-import sqlite from 'better-sqlite3';
+import { DatabaseSync } from 'node:sqlite';
 import { databasePath } from './helpers.database.js';
 export default function getMaxFasterAssetUpdateMillis() {
-    const database = sqlite(databasePath);
+    const database = new DatabaseSync(databasePath);
     const result = database
-        .prepare(`select max(recordUpdate_timeMillis)
+        .prepare(`select max(recordUpdate_timeMillis) as maxValue
         from FasterAssets`)
-        .pluck()
         .get();
     database.close();
-    return result ?? 0;
+    return result?.maxValue ?? 0;
 }

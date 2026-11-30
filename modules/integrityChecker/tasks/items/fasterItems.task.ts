@@ -1,6 +1,6 @@
 import { FasterUnofficialAPI } from '@cityssm/faster-unofficial-api'
 import { ScheduledTask } from '@cityssm/scheduled-task'
-import sqlite from 'better-sqlite3'
+import { DatabaseSync } from 'node:sqlite'
 import camelCase from 'camelcase'
 import Debug from 'debug'
 
@@ -57,7 +57,7 @@ async function refreshFasterInventory(): Promise<void> {
     `Updating cached ${fasterInventoryResponse.length} FASTER storerooms...`
   )
 
-  const database = sqlite(databasePath, {
+  const database = new DatabaseSync(databasePath, {
     timeout: timeoutMillis
   })
   const rightNowMillis = Date.now()

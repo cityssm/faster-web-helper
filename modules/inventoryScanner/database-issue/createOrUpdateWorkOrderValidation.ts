@@ -1,4 +1,4 @@
-import sqlite from 'better-sqlite3'
+import { DatabaseSync } from 'node:sqlite'
 
 import { databasePath } from '../helpers/database.helpers.js'
 import type { WorkOrderValidationRecord } from '../types.js'
@@ -9,7 +9,7 @@ export default function createOrUpdateWorkOrderValidation(
   validationRecord: WorkOrderValidationRecord,
   timeMillis: number
 ): void {
-  const database = sqlite(databasePath)
+  const database = new DatabaseSync(databasePath)
 
   const databaseRecord = getWorkOrderValidation(
     {

@@ -1,10 +1,10 @@
-import type sqlite from 'better-sqlite3'
+import type { DatabaseSync } from 'node:sqlite'
 
 import type { NhtsaVehicle } from '../types.js'
 
 export default function createOrUpdateNhtsaVehicle(
   nhtsaVehicle: NhtsaVehicle,
-  connectedDatabase: sqlite.Database
+  connectedDatabase: DatabaseSync
 ): boolean {
   const sql = `insert or replace into NhtsaVehicles (
       vin, suggestedVin,

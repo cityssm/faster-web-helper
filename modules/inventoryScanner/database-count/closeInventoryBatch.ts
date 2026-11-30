@@ -1,5 +1,5 @@
 import { dateToInteger, dateToTimeInteger } from '@cityssm/utils-datetime'
-import sqlite from 'better-sqlite3'
+import { DatabaseSync } from 'node:sqlite'
 
 import { databasePath } from '../helpers/database.helpers.js'
 
@@ -7,7 +7,7 @@ export default function closeInventoryBatch(
   batchId: number | string,
   user: FasterWebHelperSessionUser
 ): boolean {
-  const database = sqlite(databasePath)
+  const database = new DatabaseSync(databasePath)
 
   const rightNow = new Date()
 

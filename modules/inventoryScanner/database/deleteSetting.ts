@@ -1,9 +1,9 @@
-import sqlite from 'better-sqlite3'
+import { DatabaseSync } from 'node:sqlite'
 
 import { type SettingName, databasePath } from '../helpers/database.helpers.js'
 
 export default function deleteSetting(settingName: SettingName): boolean {
-  const database = sqlite(databasePath)
+  const database = new DatabaseSync(databasePath)
 
   const result = database
     .prepare(

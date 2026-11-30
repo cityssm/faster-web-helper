@@ -1,18 +1,17 @@
-import sqlite from 'better-sqlite3'
+import { DatabaseSync } from 'node:sqlite'
 
 import { databasePath } from './helpers.database.js'
 
 export default function getFasterAssetNumbers(): string[] {
-  const database = sqlite(databasePath, {
-    readonly: true
+  const database = new DatabaseSync(databasePath, {
+    readOnly: true
   })
 
-  const result = database
+  const rows = database
     .prepare('select assetNumber from FasterAssets')
-    .pluck()
-    .all() as string[]
+    .all() as Array<{ assetNumber: string }>
 
   database.close()
 
-  return result
+  return rows.map((row) => row.assetNumber)
 }

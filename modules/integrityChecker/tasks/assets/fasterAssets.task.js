@@ -1,7 +1,7 @@
 import { FasterApi } from '@cityssm/faster-api';
 import { ScheduledTask } from '@cityssm/scheduled-task';
 import { isValidVin } from '@shaggytools/nhtsa-api-wrapper';
-import sqlite from 'better-sqlite3';
+import { DatabaseSync } from 'node:sqlite';
 import camelCase from 'camelcase';
 import Debug from 'debug';
 import { DEBUG_NAMESPACE } from '../../../../debug.config.js';
@@ -34,7 +34,7 @@ async function refreshFasterAssets() {
      * Update the database
      */
     debug(`Caching ${fasterAssetsResponse.response.results.length} FASTER asset records...`);
-    const database = sqlite(databasePath, {
+    const database = new DatabaseSync(databasePath, {
         timeout: timeoutMillis
     });
     const rightNow = Date.now();

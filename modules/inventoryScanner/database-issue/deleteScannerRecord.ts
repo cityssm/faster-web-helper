@@ -1,4 +1,4 @@
-import sqlite from 'better-sqlite3'
+import { DatabaseSync } from 'node:sqlite'
 
 import { databasePath } from '../helpers/database.helpers.js'
 import { scannerKeyToUserName } from '../helpers/scanner.helpers.js'
@@ -8,7 +8,7 @@ export default function deleteScannerRecord(
   deleteUser?: FasterWebHelperSessionUser,
   scannerKey?: string
 ): boolean {
-  const database = sqlite(databasePath)
+  const database = new DatabaseSync(databasePath)
 
   let userName = ''
 

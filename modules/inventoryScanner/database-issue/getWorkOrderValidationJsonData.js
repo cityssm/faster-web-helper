@@ -1,22 +1,21 @@
-import sqlite from 'better-sqlite3';
+import { DatabaseSync } from 'node:sqlite';
 import { databasePath } from '../helpers/database.helpers.js';
 export default function getWorkOrderValidationJsonData(workOrderNumber, workOrderType, repairId) {
-    const database = sqlite(databasePath, {
-        readonly: true
+    const database = new DatabaseSync(databasePath, {
+        readOnly: true
     });
     const sqlParameters = [workOrderNumber, workOrderType];
     if (repairId !== undefined) {
         sqlParameters.push(repairId);
     }
-    const result = database
+    const row = database
         .prepare(`select rawJsonData
         from WorkOrderValidationRecords
         where recordDelete_timeMillis is null
           and workOrderNumber = ?
           and workOrderType = ?
           ${repairId === undefined ? ' and repairId is null' : ' and repairId = ?'}`)
-        .pluck()
         .get(sqlParameters);
     database.close();
-    return typeof result === 'string' ? JSON.parse(result) : undefined;
+    return row === undefined ? undefined : JSON.parse(row.rawJsonData);
 }

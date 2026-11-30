@@ -1,9 +1,9 @@
-import sqlite from 'better-sqlite3';
+import { DatabaseSync } from 'node:sqlite';
 import { userSettingNames } from '../helpers/userSettings.helpers.js';
 import { databasePath } from './helpers.userDatabase.js';
 export default function updateUser(userForm, sessionUser) {
     const rightNow = Date.now();
-    const database = sqlite(databasePath);
+    const database = new DatabaseSync(databasePath);
     database
         .prepare(`update Users
         set fasterWebUserName = ?,

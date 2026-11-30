@@ -1,3 +1,3 @@
-import type sqlite from 'better-sqlite3';
+import type { DatabaseSync } from 'node:sqlite';
 import type { IntegrityDynamicsGpInventoryItem } from '../types.js';
-export declare function createOrUpdateDynamicsGpInventoryItem(gpInventoryItem: IntegrityDynamicsGpInventoryItem, connectedDatabase: sqlite.Database): boolean;
+export declare function createOrUpdateDynamicsGpInventoryItem(gpInventoryItem: IntegrityDynamicsGpInventoryItem, connectedDatabase: DatabaseSync): boolean;

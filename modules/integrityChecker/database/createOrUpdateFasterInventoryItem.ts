@@ -1,10 +1,10 @@
-import type sqlite from 'better-sqlite3'
+import type { DatabaseSync } from 'node:sqlite'
 
 import type { IntegrityFasterInventoryItem } from '../types.js'
 
 export function createOrUpdateFasterInventoryItem(
   fasterInventoryItem: IntegrityFasterInventoryItem,
-  connectedDatabase: sqlite.Database
+  connectedDatabase: DatabaseSync
 ): boolean {
   const sql = `insert or replace into FasterInventoryItems (
       itemNumber, storeroom,

@@ -1,6 +1,6 @@
 import { ScheduledTask } from '@cityssm/scheduled-task';
 import { WorkTechAPI } from '@cityssm/worktech-api';
-import sqlite from 'better-sqlite3';
+import { DatabaseSync } from 'node:sqlite';
 import camelCase from 'camelcase';
 import Debug from 'debug';
 import { DEBUG_NAMESPACE } from '../../../../debug.config.js';
@@ -25,7 +25,7 @@ async function refreshWorktechEquipment() {
         debug('No FASTER assets found.');
         return;
     }
-    const database = sqlite(databasePath, {
+    const database = new DatabaseSync(databasePath, {
         timeout: timeoutMillis
     });
     const rightNow = Date.now();

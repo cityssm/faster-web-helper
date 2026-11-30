@@ -1,5 +1,5 @@
 import { minutesToMillis } from '@cityssm/to-millis'
-import sqlite from 'better-sqlite3'
+import { DatabaseSync } from 'node:sqlite'
 import camelcase from 'camelcase'
 import Debug from 'debug'
 
@@ -96,7 +96,7 @@ export function initializeIntegrityCheckerDatabase(): boolean {
 
   let success = false
 
-  const database = sqlite(databasePath)
+  const database = new DatabaseSync(databasePath)
 
   const row = database
     .prepare(

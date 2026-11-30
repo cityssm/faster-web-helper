@@ -4,7 +4,7 @@ import {
   dateStringToInteger,
   timeIntegerToString
 } from '@cityssm/utils-datetime'
-import sqlite from 'better-sqlite3'
+import { DatabaseSync } from 'node:sqlite'
 
 import { databasePath } from '../helpers/database.helpers.js'
 import type { InventoryScannerRecord, WorkOrderType } from '../types.js'
@@ -36,7 +36,7 @@ const defaultOptions: GetScannerRecordsOptions = {
 export default function getScannerRecords(
   filters: GetScannerRecordsFilters,
   userOptions: Partial<GetScannerRecordsOptions> = {},
-  connectedDatabase?: sqlite.Database
+  connectedDatabase?: DatabaseSync
 ): InventoryScannerRecord[] {
   const options = {
     ...defaultOptions,
@@ -161,14 +161,13 @@ export default function getScannerRecords(
 
   const database =
     connectedDatabase ??
-    sqlite(databasePath, {
-      readonly: true
+    new DatabaseSync(databasePath, {
+      readOnly: true
     })
 
-  const result = database
-    .function('userFunction_dateIntegerToString', dateIntegerToString)
-    .function('userFunction_timeIntegerToString', timeIntegerToString)
-    .prepare(sql)
+  database.function('userFunction_dateIntegerToString', dateIntegerToString)
+  database.function('userFunction_timeIntegerToString', timeIntegerToString)
+  const result = database.prepare(sql)
     .all(sqlParameters) as InventoryScannerRecord[]
 
   if (connectedDatabase === undefined) {

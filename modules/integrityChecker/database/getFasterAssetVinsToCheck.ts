@@ -1,4 +1,4 @@
-import sqlite from 'better-sqlite3'
+import { DatabaseSync } from 'node:sqlite'
 
 import { databasePath } from './helpers.database.js'
 
@@ -8,8 +8,8 @@ interface VinToCheck {
 }
 
 export default function getFasterAssetVinsToCheck(): VinToCheck[] {
-  const database = sqlite(databasePath, {
-    readonly: true
+  const database = new DatabaseSync(databasePath, {
+    readOnly: true
   })
 
   const result = database

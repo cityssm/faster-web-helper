@@ -1,4 +1,4 @@
-import sqlite from 'better-sqlite3';
+import { DatabaseSync } from 'node:sqlite';
 import type { WorkOrderType } from '../types.js';
 interface CreateSyncErrorLogRecord {
     workOrderType: WorkOrderType;
@@ -9,5 +9,5 @@ interface CreateSyncErrorLogRecord {
     scannerRecordId?: number;
     recordCreate_userName: string;
 }
-export default function createSyncErrorLogRecord(syncLogError: CreateSyncErrorLogRecord, connectedDatabase?: sqlite.Database): void;
+export default function createSyncErrorLogRecord(syncLogError: CreateSyncErrorLogRecord, connectedDatabase?: DatabaseSync): void;
 export {};
