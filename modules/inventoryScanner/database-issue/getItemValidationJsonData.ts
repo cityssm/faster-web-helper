@@ -1,4 +1,4 @@
-import sqlite from 'better-sqlite3'
+import { DatabaseSync as sqlite } from 'node:sqlite'
 
 import { databasePath } from '../helpers/database.helpers.js'
 
@@ -6,11 +6,11 @@ export default function getItemValidationJsonData(
   itemStoreroom: string,
   itemNumber: string
 ): object | undefined {
-  const database = sqlite(databasePath, {
-    readonly: true
+  const database = new sqlite(databasePath, {
+    readOnly: true
   })
 
-  const result = database
+  const row = database
     .prepare(
       `select rawJsonData
         from ItemValidationRecords
@@ -18,10 +18,9 @@ export default function getItemValidationJsonData(
           and itemNumber = ?
           and recordDelete_timeMillis is null`
     )
-    .pluck()
-    .get(itemStoreroom, itemNumber) as string | undefined
+    .get(itemStoreroom, itemNumber) as { rawJsonData: string } | undefined
 
   database.close()
 
-  return typeof result === 'string' ? (JSON.parse(result) as object) : undefined
+  return row === undefined ? undefined : (JSON.parse(row.rawJsonData) as object)
 }

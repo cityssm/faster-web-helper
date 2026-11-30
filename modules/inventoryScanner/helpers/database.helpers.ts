@@ -1,4 +1,4 @@
-import sqlite from 'better-sqlite3'
+import { DatabaseSync as sqlite } from 'node:sqlite'
 import camelcase from 'camelcase'
 import Debug from 'debug'
 
@@ -154,8 +154,8 @@ export function initializeInventoryScannerDatabase(): boolean {
 
   let success = false
 
-  const database = sqlite(databasePath)
-  database.pragma('journal_mode = WAL')
+  const database = new sqlite(databasePath)
+  database.exec('PRAGMA journal_mode = WAL')
 
   const row = database
     .prepare(

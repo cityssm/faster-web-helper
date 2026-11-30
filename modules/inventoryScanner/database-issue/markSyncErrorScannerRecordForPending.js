@@ -1,7 +1,7 @@
-import sqlite from 'better-sqlite3';
+import { DatabaseSync as sqlite } from 'node:sqlite';
 import { databasePath } from '../helpers/database.helpers.js';
 export function markSyncErrorScannerRecordForPending(recordId, updateUser) {
-    const database = sqlite(databasePath);
+    const database = new sqlite(databasePath);
     const result = database
         .prepare(`update InventoryScannerRecords
         set recordSync_userName = null,

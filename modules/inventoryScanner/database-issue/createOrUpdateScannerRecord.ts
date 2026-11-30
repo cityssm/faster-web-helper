@@ -6,7 +6,7 @@ import {
   dateToTimeInteger,
   timeStringToInteger
 } from '@cityssm/utils-datetime'
-import sqlite from 'better-sqlite3'
+import { DatabaseSync as sqlite } from 'node:sqlite'
 
 import { getConfigProperty } from '../../../helpers/config.helpers.js'
 import { databasePath } from '../helpers/database.helpers.js'
@@ -62,7 +62,7 @@ export default function createOrUpdateScannerRecord(
 ): boolean {
   const rightNow = new Date()
 
-  const database = sqlite(databasePath)
+  const database = new sqlite(databasePath)
 
   const itemNumber =
     scannerRecord.itemType === 'stock'
@@ -175,7 +175,7 @@ export default function createOrUpdateScannerRecord(
       }
     | undefined
 
-  let finalResult: sqlite.RunResult | undefined
+  let finalResult: { changes: number | bigint, lastInsertRowid: number | bigint } | undefined
 
   if (existingRecord === undefined) {
     finalResult = database

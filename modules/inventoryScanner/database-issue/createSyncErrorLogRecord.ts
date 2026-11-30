@@ -1,5 +1,5 @@
 import { dateToInteger, dateToTimeInteger } from '@cityssm/utils-datetime'
-import sqlite from 'better-sqlite3'
+import { DatabaseSync as sqlite } from 'node:sqlite'
 
 import { databasePath } from '../helpers/database.helpers.js'
 import type { WorkOrderType } from '../types.js'
@@ -20,9 +20,9 @@ interface CreateSyncErrorLogRecord {
 
 export default function createSyncErrorLogRecord(
   syncLogError: CreateSyncErrorLogRecord,
-  connectedDatabase?: sqlite.Database
+  connectedDatabase?: sqlite
 ): void {
-  const database = connectedDatabase ?? sqlite(databasePath)
+  const database = connectedDatabase ?? new sqlite(databasePath)
 
   database
     .prepare(

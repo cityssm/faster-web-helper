@@ -2,7 +2,7 @@ import {
   dateIntegerToString,
   timeIntegerToString
 } from '@cityssm/utils-datetime'
-import sqlite from 'better-sqlite3'
+import { DatabaseSync as sqlite } from 'node:sqlite'
 
 import { databasePath } from '../helpers/database.helpers.js'
 import type { InventoryBatchItem } from '../types.js'
@@ -16,12 +16,12 @@ export interface GetInventoryBatchItemsFilters {
 export function getInventoryBatchItems(
   batchId: number | string,
   filters: GetInventoryBatchItemsFilters = {},
-  connectedDatabase?: sqlite.Database
+  connectedDatabase?: sqlite
 ): InventoryBatchItem[] {
   const database =
     connectedDatabase ??
-    sqlite(databasePath, {
-      readonly: true
+    new sqlite(databasePath, {
+      readOnly: true
     })
 
   let whereClause = ''
@@ -67,10 +67,9 @@ export function getInventoryBatchItems(
     }
   }
 
-  const result = database
-    .function('userFunction_dateIntegerToString', dateIntegerToString)
-    .function('userFunction_timeIntegerToString', timeIntegerToString)
-    .prepare(
+  database.function('userFunction_dateIntegerToString', dateIntegerToString)
+  database.function('userFunction_timeIntegerToString', timeIntegerToString)
+  const result = database.prepare(
       `select itemStoreroom, itemNumber,
         max(itemDescription) as itemDescription,
         max(countedQuantity) as countedQuantity,

@@ -1,8 +1,8 @@
-import sqlite from 'better-sqlite3';
+import { DatabaseSync as sqlite } from 'node:sqlite';
 import { databasePath } from '../helpers/database.helpers.js';
 const primaryKeyColumn = "ifnull(repairId, '') || '::' || workOrderType || '::' || workOrderNumber";
 export default function deleteWorkOrderValidation(repairId, workOrderType = 'faster') {
-    const database = sqlite(databasePath);
+    const database = new sqlite(databasePath);
     const result = database
         .prepare(`update WorkOrderValidationRecords
         set recordDelete_timeMillis = ?

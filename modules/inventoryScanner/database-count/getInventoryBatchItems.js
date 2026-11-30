@@ -1,10 +1,10 @@
 import { dateIntegerToString, timeIntegerToString } from '@cityssm/utils-datetime';
-import sqlite from 'better-sqlite3';
+import { DatabaseSync as sqlite } from 'node:sqlite';
 import { databasePath } from '../helpers/database.helpers.js';
 export function getInventoryBatchItems(batchId, filters = {}, connectedDatabase) {
     const database = connectedDatabase ??
-        sqlite(databasePath, {
-            readonly: true
+        new sqlite(databasePath, {
+            readOnly: true
         });
     let whereClause = '';
     const parameters = [batchId];
@@ -45,10 +45,9 @@ export function getInventoryBatchItems(batchId, filters = {}, connectedDatabase)
             break;
         }
     }
-    const result = database
-        .function('userFunction_dateIntegerToString', dateIntegerToString)
-        .function('userFunction_timeIntegerToString', timeIntegerToString)
-        .prepare(`select itemStoreroom, itemNumber,
+    database.function('userFunction_dateIntegerToString', dateIntegerToString);
+    database.function('userFunction_timeIntegerToString', timeIntegerToString);
+    const result = database.prepare(`select itemStoreroom, itemNumber,
         max(itemDescription) as itemDescription,
         max(countedQuantity) as countedQuantity,
         max(scannerKey) as scannerKey,

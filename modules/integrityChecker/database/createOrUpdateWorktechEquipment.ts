@@ -1,10 +1,10 @@
-import type sqlite from 'better-sqlite3'
+import type { DatabaseSync as sqlite } from 'node:sqlite'
 
 import type { IntegrityWorktechEquipment } from '../types.js'
 
 export function createOrUpdateWorktechEquipment(
   worktechEquipment: IntegrityWorktechEquipment,
-  connectedDatabase: sqlite.Database
+  connectedDatabase: sqlite
 ): boolean {
   const sql = `insert or replace into WorktechEquipment (
       equipmentSystemId, equipmentId,

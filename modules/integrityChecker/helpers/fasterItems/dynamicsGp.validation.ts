@@ -2,7 +2,7 @@ import { DynamicsGP } from '@cityssm/dynamics-gp'
 import { type FasterApiDateTimeOffset, FasterApi } from '@cityssm/faster-api'
 import fasterInventoryItemConstants from '@cityssm/faster-constants/inventory/items'
 import { FasterUnofficialAPI } from '@cityssm/faster-unofficial-api'
-import sqlite from 'better-sqlite3'
+import { DatabaseSync as sqlite } from 'node:sqlite'
 import camelCase from 'camelcase'
 import Debug from 'debug'
 
@@ -54,7 +54,7 @@ export async function refreshDynamicsGpInventory(): Promise<boolean> {
 
   debug(`Updating ${inventory.length} Dynamics GP inventory records...`)
 
-  const database = sqlite(databasePath, {
+  const database = new sqlite(databasePath, {
     timeout: timeoutMillis
   })
   const rightNowMillis = Date.now()

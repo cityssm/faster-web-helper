@@ -1,4 +1,4 @@
-import sqlite from 'better-sqlite3';
+import { DatabaseSync as sqlite } from 'node:sqlite';
 import Debug from 'debug';
 import { DEBUG_NAMESPACE } from '../../../debug.config.js';
 import { databasePath } from '../helpers/database.helpers.js';
@@ -12,7 +12,7 @@ export default function updateSetting(settingName, settingValue, retriesRemainin
     }
     let database = undefined;
     try {
-        database = sqlite(databasePath);
+        database = new sqlite(databasePath);
         const result = database
             .prepare(`update InventoryScannerSettings
           set previousSettingValue = settingValue,

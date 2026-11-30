@@ -1,8 +1,8 @@
-import sqlite from 'better-sqlite3';
+import { DatabaseSync as sqlite } from 'node:sqlite';
 import { databasePath } from '../helpers/database.helpers.js';
 export default function getUnsyncedWorkOrderNumbersAndRepairIds(workOrderType = 'faster') {
-    const database = sqlite(databasePath, {
-        readonly: true
+    const database = new sqlite(databasePath, {
+        readOnly: true
     });
     const records = database
         .prepare(`select workOrderNumber, repairId from InventoryScannerRecords

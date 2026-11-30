@@ -1,4 +1,4 @@
-import sqlite from 'better-sqlite3'
+import { DatabaseSync as sqlite } from 'node:sqlite'
 
 import { getUserSettings } from './getUserSettings.js'
 import { databasePath } from './helpers.userDatabase.js'
@@ -7,8 +7,8 @@ function getUserByField(
   userDataField: 'userKeyGuid' | 'userName',
   userDataValue: string
 ): FasterWebHelperSessionUser | undefined {
-  const database = sqlite(databasePath, {
-    readonly: true
+  const database = new sqlite(databasePath, {
+    readOnly: true
   })
 
   const user = database

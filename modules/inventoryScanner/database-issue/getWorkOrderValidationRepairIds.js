@@ -1,4 +1,4 @@
-import sqlite from 'better-sqlite3';
+import { DatabaseSync as sqlite } from 'node:sqlite';
 import { databasePath } from '../helpers/database.helpers.js';
 export default function getWorkOrderValidationRepairIds(workOrderNumbers, workOrderType = 'faster') {
     const workOrderWhereClause = [];
@@ -7,8 +7,8 @@ export default function getWorkOrderValidationRepairIds(workOrderNumbers, workOr
         workOrderWhereClause.push('workOrderNumber = ?');
         sqlParameters.push(workOrderNumber);
     }
-    const database = sqlite(databasePath, {
-        readonly: true
+    const database = new sqlite(databasePath, {
+        readOnly: true
     });
     const result = database
         .prepare(`select repairId

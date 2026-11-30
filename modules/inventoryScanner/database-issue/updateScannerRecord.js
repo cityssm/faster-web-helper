@@ -1,8 +1,8 @@
-import sqlite from 'better-sqlite3';
+import { DatabaseSync as sqlite } from 'node:sqlite';
 import { databasePath } from '../helpers/database.helpers.js';
 import { getWorkOrderTypeFromWorkOrderNumber } from '../helpers/workOrders.helpers.js';
 export function updateScannerRecord(recordForm, updateUser) {
-    const database = sqlite(databasePath);
+    const database = new sqlite(databasePath);
     const workOrderType = recordForm.workOrderType ??
         getWorkOrderTypeFromWorkOrderNumber(recordForm.workOrderNumber);
     const result = database

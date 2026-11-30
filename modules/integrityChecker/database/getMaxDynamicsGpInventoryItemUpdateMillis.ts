@@ -1,19 +1,18 @@
-import sqlite from 'better-sqlite3'
+import { DatabaseSync as sqlite } from 'node:sqlite'
 
 import { databasePath } from './helpers.database.js'
 
 export default function getMaxDynamicsGpInventoryItemUpdateMillis(): number {
-  const database = sqlite(databasePath)
+  const database = new sqlite(databasePath)
 
   const result = database
     .prepare(
-      `select max(recordUpdate_timeMillis)
+      `select max(recordUpdate_timeMillis) as maxValue
         from DynamicsGpInventoryItems`
     )
-    .pluck()
-    .get() as number | undefined
+    .get() as { maxValue: number | null } | undefined
 
   database.close()
 
-  return result ?? 0
+  return result?.maxValue ?? 0
 }

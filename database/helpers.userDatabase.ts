@@ -1,4 +1,4 @@
-import sqlite from 'better-sqlite3'
+import { DatabaseSync as sqlite } from 'node:sqlite'
 import Debug from 'debug'
 
 import { DEBUG_NAMESPACE } from '../debug.config.js'
@@ -31,7 +31,7 @@ const createStatements = [
 export function initializeUserDatabase(): boolean {
   let success = false
 
-  const database = sqlite(databasePath)
+  const database = new sqlite(databasePath)
 
   const row = database
     .prepare(

@@ -1,6 +1,6 @@
 import { ScheduledTask } from '@cityssm/scheduled-task';
 import { DecodeVinValues } from '@shaggytools/nhtsa-api-wrapper';
-import sqlite from 'better-sqlite3';
+import { DatabaseSync as sqlite } from 'node:sqlite';
 import camelcase from 'camelcase';
 import Debug from 'debug';
 import { DEBUG_NAMESPACE } from '../../../../debug.config.js';
@@ -23,7 +23,7 @@ const debug = Debug(`${DEBUG_NAMESPACE}:${camelcase(moduleName)}:${camelcase(tas
 async function refreshNhtsaVehicles() {
     const vinNumbersToCheck = getFasterAssetVinsToCheck();
     const database = vinNumbersToCheck.length > 0
-        ? sqlite(databasePath, {
+        ? new sqlite(databasePath, {
             timeout: timeoutMillis
         })
         : undefined;

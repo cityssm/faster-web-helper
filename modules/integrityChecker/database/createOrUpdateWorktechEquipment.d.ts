@@ -1,3 +1,3 @@
-import type sqlite from 'better-sqlite3';
+import type { DatabaseSync as sqlite } from 'node:sqlite';
 import type { IntegrityWorktechEquipment } from '../types.js';
-export declare function createOrUpdateWorktechEquipment(worktechEquipment: IntegrityWorktechEquipment, connectedDatabase: sqlite.Database): boolean;
+export declare function createOrUpdateWorktechEquipment(worktechEquipment: IntegrityWorktechEquipment, connectedDatabase: sqlite): boolean;

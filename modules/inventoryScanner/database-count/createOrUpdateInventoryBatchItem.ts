@@ -1,5 +1,5 @@
 import { dateToInteger, dateToTimeInteger } from '@cityssm/utils-datetime'
-import sqlite from 'better-sqlite3'
+import { DatabaseSync as sqlite } from 'node:sqlite'
 
 import { getItemValidationRecordsByItemNumber } from '../database-issue/getItemValidationRecords.js'
 import { databasePath } from '../helpers/database.helpers.js'
@@ -65,7 +65,7 @@ export default function createOrUpdateInventoryBatchItem(
    * Get the item storeroom from the item validation records
    */
 
-  const database = sqlite(databasePath)
+  const database = new sqlite(databasePath)
 
   let itemStoreroom = form.itemStoreroom ?? ''
 

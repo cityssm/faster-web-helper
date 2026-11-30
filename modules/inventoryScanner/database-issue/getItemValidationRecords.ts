@@ -1,4 +1,4 @@
-import sqlite from 'better-sqlite3'
+import { DatabaseSync as sqlite } from 'node:sqlite'
 
 import { databasePath } from '../helpers/database.helpers.js'
 import type { ItemValidationRecord } from '../types.js'
@@ -6,8 +6,8 @@ import type { ItemValidationRecord } from '../types.js'
 export default function getItemValidationRecords(
   itemNumberPrefix?: string
 ): ItemValidationRecord[] {
-  const database = sqlite(databasePath, {
-    readonly: true
+  const database = new sqlite(databasePath, {
+    readOnly: true
   })
 
   let sql = `select itemStoreroom, itemNumberPrefix, itemNumber,
@@ -36,12 +36,12 @@ export default function getItemValidationRecords(
 export function getItemValidationRecordsByItemNumber(
   itemNumber: string,
   itemNumberPrefix: string,
-  connectedDatabase?: sqlite.Database
+  connectedDatabase?: sqlite
 ): ItemValidationRecord[] {
   const database =
     connectedDatabase ??
-    sqlite(databasePath, {
-      readonly: true
+    new sqlite(databasePath, {
+      readOnly: true
     })
 
   const result = database

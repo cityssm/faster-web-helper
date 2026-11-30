@@ -1,5 +1,5 @@
 import { minutesToMillis } from '@cityssm/to-millis';
-import sqlite from 'better-sqlite3';
+import { DatabaseSync as sqlite } from 'node:sqlite';
 import camelcase from 'camelcase';
 import Debug from 'debug';
 import { DEBUG_NAMESPACE } from '../../../debug.config.js';
@@ -82,7 +82,7 @@ const createStatements = [
 export function initializeIntegrityCheckerDatabase() {
     debug(`Checking for ${databasePath}`);
     let success = false;
-    const database = sqlite(databasePath);
+    const database = new sqlite(databasePath);
     const row = database
         .prepare(`select name from sqlite_master
         where type = 'table'

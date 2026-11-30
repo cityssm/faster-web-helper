@@ -1,9 +1,9 @@
-import sqlite from 'better-sqlite3';
+import { DatabaseSync as sqlite } from 'node:sqlite';
 import { databasePath } from '../helpers/database.helpers.js';
 export default function getWorkOrderValidation(validationRecord, includeDeleted, connectedDatabase) {
     const database = connectedDatabase ??
-        sqlite(databasePath, {
-            readonly: true
+        new sqlite(databasePath, {
+            readOnly: true
         });
     const sqlParameters = [
         validationRecord.workOrderNumber,

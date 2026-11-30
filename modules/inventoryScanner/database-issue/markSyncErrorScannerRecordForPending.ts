@@ -1,4 +1,4 @@
-import sqlite from 'better-sqlite3'
+import { DatabaseSync as sqlite } from 'node:sqlite'
 
 import { databasePath } from '../helpers/database.helpers.js'
 
@@ -6,7 +6,7 @@ export function markSyncErrorScannerRecordForPending(
   recordId: number | string,
   updateUser: FasterWebHelperSessionUser
 ): boolean {
-  const database = sqlite(databasePath)
+  const database = new sqlite(databasePath)
 
   const result = database
     .prepare(

@@ -1,26 +1,25 @@
-import sqlite from 'better-sqlite3'
+import { DatabaseSync as sqlite } from 'node:sqlite'
 
 import { type SettingName, databasePath } from '../helpers/database.helpers.js'
 
 export default function getSetting(
   settingName: SettingName
 ): string | null | undefined {
-  const database = sqlite(databasePath, {
-    readonly: true
+  const database = new sqlite(databasePath, {
+    readOnly: true
   })
 
-  const settingValue = database
+  const setting = database
     .prepare(
       `select settingValue
         from InventoryScannerSettings
         where settingName = ?`
     )
-    .pluck()
-    .get(settingName) as string | null | undefined
+    .get(settingName) as { settingValue: string | null } | undefined
 
   database.close()
 
-  return settingValue
+  return setting?.settingValue
 }
 
 interface SettingValues {
@@ -32,8 +31,8 @@ interface SettingValues {
 export function getSettingValues(
   settingName: SettingName
 ): SettingValues | undefined {
-  const database = sqlite(databasePath, {
-    readonly: true
+  const database = new sqlite(databasePath, {
+    readOnly: true
   })
 
   const settingValues = database

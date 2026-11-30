@@ -1,3 +1,3 @@
-import type sqlite from 'better-sqlite3';
+import type { DatabaseSync as sqlite } from 'node:sqlite';
 import type { IntegrityFasterAsset } from '../types.js';
-export declare function createOrUpdateFasterAsset(fasterAsset: IntegrityFasterAsset, connectedDatabase: sqlite.Database): boolean;
+export declare function createOrUpdateFasterAsset(fasterAsset: IntegrityFasterAsset, connectedDatabase: sqlite): boolean;
