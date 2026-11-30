@@ -167,8 +167,9 @@ export default function getScannerRecords(
 
   database.function('userFunction_dateIntegerToString', dateIntegerToString)
   database.function('userFunction_timeIntegerToString', timeIntegerToString)
+
   const result = database.prepare(sql)
-    .all(sqlParameters) as InventoryScannerRecord[]
+    .all(...sqlParameters) as unknown as InventoryScannerRecord[]
 
   if (connectedDatabase === undefined) {
     database.close()

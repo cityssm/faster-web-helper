@@ -4,7 +4,7 @@ export default function getMaxWorkOrderValidationRecordUpdateMillis(workOrderTyp
     const database = new DatabaseSync(databasePath, {
         readOnly: true
     });
-    let sql = `select max(recordUpdate_timeMillis) as maxValue
+    let sql = /* sql */ `select max(recordUpdate_timeMillis) as maxValue
     from WorkOrderValidationRecords
     where recordDelete_timeMillis is null`;
     const sqlParameters = [];
@@ -12,7 +12,7 @@ export default function getMaxWorkOrderValidationRecordUpdateMillis(workOrderTyp
         sql += ' and workOrderType = ?';
         sqlParameters.push(workOrderType);
     }
-    const result = database.prepare(sql).get(sqlParameters);
+    const result = database.prepare(sql).get(...sqlParameters);
     database.close();
     return result?.maxValue ?? 0;
 }

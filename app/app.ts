@@ -12,6 +12,7 @@ import { initializeUserDatabase } from '../database/helpers.userDatabase.js'
 import { DEBUG_NAMESPACE } from '../debug.config.js'
 import { sessionCheckHandler } from '../handlers/session.js'
 import configHelpers from '../helpers/config.helpers.js'
+import { getSessionSecret } from '../helpers/session.helpers.js'
 import router_admin from '../modules/admin/handlers/router.js'
 import router_dashboard from '../routers/dashboard.js'
 import router_login from '../routers/login.js'
@@ -114,7 +115,7 @@ app.use(
     resave: true,
     rolling: true,
     saveUninitialized: false,
-    secret: configHelpers.getConfigProperty('webServer.session.secret'),
+    secret: getSessionSecret(),
 
     cookie: {
       maxAge: configHelpers.getConfigProperty('webServer.session.maxAgeMillis'),
@@ -126,7 +127,6 @@ app.use(
 // Clear cookie if no corresponding session
 app.use((request, response, next) => {
   if (
-    // eslint-disable-next-line security/detect-object-injection
     request.cookies[sessionCookieName] !== undefined &&
     request.session.user === undefined
   ) {
@@ -185,7 +185,6 @@ app.use(
 app.get(`${urlPrefix}/logout`, (request, response) => {
   if (
     request.session.user !== undefined &&
-    // eslint-disable-next-line security/detect-object-injection
     request.cookies[sessionCookieName] !== undefined
   ) {
     request.session.destroy(() => {

@@ -5,7 +5,8 @@ export default function getMaxWorkOrderValidationRepairId(workOrderType = 'faste
         readOnly: true
     });
     const result = database
-        .prepare(`select max(repairId) as maxValue
+        .prepare(
+    /* sql */ `select max(repairId) as maxValue
         from WorkOrderValidationRecords
         where workOrderType = ?
           and repairId is not null`)

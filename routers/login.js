@@ -1,5 +1,3 @@
-// eslint-disable-next-line @eslint-community/eslint-comments/disable-enable-pair
-/* eslint-disable @cspell/spellchecker */
 import { Router } from 'express';
 import createUser from '../database/createUser.js';
 import { getUserByUserName } from '../database/getUser.js';

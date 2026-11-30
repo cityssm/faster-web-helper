@@ -26,7 +26,7 @@ export default function getItemValidationRecords(
 
   const result = database
     .prepare(sql)
-    .all(sqlParameters) as ItemValidationRecord[]
+    .all(...sqlParameters) as ItemValidationRecord[]
 
   database.close()
 

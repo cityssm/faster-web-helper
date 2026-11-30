@@ -10,7 +10,7 @@ export default function getMaxWorkOrderValidationRecordUpdateMillis(
     readOnly: true
   })
 
-  let sql = `select max(recordUpdate_timeMillis) as maxValue
+  let sql = /* sql */ `select max(recordUpdate_timeMillis) as maxValue
     from WorkOrderValidationRecords
     where recordDelete_timeMillis is null`
 
@@ -21,9 +21,8 @@ export default function getMaxWorkOrderValidationRecordUpdateMillis(
     sqlParameters.push(workOrderType)
   }
 
-  const result = database.prepare(sql).get(sqlParameters) as
-    | { maxValue: number | null }
-    | undefined
+  const result = database.prepare(sql).get(...sqlParameters) as unknown as
+    { maxValue: number | null } | undefined
 
   database.close()
 

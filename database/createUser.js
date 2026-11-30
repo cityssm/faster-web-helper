@@ -16,7 +16,7 @@ export default function createUser(user) {
             recordCreate_userName, recordCreate_timeMillis,
             recordUpdate_userName, recordUpdate_timeMillis)
           values (?, ?, ?, ?, ?, ?, ?, ?)`)
-            .run(user.userName, user.fasterWebUserName, user.emailAddress, user.userKeyGuid ?? generateKeyGuid(), user.userName, rightNow, user.userName, rightNow);
+            .run(user.userName, user.fasterWebUserName ?? null, user.emailAddress ?? null, user.userKeyGuid ?? generateKeyGuid(), user.userName, rightNow, user.userName, rightNow);
     }
     else if (userRecord.recordDelete_timeMillis !== null) {
         database.prepare('delete from UserSettings where userName = ?').run(user.userName);
@@ -30,7 +30,7 @@ export default function createUser(user) {
             recordDelete_userName = null,
             recordDelete_timeMillis = null
           where userName = ?`)
-            .run(user.fasterWebUserName, user.emailAddress, user.userKeyGuid ?? generateKeyGuid(), user.userName, rightNow, user.userName);
+            .run(user.fasterWebUserName ?? null, user.emailAddress ?? null, user.userKeyGuid ?? generateKeyGuid(), user.userName, rightNow, user.userName);
     }
     database.close();
     return true;

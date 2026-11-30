@@ -15,7 +15,7 @@ declare const _default: {
     'modules.inventoryScanner.workOrders.fasterRegex': RegExp;
     'modules.inventoryScanner.workOrders.acceptWorkTech': boolean;
     'modules.inventoryScanner.workOrders.workTechRegex': RegExp;
-    'modules.inventoryScanner.workOrders.validationSources': Array<'fasterApi' | 'worktech'>;
+    'modules.inventoryScanner.workOrders.validationSources': Array<"fasterApi" | "worktech">;
     'modules.inventoryScanner.items.acceptNotValidated': boolean;
     'modules.inventoryScanner.items.itemNumberRegex': RegExp | undefined;
     'modules.inventoryScanner.items.placeholder': string;

@@ -1,4 +1,3 @@
-// eslint-disable-next-line @eslint-community/eslint-comments/disable-enable-pair
 /* eslint-disable @typescript-eslint/no-magic-numbers */
 import { hoursToMillis } from '@cityssm/to-millis';
 import integrityCheckerDefaultValues from '../modules/integrityChecker/config/defaultValues.js';
@@ -11,7 +10,6 @@ export const configDefaultValues = {
     'webServer.urlPrefix': '',
     'webServer.session.cookieName': 'faster-web-helper-user-sid',
     'webServer.session.maxAgeMillis': hoursToMillis(12),
-    'webServer.session.secret': 'cityssm/faster-web-helper',
     'login.authentication': undefined,
     'login.domain': '',
     fasterWeb: { tenantOrBaseUrl: '' },

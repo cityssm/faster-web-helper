@@ -16,7 +16,7 @@ export default function getItemValidationRecords(itemNumberPrefix) {
     sql += ' order by itemStoreroom, itemNumber';
     const result = database
         .prepare(sql)
-        .all(sqlParameters);
+        .all(...sqlParameters);
     database.close();
     return result;
 }

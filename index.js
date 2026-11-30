@@ -1,5 +1,6 @@
 import cluster from 'node:cluster';
 import os from 'node:os';
+import process from 'node:process';
 import { nodeSchedule, ScheduledTask } from '@cityssm/scheduled-task';
 import { millisecondsInOneSecond } from '@cityssm/to-millis';
 import Debug from 'debug';
@@ -8,6 +9,7 @@ import { Range } from 'node-schedule';
 import { DEBUG_ENABLE_NAMESPACES, DEBUG_NAMESPACE } from './debug.config.js';
 import { registerChildProcesses, relayMessageToChildProcess } from './helpers/childProcesses.helpers.js';
 import { getConfigProperty } from './helpers/config.helpers.js';
+import { getSessionSecret } from './helpers/session.helpers.js';
 if (process.env.NODE_ENV === 'development') {
     Debug.enable(DEBUG_ENABLE_NAMESPACES);
     const hourHeartbeatDebug = Debug(`${DEBUG_NAMESPACE}:heartbeat`);
@@ -93,5 +95,6 @@ function initializeAppWorkers() {
         activeWorkers.set(newWorker.process.pid ?? 0, newWorker);
     });
 }
+getSessionSecret();
 await initializeModuleTasks();
 initializeAppWorkers();

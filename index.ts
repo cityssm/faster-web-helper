@@ -1,5 +1,6 @@
 import cluster, { type Worker } from 'node:cluster'
 import os from 'node:os'
+import process from 'node:process'
 
 import { nodeSchedule, ScheduledTask } from '@cityssm/scheduled-task'
 import { millisecondsInOneSecond } from '@cityssm/to-millis'
@@ -13,6 +14,7 @@ import {
   relayMessageToChildProcess
 } from './helpers/childProcesses.helpers.js'
 import { getConfigProperty } from './helpers/config.helpers.js'
+import { getSessionSecret } from './helpers/session.helpers.js'
 import type { TaskWorkerMessage } from './types/tasks.types.js'
 
 if (process.env.NODE_ENV === 'development') {
@@ -32,7 +34,6 @@ if (process.env.NODE_ENV === 'development') {
       }
     }
   ).startTask()
-
 }
 
 const debug = Debug(`${DEBUG_NAMESPACE}:www:${process.pid}`)
@@ -49,16 +50,14 @@ async function initializeModuleTasks(): Promise<void> {
   const promises: Array<Promise<void>> = []
 
   if (getConfigProperty('modules.autocomplete.isEnabled')) {
-    const initializeAutocompleteModule = await import(
-      './modules/autocomplete/initializeAutocompleteModule.js'
-    )
+    const initializeAutocompleteModule =
+      await import('./modules/autocomplete/initializeAutocompleteModule.js')
     promises.push(initializeAutocompleteModule.initializeAutocompleteTasks())
   }
 
   if (getConfigProperty('modules.inventoryScanner.isEnabled')) {
-    const initializeInventoryScannerModule = await import(
-      './modules/inventoryScanner/tasks.initialize.js'
-    )
+    const initializeInventoryScannerModule =
+      await import('./modules/inventoryScanner/tasks.initialize.js')
 
     const childProcesses = initializeInventoryScannerModule.default()
 
@@ -66,16 +65,14 @@ async function initializeModuleTasks(): Promise<void> {
   }
 
   if (getConfigProperty('modules.tempFolderCleanup.isEnabled')) {
-    const initializeTempFolderCleanupModule = await import(
-      './modules/tempFolderCleanup/initializeTempFolderCleanupModule.js'
-    )
+    const initializeTempFolderCleanupModule =
+      await import('./modules/tempFolderCleanup/initializeTempFolderCleanupModule.js')
     initializeTempFolderCleanupModule.initializeTempFolderCleanupTask()
   }
 
   if (getConfigProperty('modules.integrityChecker.isEnabled')) {
-    const initializeIntegrityCheckerModule = await import(
-      './modules/integrityChecker/tasks.initialize.js'
-    )
+    const initializeIntegrityCheckerModule =
+      await import('./modules/integrityChecker/tasks.initialize.js')
 
     const childProcesses = initializeIntegrityCheckerModule.default()
 
@@ -145,5 +142,6 @@ function initializeAppWorkers(): void {
   })
 }
 
+getSessionSecret()
 await initializeModuleTasks()
 initializeAppWorkers()

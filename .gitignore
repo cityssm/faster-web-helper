@@ -16,6 +16,7 @@ data/config.d.ts
 data/config.js
 data/config.ts
 data/sessions/*
+data/session-secret.txt
 
 public/autocomplete/*.json
 

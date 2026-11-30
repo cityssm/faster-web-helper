@@ -116,7 +116,7 @@ export default function getScannerRecords(filters, userOptions = {}, connectedDa
     database.function('userFunction_dateIntegerToString', dateIntegerToString);
     database.function('userFunction_timeIntegerToString', timeIntegerToString);
     const result = database.prepare(sql)
-        .all(sqlParameters);
+        .all(...sqlParameters);
     if (connectedDatabase === undefined) {
         database.close();
     }

@@ -1,4 +1,3 @@
-// eslint-disable-next-line @eslint-community/eslint-comments/disable-enable-pair
 /* eslint-disable @typescript-eslint/no-magic-numbers */
 
 import type {
@@ -30,7 +29,6 @@ export const configDefaultValues = {
 
   'webServer.session.cookieName': 'faster-web-helper-user-sid',
   'webServer.session.maxAgeMillis': hoursToMillis(12),
-  'webServer.session.secret': 'cityssm/faster-web-helper',
 
   'login.authentication': undefined as
     | {

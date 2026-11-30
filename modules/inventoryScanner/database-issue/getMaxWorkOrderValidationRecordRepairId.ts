@@ -12,7 +12,7 @@ export default function getMaxWorkOrderValidationRepairId(
 
   const result = database
     .prepare(
-      `select max(repairId) as maxValue
+      /* sql */ `select max(repairId) as maxValue
         from WorkOrderValidationRecords
         where workOrderType = ?
           and repairId is not null`

@@ -30,8 +30,8 @@ export default function createUser(
       )
       .run(
         user.userName,
-        user.fasterWebUserName,
-        user.emailAddress,
+        user.fasterWebUserName ?? null,
+        user.emailAddress ?? null,
         user.userKeyGuid ?? generateKeyGuid(),
         user.userName,
         rightNow,
@@ -55,8 +55,8 @@ export default function createUser(
           where userName = ?`
       )
       .run(
-        user.fasterWebUserName,
-        user.emailAddress,
+        user.fasterWebUserName ?? null,
+        user.emailAddress ?? null,
         user.userKeyGuid ?? generateKeyGuid(),
         user.userName,
         rightNow,
