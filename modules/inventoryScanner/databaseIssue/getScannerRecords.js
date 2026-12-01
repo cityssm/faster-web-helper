@@ -1,5 +1,5 @@
 import { dateIntegerToString, dateStringToInteger, timeIntegerToString } from '@cityssm/utils-datetime';
-import { getDatabaseConnection } from '../helpers/database.helpers.js';
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js';
 const defaultOptions = {
     limit: -1
 };
@@ -99,7 +99,7 @@ export default function getScannerRecords(filters, userOptions = {}, connectedDa
     if (options.limit !== -1) {
         sql += ` limit ${options.limit.toString()}`;
     }
-    const database = connectedDatabase ?? getDatabaseConnection();
+    const database = connectedDatabase ?? getInventoryScannerDatabaseConnection();
     database.function('userFunction_dateIntegerToString', dateIntegerToString);
     database.function('userFunction_timeIntegerToString', timeIntegerToString);
     const result = database

@@ -1,4 +1,4 @@
-import { getDatabaseConnection } from '../helpers/database.helpers.js';
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js';
 export default function getWorkOrderValidationRepairIds(workOrderNumbers, workOrderType = 'faster') {
     const workOrderWhereClause = [];
     const sqlParameters = [workOrderType];
@@ -6,7 +6,7 @@ export default function getWorkOrderValidationRepairIds(workOrderNumbers, workOr
         workOrderWhereClause.push('workOrderNumber = ?');
         sqlParameters.push(workOrderNumber);
     }
-    const database = getDatabaseConnection();
+    const database = getInventoryScannerDatabaseConnection();
     const result = database
         .prepare(`select repairId
         from WorkOrderValidationRecords

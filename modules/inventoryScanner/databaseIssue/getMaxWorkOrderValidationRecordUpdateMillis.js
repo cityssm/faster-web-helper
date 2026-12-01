@@ -1,6 +1,6 @@
-import { getDatabaseConnection } from '../helpers/database.helpers.js';
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js';
 export default function getMaxWorkOrderValidationRecordUpdateMillis(workOrderType) {
-    const database = getDatabaseConnection();
+    const database = getInventoryScannerDatabaseConnection();
     let sql = `select max(recordUpdate_timeMillis) as maxValue
     from WorkOrderValidationRecords
     where recordDelete_timeMillis is null`;

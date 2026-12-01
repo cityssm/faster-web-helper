@@ -2,11 +2,11 @@ import { DatabaseSync } from 'node:sqlite'
 
 import {
   type SettingName,
-  getDatabaseConnection
+  getInventoryScannerDatabaseConnection
 } from '../helpers/database.helpers.js'
 
 export default function deleteSetting(settingName: SettingName): boolean {
-  const database = getDatabaseConnection()
+  const database = getInventoryScannerDatabaseConnection()
 
   const result = database
     .prepare(

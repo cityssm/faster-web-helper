@@ -10,7 +10,7 @@ import createSyncErrorLogRecord from '../databaseIssue/createSyncErrorLogRecord.
 import getLatestSyncErrorLog from '../databaseIssue/getLatestSyncErrorLog.js';
 import getScannerRecords from '../databaseIssue/getScannerRecords.js';
 import { updateScannerRecordSyncFields } from '../databaseIssue/updateScannerRecordSyncFields.js';
-import { getDatabaseConnection } from '../helpers/database.helpers.js';
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js';
 import { moduleName } from '../helpers/module.helpers.js';
 export const taskName = 'Download FASTER Message Log';
 export const taskUser = 'faster.w603';
@@ -35,7 +35,7 @@ async function downloadFasterMessageLog() {
         debug('No IIU log errors identified in the past four months.');
         return;
     }
-    const database = getDatabaseConnection();
+    const database = getInventoryScannerDatabaseConnection();
     const latestLogEntry = getLatestSyncErrorLog('faster', database);
     const lastRecordedLogId = latestLogEntry === undefined ? 0 : Number.parseInt(latestLogEntry.logId, 10);
     let errorsRecords = 0;

@@ -1,4 +1,4 @@
-import { getDatabaseConnection } from '../helpers/database.helpers.js'
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js'
 import { scannerKeyToUserName } from '../helpers/scanner.helpers.js'
 
 export default function deleteScannerRecord(
@@ -6,7 +6,7 @@ export default function deleteScannerRecord(
   deleteUser?: FasterWebHelperSessionUser,
   scannerKey?: string
 ): boolean {
-  const database = getDatabaseConnection()
+  const database = getInventoryScannerDatabaseConnection()
 
   let userName = ''
 

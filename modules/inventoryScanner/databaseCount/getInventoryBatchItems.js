@@ -1,7 +1,7 @@
 import { dateIntegerToString, timeIntegerToString } from '@cityssm/utils-datetime';
-import { getDatabaseConnection } from '../helpers/database.helpers.js';
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js';
 export function getInventoryBatchItems(batchId, filters = {}, connectedDatabase) {
-    const database = connectedDatabase ?? getDatabaseConnection();
+    const database = connectedDatabase ?? getInventoryScannerDatabaseConnection();
     let whereClause = '';
     const parameters = [batchId];
     if ((filters.itemNumberFilter ?? '') !== '') {

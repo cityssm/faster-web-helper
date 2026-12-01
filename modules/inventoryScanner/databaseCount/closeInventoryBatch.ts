@@ -1,12 +1,12 @@
 import { dateToInteger, dateToTimeInteger } from '@cityssm/utils-datetime'
 
-import { getDatabaseConnection } from '../helpers/database.helpers.js'
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js'
 
 export default function closeInventoryBatch(
   batchId: number | string,
   user: FasterWebHelperSessionUser
 ): boolean {
-  const database = getDatabaseConnection()
+  const database = getInventoryScannerDatabaseConnection()
 
   const rightNow = new Date()
 

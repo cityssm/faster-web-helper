@@ -1,6 +1,6 @@
 import { dateToInteger, dateToTimeInteger } from '@cityssm/utils-datetime';
 import { getItemValidationRecordsByItemNumber } from '../databaseIssue/getItemValidationRecords.js';
-import { getDatabaseConnection } from '../helpers/database.helpers.js';
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js';
 import { getOpenedInventoryBatch } from './getInventoryBatch.js';
 export default function createOrUpdateInventoryBatchItem(form, user) {
     const openBatch = getOpenedInventoryBatch(false, false, user);
@@ -21,7 +21,7 @@ export default function createOrUpdateInventoryBatchItem(form, user) {
             message: 'The batch does not match the open batch.'
         };
     }
-    const database = getDatabaseConnection();
+    const database = getInventoryScannerDatabaseConnection();
     let itemStoreroom = form.itemStoreroom ?? '';
     if (itemStoreroom === '') {
         const possibleItems = getItemValidationRecordsByItemNumber(form.itemNumber, '', database);

@@ -1,6 +1,6 @@
 import { DatabaseSync } from 'node:sqlite'
 
-import { getDatabaseConnection } from '../helpers/database.helpers.js'
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js'
 import type { WorkOrderType, WorkOrderValidationRecord } from '../types.js'
 
 export default function getWorkOrderValidation(
@@ -12,7 +12,7 @@ export default function getWorkOrderValidation(
   includeDeleted: boolean,
   connectedDatabase?: DatabaseSync
 ): WorkOrderValidationRecord | undefined {
-  const database = connectedDatabase ?? getDatabaseConnection()
+  const database = connectedDatabase ?? getInventoryScannerDatabaseConnection()
 
   const sqlParameters: Array<number | string> = [
     validationRecord.workOrderNumber,

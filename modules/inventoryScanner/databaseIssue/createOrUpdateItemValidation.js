@@ -1,7 +1,7 @@
-import { getDatabaseConnection } from '../helpers/database.helpers.js';
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js';
 import getItemValidation from './getItemValidation.js';
 export default function createOrUpdateItemValidation(validationRecord, timeMillis) {
-    const database = getDatabaseConnection();
+    const database = getInventoryScannerDatabaseConnection();
     const databaseRecord = getItemValidation(validationRecord.itemStoreroom, validationRecord.itemNumber, true, database);
     if (databaseRecord === undefined) {
         database

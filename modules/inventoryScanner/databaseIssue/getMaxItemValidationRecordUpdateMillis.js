@@ -1,6 +1,6 @@
-import { getDatabaseConnection } from '../helpers/database.helpers.js';
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js';
 export default function getMaxItemValidationRecordUpdateMillis(itemNumberPrefix = '') {
-    const database = getDatabaseConnection();
+    const database = getInventoryScannerDatabaseConnection();
     const result = database
         .prepare(`select max(recordUpdate_timeMillis) as maxValue
         from ItemValidationRecords

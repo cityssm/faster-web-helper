@@ -1,6 +1,6 @@
-import { getDatabaseConnection } from '../helpers/database.helpers.js';
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js';
 export default function getUnsyncedWorkOrderNumbersAndRepairIds(workOrderType = 'faster') {
-    const database = getDatabaseConnection();
+    const database = getInventoryScannerDatabaseConnection();
     const records = database
         .prepare(`select workOrderNumber, repairId from InventoryScannerRecords
         where recordSync_timeMillis is null

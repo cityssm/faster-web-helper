@@ -1,6 +1,6 @@
-import { getDatabaseConnection } from '../helpers/database.helpers.js';
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js';
 export function updateScannerRecordField(recordId, fieldToUpdate, fieldValue, updateUserName) {
-    const database = getDatabaseConnection();
+    const database = getInventoryScannerDatabaseConnection();
     const result = database
         .prepare(`update InventoryScannerRecords
         set ${fieldToUpdate} = ?,

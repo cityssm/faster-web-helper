@@ -1,6 +1,6 @@
-import { getDatabaseConnection } from '../helpers/database.helpers.js';
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js';
 export default function syncInventoryBatch(batchId, user) {
-    const database = getDatabaseConnection();
+    const database = getInventoryScannerDatabaseConnection();
     const result = database
         .prepare(`update InventoryBatches
         set recordSync_userName = ?,

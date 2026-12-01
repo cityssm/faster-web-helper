@@ -1,9 +1,9 @@
-import { getDatabaseConnection } from '../helpers/database.helpers.js'
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js'
 
 export function markPendingScannerRecordsForSync(
   updateUser: FasterWebHelperSessionUser
 ): number {
-  const database = getDatabaseConnection()
+  const database = getInventoryScannerDatabaseConnection()
 
   const result = database
     .prepare(

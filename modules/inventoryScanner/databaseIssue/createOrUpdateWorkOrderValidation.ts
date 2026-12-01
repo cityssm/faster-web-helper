@@ -1,6 +1,6 @@
 /* eslint-disable unicorn/no-null */
 
-import { getDatabaseConnection } from '../helpers/database.helpers.js'
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js'
 import type { WorkOrderValidationRecord } from '../types.js'
 
 import getWorkOrderValidation from './getWorkOrderValidation.js'
@@ -9,7 +9,7 @@ export default function createOrUpdateWorkOrderValidation(
   validationRecord: WorkOrderValidationRecord,
   timeMillis: number
 ): void {
-  const database = getDatabaseConnection()
+  const database = getInventoryScannerDatabaseConnection()
 
   const databaseRecord = getWorkOrderValidation(
     {

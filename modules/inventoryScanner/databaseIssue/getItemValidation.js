@@ -1,6 +1,6 @@
-import { getDatabaseConnection } from '../helpers/database.helpers.js';
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js';
 export default function getItemValidation(itemStoreroom, itemNumber, includeDeleted, connectedDatabase) {
-    const database = connectedDatabase ?? getDatabaseConnection();
+    const database = connectedDatabase ?? getInventoryScannerDatabaseConnection();
     const result = database
         .prepare(`select itemStoreroom, itemNumberPrefix, itemNumber,
         itemDescription, availableQuantity, unitPrice

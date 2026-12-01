@@ -3,12 +3,12 @@ import { getConfigProperty } from '../../../helpers/config.helpers.js';
 import { scannerKeyToUserName } from '../helpers/scanner.helpers.js';
 import { getWorkOrderTypeFromWorkOrderNumber } from '../helpers/workOrders.helpers.js';
 import { getItemValidationRecordsByItemNumber } from './getItemValidationRecords.js';
-import { getDatabaseConnection } from '../helpers/database.helpers.js';
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js';
 const secondaryWorkOrderNumber = getConfigProperty('modules.inventoryScanner.fasterSync.sendCopyToWorktech.worktechWorkOrderNumber');
 const secondarySyncIsEnabled = getConfigProperty('modules.inventoryScanner.fasterSync.sendCopyToWorktech.isEnabled') && secondaryWorkOrderNumber !== '';
 export default function createOrUpdateScannerRecord(scannerRecord) {
     const rightNow = new Date();
-    const database = getDatabaseConnection();
+    const database = getInventoryScannerDatabaseConnection();
     const itemNumber = scannerRecord.itemType === 'stock'
         ? scannerRecord.itemNumber
         : scannerRecord.itemNumberSuffix;

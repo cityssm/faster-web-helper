@@ -1,11 +1,11 @@
 /* eslint-disable @typescript-eslint/no-restricted-types */
 
-import { getDatabaseConnection } from '../helpers/database.helpers.js'
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js'
 
 export default function getMaxItemValidationRecordUpdateMillis(
   itemNumberPrefix = ''
 ): number {
-  const database = getDatabaseConnection()
+  const database = getInventoryScannerDatabaseConnection()
 
   const result = database
     .prepare(

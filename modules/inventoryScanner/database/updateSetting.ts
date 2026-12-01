@@ -4,7 +4,7 @@ import Debug from 'debug'
 
 import { DEBUG_NAMESPACE } from '../../../debug.config.js'
 import {
-  getDatabaseConnection,
+  getInventoryScannerDatabaseConnection,
   type SettingName
 } from '../helpers/database.helpers.js'
 import { moduleName } from '../helpers/module.helpers.js'
@@ -29,7 +29,7 @@ export default function updateSetting(
   let database: DatabaseSync | undefined
 
   try {
-    database = getDatabaseConnection()
+    database = getInventoryScannerDatabaseConnection()
 
     const result = database
       .prepare(

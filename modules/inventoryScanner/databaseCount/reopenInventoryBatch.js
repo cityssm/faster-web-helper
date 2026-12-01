@@ -1,4 +1,4 @@
-import { getDatabaseConnection } from '../helpers/database.helpers.js';
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js';
 import { getOpenedInventoryBatch } from './getInventoryBatch.js';
 export default function reopenInventoryBatch(batchId, user) {
     const openBatch = getOpenedInventoryBatch(false, false, user);
@@ -8,7 +8,7 @@ export default function reopenInventoryBatch(batchId, user) {
             message: 'Another inventory batch is already open.'
         };
     }
-    const database = getDatabaseConnection();
+    const database = getInventoryScannerDatabaseConnection();
     const result = database
         .prepare(`update InventoryBatches
         set closeDate = null,

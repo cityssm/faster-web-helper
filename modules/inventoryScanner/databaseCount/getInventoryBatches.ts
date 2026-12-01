@@ -4,7 +4,7 @@ import {
   timeIntegerToString
 } from '@cityssm/utils-datetime'
 
-import { getDatabaseConnection } from '../helpers/database.helpers.js'
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js'
 import type { InventoryBatch } from '../types.js'
 
 type GetInventoryBatchesFilters = {
@@ -52,7 +52,7 @@ function _getInventoryBatches(
 
     order by b.openDate desc, b.openTime desc, b.batchId desc`
 
-  const database = getDatabaseConnection()
+  const database = getInventoryScannerDatabaseConnection()
 
   database.function('userFunction_dateIntegerToString', dateIntegerToString)
   database.function('userFunction_timeIntegerToString', timeIntegerToString)

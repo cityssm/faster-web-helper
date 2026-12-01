@@ -1,6 +1,6 @@
-import { getDatabaseConnection } from '../helpers/database.helpers.js';
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js';
 export default function getSetting(settingName) {
-    const database = getDatabaseConnection();
+    const database = getInventoryScannerDatabaseConnection();
     const setting = database
         .prepare(`select settingValue
         from InventoryScannerSettings
@@ -10,7 +10,7 @@ export default function getSetting(settingName) {
     return setting?.settingValue;
 }
 export function getSettingValues(settingName) {
-    const database = getDatabaseConnection();
+    const database = getInventoryScannerDatabaseConnection();
     const settingValues = database
         .prepare(`select previousSettingValue, settingValue
         from InventoryScannerSettings

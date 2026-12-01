@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-restricted-types */
 
-import { getDatabaseConnection } from '../helpers/database.helpers.js'
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js'
 import type { WorkOrderType } from '../types.js'
 
 export default function getUnsyncedWorkOrderNumbersAndRepairIds(
@@ -9,7 +9,7 @@ export default function getUnsyncedWorkOrderNumbersAndRepairIds(
   repairIds: number[]
   workOrderNumbers: string[]
 } {
-  const database = getDatabaseConnection()
+  const database = getInventoryScannerDatabaseConnection()
 
   const records = database
     .prepare(

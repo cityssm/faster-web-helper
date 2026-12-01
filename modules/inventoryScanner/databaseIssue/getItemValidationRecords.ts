@@ -1,12 +1,12 @@
 import { DatabaseSync } from 'node:sqlite'
 
-import { getDatabaseConnection } from '../helpers/database.helpers.js'
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js'
 import type { ItemValidationRecord } from '../types.js'
 
 export default function getItemValidationRecords(
   itemNumberPrefix?: string
 ): ItemValidationRecord[] {
-  const database = getDatabaseConnection()
+  const database = getInventoryScannerDatabaseConnection()
 
   let sql = `select itemStoreroom, itemNumberPrefix, itemNumber,
     itemDescription, availableQuantity, unitPrice
@@ -36,7 +36,7 @@ export function getItemValidationRecordsByItemNumber(
   itemNumberPrefix: string,
   connectedDatabase?: DatabaseSync
 ): ItemValidationRecord[] {
-  const database = connectedDatabase ?? getDatabaseConnection()
+  const database = connectedDatabase ?? getInventoryScannerDatabaseConnection()
 
   const result = database
     .prepare(

@@ -5,7 +5,7 @@ import {
   timeIntegerToString
 } from '@cityssm/utils-datetime'
 
-import { getDatabaseConnection } from '../helpers/database.helpers.js'
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js'
 import type { InventoryBatchItem } from '../types.js'
 
 export type GetInventoryBatchItemsFilters = {
@@ -19,7 +19,7 @@ export function getInventoryBatchItems(
   filters: GetInventoryBatchItemsFilters = {},
   connectedDatabase?: DatabaseSync
 ): InventoryBatchItem[] {
-  const database = connectedDatabase ?? getDatabaseConnection()
+  const database = connectedDatabase ?? getInventoryScannerDatabaseConnection()
 
   let whereClause = ''
   const parameters: Array<number | string> = [batchId]

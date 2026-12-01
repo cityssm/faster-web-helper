@@ -1,5 +1,5 @@
 import { dateIntegerToString, dateToInteger, timeIntegerToString } from '@cityssm/utils-datetime';
-import { getDatabaseConnection } from '../helpers/database.helpers.js';
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js';
 function _getInventoryBatches(filters) {
     const sql = `select b.batchId,
 
@@ -38,7 +38,7 @@ function _getInventoryBatches(filters) {
       b.recordUpdate_userName, b.recordUpdate_timeMillis
 
     order by b.openDate desc, b.openTime desc, b.batchId desc`;
-    const database = getDatabaseConnection();
+    const database = getInventoryScannerDatabaseConnection();
     database.function('userFunction_dateIntegerToString', dateIntegerToString);
     database.function('userFunction_timeIntegerToString', timeIntegerToString);
     const batches = database.prepare(sql).all();

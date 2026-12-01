@@ -1,11 +1,11 @@
-import { getDatabaseConnection } from '../helpers/database.helpers.js'
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js'
 import type { WorkOrderType, WorkOrderValidationRecord } from '../types.js'
 
 export default function getWorkOrderValidationRecords(
   workOrderNumber: string,
   workOrderType: WorkOrderType
 ): WorkOrderValidationRecord[] {
-  const database = getDatabaseConnection()
+  const database = getInventoryScannerDatabaseConnection()
 
   const result = database
     .prepare(

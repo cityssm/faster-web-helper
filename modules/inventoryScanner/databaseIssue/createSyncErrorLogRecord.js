@@ -1,7 +1,7 @@
 import { dateToInteger, dateToTimeInteger } from '@cityssm/utils-datetime';
-import { getDatabaseConnection } from '../helpers/database.helpers.js';
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js';
 export default function createSyncErrorLogRecord(syncLogError, connectedDatabase) {
-    const database = connectedDatabase ?? getDatabaseConnection();
+    const database = connectedDatabase ?? getInventoryScannerDatabaseConnection();
     database
         .prepare(`insert into InventoryScannerSyncErrorLog (
           workOrderType, logId, logDate, logTime, logMessage,

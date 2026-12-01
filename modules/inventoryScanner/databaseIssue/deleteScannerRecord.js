@@ -1,7 +1,7 @@
-import { getDatabaseConnection } from '../helpers/database.helpers.js';
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js';
 import { scannerKeyToUserName } from '../helpers/scanner.helpers.js';
 export default function deleteScannerRecord(recordId, deleteUser, scannerKey) {
-    const database = getDatabaseConnection();
+    const database = getInventoryScannerDatabaseConnection();
     let userName = '';
     if (deleteUser !== undefined) {
         userName = deleteUser.userName;

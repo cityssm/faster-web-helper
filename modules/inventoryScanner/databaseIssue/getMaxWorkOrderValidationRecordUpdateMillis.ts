@@ -1,12 +1,12 @@
 /* eslint-disable @typescript-eslint/no-restricted-types */
 
-import { getDatabaseConnection } from '../helpers/database.helpers.js'
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js'
 import type { WorkOrderType } from '../types.js'
 
 export default function getMaxWorkOrderValidationRecordUpdateMillis(
   workOrderType?: WorkOrderType
 ): number {
-  const database = getDatabaseConnection()
+  const database = getInventoryScannerDatabaseConnection()
 
   let sql = /* sql */ `select max(recordUpdate_timeMillis) as maxValue
     from WorkOrderValidationRecords

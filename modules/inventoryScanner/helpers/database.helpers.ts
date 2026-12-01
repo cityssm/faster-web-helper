@@ -17,7 +17,7 @@ const debug = Debug(
 
 const databasePath = 'data/inventoryScanner.db'
 
-export function getDatabaseConnection(readOnly = false) {
+export function getInventoryScannerDatabaseConnection(readOnly = false) {
   return new DatabaseSync(databasePath, { readOnly, timeout: 5000 })
 }
 
@@ -158,7 +158,7 @@ export function initializeInventoryScannerDatabase(): boolean {
 
   let success = false
 
-  const database = getDatabaseConnection()
+  const database = getInventoryScannerDatabaseConnection()
 
   database.exec('PRAGMA journal_mode = WAL')
 

@@ -1,6 +1,6 @@
 /* eslint-disable unicorn/no-null */
 
-import { getDatabaseConnection } from '../helpers/database.helpers.js'
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js'
 import { getWorkOrderTypeFromWorkOrderNumber } from '../helpers/workOrders.helpers.js'
 
 export type UpdateScannerRecordForm = {
@@ -21,7 +21,7 @@ export function updateScannerRecord(
   recordForm: UpdateScannerRecordForm,
   updateUser: FasterWebHelperSessionUser
 ): boolean {
-  const database = getDatabaseConnection()
+  const database = getInventoryScannerDatabaseConnection()
 
   const workOrderType =
     recordForm.workOrderType ??

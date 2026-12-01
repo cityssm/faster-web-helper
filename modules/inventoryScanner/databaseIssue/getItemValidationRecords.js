@@ -1,6 +1,6 @@
-import { getDatabaseConnection } from '../helpers/database.helpers.js';
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js';
 export default function getItemValidationRecords(itemNumberPrefix) {
-    const database = getDatabaseConnection();
+    const database = getInventoryScannerDatabaseConnection();
     let sql = `select itemStoreroom, itemNumberPrefix, itemNumber,
     itemDescription, availableQuantity, unitPrice
     from ItemValidationRecords
@@ -18,7 +18,7 @@ export default function getItemValidationRecords(itemNumberPrefix) {
     return result;
 }
 export function getItemValidationRecordsByItemNumber(itemNumber, itemNumberPrefix, connectedDatabase) {
-    const database = connectedDatabase ?? getDatabaseConnection();
+    const database = connectedDatabase ?? getInventoryScannerDatabaseConnection();
     const result = database
         .prepare(`select itemStoreroom, itemNumberPrefix, itemNumber,
         itemDescription, availableQuantity, unitPrice

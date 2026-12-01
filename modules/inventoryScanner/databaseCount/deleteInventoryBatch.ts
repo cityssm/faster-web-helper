@@ -1,10 +1,10 @@
-import { getDatabaseConnection } from '../helpers/database.helpers.js'
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js'
 
 export default function deleteInventoryBatch(
   batchId: number | string,
   user: FasterWebHelperSessionUser
 ): boolean {
-  const database = getDatabaseConnection()
+  const database = getInventoryScannerDatabaseConnection()
 
   const result = database
     .prepare(

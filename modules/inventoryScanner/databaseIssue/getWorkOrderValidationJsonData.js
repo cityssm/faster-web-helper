@@ -1,6 +1,6 @@
-import { getDatabaseConnection } from '../helpers/database.helpers.js';
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js';
 export default function getWorkOrderValidationJsonData(workOrderNumber, workOrderType, repairId) {
-    const database = getDatabaseConnection();
+    const database = getInventoryScannerDatabaseConnection();
     const sqlParameters = [workOrderNumber, workOrderType];
     if (repairId !== undefined) {
         sqlParameters.push(repairId);

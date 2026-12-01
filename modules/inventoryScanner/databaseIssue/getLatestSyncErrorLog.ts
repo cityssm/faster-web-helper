@@ -5,7 +5,7 @@ import {
   timeIntegerToString
 } from '@cityssm/utils-datetime'
 
-import { getDatabaseConnection } from '../helpers/database.helpers.js'
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js'
 import type {
   InventoryScannerSyncErrorLogRecord,
   WorkOrderType
@@ -15,7 +15,7 @@ export default function getLatestSyncErrorLog(
   workOrderType: WorkOrderType,
   connectedDatabase?: DatabaseSync
 ): InventoryScannerSyncErrorLogRecord | undefined {
-  const database = connectedDatabase ?? getDatabaseConnection()
+  const database = connectedDatabase ?? getInventoryScannerDatabaseConnection()
 
   database.function('userFunction_dateIntegerToString', dateIntegerToString)
   database.function('userFunction_timeIntegerToString', timeIntegerToString)

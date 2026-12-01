@@ -1,6 +1,6 @@
 import { DatabaseSync } from 'node:sqlite'
 
-import { getDatabaseConnection } from '../helpers/database.helpers.js'
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js'
 import type { ItemValidationRecord } from '../types.js'
 
 export default function getItemValidation(
@@ -9,7 +9,7 @@ export default function getItemValidation(
   includeDeleted: boolean,
   connectedDatabase?: DatabaseSync
 ): ItemValidationRecord | undefined {
-  const database = connectedDatabase ?? getDatabaseConnection()
+  const database = connectedDatabase ?? getInventoryScannerDatabaseConnection()
 
   const result = database
     .prepare(

@@ -1,6 +1,6 @@
 import Debug from 'debug';
 import { DEBUG_NAMESPACE } from '../../../debug.config.js';
-import { getDatabaseConnection } from '../helpers/database.helpers.js';
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js';
 import { moduleName } from '../helpers/module.helpers.js';
 const debug = Debug(`${DEBUG_NAMESPACE}:${moduleName}:updateSetting`);
 const maxRetries = 3;
@@ -11,7 +11,7 @@ export default function updateSetting(settingName, settingValue, retriesRemainin
     }
     let database;
     try {
-        database = getDatabaseConnection();
+        database = getInventoryScannerDatabaseConnection();
         const result = database
             .prepare(`update InventoryScannerSettings
           set previousSettingValue = settingValue,

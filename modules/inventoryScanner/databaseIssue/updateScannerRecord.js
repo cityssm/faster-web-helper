@@ -1,7 +1,7 @@
-import { getDatabaseConnection } from '../helpers/database.helpers.js';
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js';
 import { getWorkOrderTypeFromWorkOrderNumber } from '../helpers/workOrders.helpers.js';
 export function updateScannerRecord(recordForm, updateUser) {
-    const database = getDatabaseConnection();
+    const database = getInventoryScannerDatabaseConnection();
     const workOrderType = recordForm.workOrderType ??
         getWorkOrderTypeFromWorkOrderNumber(recordForm.workOrderNumber);
     const result = database

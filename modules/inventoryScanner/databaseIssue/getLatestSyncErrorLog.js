@@ -1,7 +1,7 @@
 import { dateIntegerToString, timeIntegerToString } from '@cityssm/utils-datetime';
-import { getDatabaseConnection } from '../helpers/database.helpers.js';
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js';
 export default function getLatestSyncErrorLog(workOrderType, connectedDatabase) {
-    const database = connectedDatabase ?? getDatabaseConnection();
+    const database = connectedDatabase ?? getInventoryScannerDatabaseConnection();
     database.function('userFunction_dateIntegerToString', dateIntegerToString);
     database.function('userFunction_timeIntegerToString', timeIntegerToString);
     const row = database

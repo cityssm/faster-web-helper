@@ -1,5 +1,5 @@
 import { dateIntegerToString, dateToInteger, dateToTimeInteger, timeIntegerToString } from '@cityssm/utils-datetime';
-import { getDatabaseConnection } from '../helpers/database.helpers.js';
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js';
 import { getInventoryBatchItems } from './getInventoryBatchItems.js';
 function _getInventoryBatch(filters, includeBatchItems = false, connectedDatabase) {
     const sqlParameters = [];
@@ -32,7 +32,7 @@ function _getInventoryBatch(filters, includeBatchItems = false, connectedDatabas
         sql += ' and batchId = ?';
         sqlParameters.push(filters.batchId);
     }
-    const database = connectedDatabase ?? getDatabaseConnection();
+    const database = connectedDatabase ?? getInventoryScannerDatabaseConnection();
     database.function('userFunction_dateIntegerToString', dateIntegerToString);
     database.function('userFunction_timeIntegerToString', timeIntegerToString);
     const result = database.prepare(sql).get(...sqlParameters);
@@ -55,7 +55,7 @@ export default function getInventoryBatch(batchId, batchItemFilters = {}) {
     }, true);
 }
 export function getOpenedInventoryBatch(includeBatchItems = false, createIfNotExists = false, user) {
-    const database = getDatabaseConnection();
+    const database = getInventoryScannerDatabaseConnection();
     let openBatch = _getInventoryBatch({ isOpened: true }, includeBatchItems, database);
     if (openBatch === undefined && createIfNotExists) {
         const rightNow = new Date();

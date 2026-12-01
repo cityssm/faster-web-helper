@@ -4,7 +4,7 @@ import { DatabaseSync } from 'node:sqlite'
 
 import { dateToInteger, dateToTimeInteger } from '@cityssm/utils-datetime'
 
-import { getDatabaseConnection } from '../helpers/database.helpers.js'
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js'
 import type { WorkOrderType } from '../types.js'
 
 type CreateSyncErrorLogRecord = {
@@ -25,7 +25,7 @@ export default function createSyncErrorLogRecord(
   syncLogError: CreateSyncErrorLogRecord,
   connectedDatabase?: DatabaseSync
 ): void {
-  const database = connectedDatabase ?? getDatabaseConnection()
+  const database = connectedDatabase ?? getInventoryScannerDatabaseConnection()
 
   database
     .prepare(

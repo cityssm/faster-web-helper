@@ -1,7 +1,7 @@
 import { dateToInteger, dateToTimeInteger } from '@cityssm/utils-datetime'
 
 import { getItemValidationRecordsByItemNumber } from '../databaseIssue/getItemValidationRecords.js'
-import { getDatabaseConnection } from '../helpers/database.helpers.js'
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js'
 
 import { getOpenedInventoryBatch } from './getInventoryBatch.js'
 
@@ -63,7 +63,7 @@ export default function createOrUpdateInventoryBatchItem(
    * Get the item storeroom from the item validation records
    */
 
-  const database = getDatabaseConnection()
+  const database = getInventoryScannerDatabaseConnection()
 
   let itemStoreroom = form.itemStoreroom ?? ''
 

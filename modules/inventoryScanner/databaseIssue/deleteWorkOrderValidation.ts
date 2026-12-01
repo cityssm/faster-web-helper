@@ -1,4 +1,4 @@
-import { getDatabaseConnection } from '../helpers/database.helpers.js'
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js'
 import type { WorkOrderType } from '../types.js'
 
 const primaryKeyColumn =
@@ -8,7 +8,7 @@ export default function deleteWorkOrderValidation(
   repairId: number,
   workOrderType: WorkOrderType = 'faster'
 ): void {
-  const database = getDatabaseConnection()
+  const database = getInventoryScannerDatabaseConnection()
 
   const result = database
     .prepare(

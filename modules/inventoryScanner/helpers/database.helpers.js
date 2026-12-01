@@ -5,7 +5,7 @@ import { DEBUG_NAMESPACE } from '../../../debug.config.js';
 import { moduleName } from './module.helpers.js';
 const debug = Debug(`${DEBUG_NAMESPACE}:${camelcase(moduleName)}:databaseHelpers`);
 const databasePath = 'data/inventoryScanner.db';
-export function getDatabaseConnection(readOnly = false) {
+export function getInventoryScannerDatabaseConnection(readOnly = false) {
     return new DatabaseSync(databasePath, { readOnly, timeout: 5000 });
 }
 const createStatements = [
@@ -136,7 +136,7 @@ const createStatements = [
 export function initializeInventoryScannerDatabase() {
     debug(`Checking for ${databasePath}`);
     let success = false;
-    const database = getDatabaseConnection();
+    const database = getInventoryScannerDatabaseConnection();
     database.exec('PRAGMA journal_mode = WAL');
     const row = database
         .prepare(`select name from sqlite_master

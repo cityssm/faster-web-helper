@@ -2,7 +2,7 @@
 
 import { DatabaseSync } from 'node:sqlite'
 
-import { getDatabaseConnection } from '../helpers/database.helpers.js'
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js'
 import type { WorkOrderType } from '../types.js'
 
 export type UpdateScannerRecordSyncFieldsForm = {
@@ -17,7 +17,7 @@ export function updateScannerRecordSyncFields(
   recordForm: UpdateScannerRecordSyncFieldsForm,
   connectedDatabase?: DatabaseSync
 ): boolean {
-  const database = connectedDatabase ?? getDatabaseConnection()
+  const database = connectedDatabase ?? getInventoryScannerDatabaseConnection()
 
   let result = database
     .prepare(

@@ -12,7 +12,7 @@ import createSyncErrorLogRecord from '../databaseIssue/createSyncErrorLogRecord.
 import getLatestSyncErrorLog from '../databaseIssue/getLatestSyncErrorLog.js'
 import getScannerRecords from '../databaseIssue/getScannerRecords.js'
 import { updateScannerRecordSyncFields } from '../databaseIssue/updateScannerRecordSyncFields.js'
-import { getDatabaseConnection } from '../helpers/database.helpers.js'
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js'
 import { moduleName } from '../helpers/module.helpers.js'
 import type { InventoryScannerRecord } from '../types.js'
 
@@ -64,7 +64,7 @@ async function downloadFasterMessageLog(): Promise<void> {
    * Get the last recorded log id
    */
 
-  const database = getDatabaseConnection()
+  const database = getInventoryScannerDatabaseConnection()
 
   const latestLogEntry = getLatestSyncErrorLog('faster', database)
 

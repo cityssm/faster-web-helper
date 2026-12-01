@@ -1,4 +1,4 @@
-import { getDatabaseConnection } from '../helpers/database.helpers.js'
+import { getInventoryScannerDatabaseConnection } from '../helpers/database.helpers.js'
 
 type ScannerRecordUpdateField =
   'itemDescription' | 'itemStoreroom' | 'repairId' | 'unitPrice'
@@ -9,7 +9,7 @@ export function updateScannerRecordField(
   fieldValue: number | string,
   updateUserName: string
 ): boolean {
-  const database = getDatabaseConnection()
+  const database = getInventoryScannerDatabaseConnection()
 
   const result = database
     .prepare(
