@@ -1,9 +1,8 @@
-import { DatabaseSync } from 'node:sqlite';
 import { generateKeyGuid } from '../helpers/users.helpers.js';
-import { databasePath } from './helpers.userDatabase.js';
+import { getUserDatabaseConnection } from './helpers.userDatabase.js';
 export default function createUser(user) {
     const rightNow = Date.now();
-    const database = new DatabaseSync(databasePath);
+    const database = getUserDatabaseConnection();
     const userRecord = database
         .prepare(`select recordDelete_timeMillis
         from Users
@@ -19,7 +18,9 @@ export default function createUser(user) {
             .run(user.userName, user.fasterWebUserName ?? null, user.emailAddress ?? null, user.userKeyGuid ?? generateKeyGuid(), user.userName, rightNow, user.userName, rightNow);
     }
     else if (userRecord.recordDelete_timeMillis !== null) {
-        database.prepare('delete from UserSettings where userName = ?').run(user.userName);
+        database
+            .prepare('delete from UserSettings where userName = ?')
+            .run(user.userName);
         database
             .prepare(`update Users
           set fasterWebUserName = ?,

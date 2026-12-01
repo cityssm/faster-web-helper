@@ -1,10 +1,7 @@
-import { DatabaseSync } from 'node:sqlite';
 import { getUserSettings } from './getUserSettings.js';
-import { databasePath } from './helpers.userDatabase.js';
+import { getUserDatabaseConnection } from './helpers.userDatabase.js';
 export function getUsers() {
-    const database = new DatabaseSync(databasePath, {
-        readOnly: true
-    });
+    const database = getUserDatabaseConnection();
     const users = database
         .prepare(`select userName, fasterWebUserName, emailAddress, userKeyGuid
         from Users

@@ -1,12 +1,8 @@
-import { DatabaseSync } from 'node:sqlite'
-
 import { getUserSettings } from './getUserSettings.js'
-import { databasePath } from './helpers.userDatabase.js'
+import { getUserDatabaseConnection } from './helpers.userDatabase.js'
 
 export function getUsers(): FasterWebHelperSessionUser[] {
-  const database = new DatabaseSync(databasePath, {
-    readOnly: true
-  })
+  const database = getUserDatabaseConnection()
 
   const users = database
     .prepare(

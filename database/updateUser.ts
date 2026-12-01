@@ -1,10 +1,11 @@
-import { DatabaseSync } from 'node:sqlite'
-
 import { userSettingNames } from '../helpers/userSettings.helpers.js'
 
-import { databasePath } from './helpers.userDatabase.js'
+import { getUserDatabaseConnection } from './helpers.userDatabase.js'
 
-export type DoUpdateUserForm = Record<(typeof userSettingNames)[number], string> & {
+export type DoUpdateUserForm = Record<
+  (typeof userSettingNames)[number],
+  string
+> & {
   userName: string
 
   emailAddress: string
@@ -17,7 +18,7 @@ export default function updateUser(
 ): boolean {
   const rightNow = Date.now()
 
-  const database = new DatabaseSync(databasePath)
+  const database = getUserDatabaseConnection()
 
   database
     .prepare(

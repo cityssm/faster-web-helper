@@ -2,7 +2,7 @@ import { DatabaseSync } from 'node:sqlite';
 import Debug from 'debug';
 import { DEBUG_NAMESPACE } from '../debug.config.js';
 const debug = Debug(`${DEBUG_NAMESPACE}:helpers.userDatabase`);
-export const databasePath = 'data/users.db';
+const databasePath = 'data/users.db';
 const createStatements = [
     `create table if not exists Users (
     userName varchar(20) primary key not null,
@@ -22,9 +22,12 @@ const createStatements = [
     primary key (userName, propertyName),
     foreign key (userName) references Users (userName))`
 ];
+export function getUserDatabaseConnection() {
+    return new DatabaseSync(databasePath, { timeout: 5000 });
+}
 export function initializeUserDatabase() {
     let success = false;
-    const database = new DatabaseSync(databasePath);
+    const database = getUserDatabaseConnection();
     const row = database
         .prepare(`select name from sqlite_master
         where type = 'table'

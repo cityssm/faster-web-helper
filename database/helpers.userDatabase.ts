@@ -5,7 +5,7 @@ import { DEBUG_NAMESPACE } from '../debug.config.js'
 
 const debug = Debug(`${DEBUG_NAMESPACE}:helpers.userDatabase`)
 
-export const databasePath = 'data/users.db'
+const databasePath = 'data/users.db'
 
 const createStatements = [
   `create table if not exists Users (
@@ -28,10 +28,14 @@ const createStatements = [
     foreign key (userName) references Users (userName))`
 ]
 
+export function getUserDatabaseConnection(): DatabaseSync {
+  return new DatabaseSync(databasePath, { timeout: 5000 })
+}
+
 export function initializeUserDatabase(): boolean {
   let success = false
 
-  const database = new DatabaseSync(databasePath)
+  const database = getUserDatabaseConnection()
 
   const row = database
     .prepare(
