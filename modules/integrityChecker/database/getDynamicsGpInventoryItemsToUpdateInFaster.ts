@@ -1,8 +1,6 @@
-import { DatabaseSync } from 'node:sqlite'
-
 import fasterInventoryItemConstants from '@cityssm/faster-constants/inventory/items'
 
-import { databasePath } from './helpers.database.js'
+import { getIntegrityCheckerDatabaseConnection } from './helpers.database.js'
 
 type DynamicsGpInventoryItemToUpdate = {
   itemNumber: string
@@ -20,9 +18,7 @@ type DynamicsGpInventoryItemToUpdate = {
 }
 
 export default function getDynamicsGpInventoryItemsToUpdateInFaster(): DynamicsGpInventoryItemToUpdate[] {
-  const database = new DatabaseSync(databasePath, {
-    readOnly: true
-  })
+  const database = getIntegrityCheckerDatabaseConnection(true)
 
   const result = database
     .prepare(
@@ -44,12 +40,12 @@ export default function getDynamicsGpInventoryItemsToUpdateInFaster(): DynamicsG
         from FasterInventoryItems f
         full join DynamicsGpInventoryItems gp
           on f.itemNumber = gp.itemNumber and f.storeroom = gp.fasterStoreroom
-          
+
         where (f.itemNumber is null and gp.quantityOnHand > 0)
           or gp.itemNumber is null
           or f.itemName <> substring(gp.itemDescription, 1, ${fasterInventoryItemConstants.itemName.maxLength})
           or case when f.binLocation = 'Undefined' then '' else f.binLocation end <> substr(gp.binNumber, 1, ${fasterInventoryItemConstants.binLocation.maxLength})
-          
+
         order by gpItemName desc`
     )
     .all() as unknown as DynamicsGpInventoryItemToUpdate[]

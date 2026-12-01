@@ -1,7 +1,6 @@
 import { FasterApi } from '@cityssm/faster-api'
 import { ScheduledTask } from '@cityssm/scheduled-task'
 import { isValidVin } from '@shaggytools/nhtsa-api-wrapper'
-import { DatabaseSync } from 'node:sqlite'
 import camelCase from 'camelcase'
 import Debug from 'debug'
 
@@ -15,7 +14,7 @@ import type { TaskWorkerMessage } from '../../../../types/tasks.types.js'
 import { createOrUpdateFasterAsset } from '../../database/createOrUpdateFasterAsset.js'
 import { deleteExpiredRecords } from '../../database/deleteExpiredRecords.js'
 import getMaxFasterAssetUpdateMillis from '../../database/getMaxFasterAssetUpdateMillis.js'
-import { databasePath, timeoutMillis } from '../../database/helpers.database.js'
+import { getIntegrityCheckerDatabaseConnection } from '../../database/helpers.database.js'
 import { moduleName } from '../../helpers/module.helpers.js'
 
 export const taskName = 'Integrity Checker - Active FASTER Assets'
@@ -60,9 +59,8 @@ async function refreshFasterAssets(): Promise<void> {
     `Caching ${fasterAssetsResponse.response.results.length} FASTER asset records...`
   )
 
-  const database = new DatabaseSync(databasePath, {
-    timeout: timeoutMillis
-  })
+  const database = getIntegrityCheckerDatabaseConnection()
+
   const rightNow = Date.now()
 
   for (const fasterAsset of fasterAssetsResponse.response.results) {
@@ -131,7 +129,7 @@ const scheduledTask = new ScheduledTask(taskName, refreshFasterAssets, {
     minute: getScheduledTaskMinutes('integrityChecker_fasterAssets'),
     second: 0
   },
-  
+
   lastRunMillis: getMaxFasterAssetUpdateMillis(),
   minimumIntervalMillis: getMinimumMillisBetweenRuns(
     'integrityChecker_fasterAssets'

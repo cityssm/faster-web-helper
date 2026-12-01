@@ -1,6 +1,5 @@
 import { ScheduledTask } from '@cityssm/scheduled-task';
 import { WorkTechAPI } from '@cityssm/worktech-api';
-import { DatabaseSync } from 'node:sqlite';
 import camelCase from 'camelcase';
 import Debug from 'debug';
 import { DEBUG_NAMESPACE } from '../../../../debug.config.js';
@@ -10,7 +9,7 @@ import { createOrUpdateWorktechEquipment } from '../../database/createOrUpdateWo
 import { deleteExpiredRecords } from '../../database/deleteExpiredRecords.js';
 import getFasterAssetNumbers from '../../database/getFasterAssetNumbers.js';
 import getMaxWorktechEquipmentUpdateMillis from '../../database/getMaxWorktechEquipmentUpdateMillis.js';
-import { databasePath, timeoutMillis } from '../../database/helpers.database.js';
+import { getIntegrityCheckerDatabaseConnection } from '../../database/helpers.database.js';
 import { moduleName } from '../../helpers/module.helpers.js';
 export const taskName = 'Integrity Checker - Active Worktech Equipment';
 const debug = Debug(`${DEBUG_NAMESPACE}:${camelCase(moduleName)}:${camelCase(taskName)}`);
@@ -25,9 +24,7 @@ async function refreshWorktechEquipment() {
         debug('No FASTER assets found.');
         return;
     }
-    const database = new DatabaseSync(databasePath, {
-        timeout: timeoutMillis
-    });
+    const database = getIntegrityCheckerDatabaseConnection();
     const rightNow = Date.now();
     const worktech = new WorkTechAPI(worktechConfig);
     for (const assetNumber of fasterAssetNumbers) {

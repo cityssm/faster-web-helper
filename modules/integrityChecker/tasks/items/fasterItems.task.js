@@ -1,6 +1,5 @@
 import { FasterUnofficialAPI } from '@cityssm/faster-unofficial-api';
 import { ScheduledTask } from '@cityssm/scheduled-task';
-import { DatabaseSync } from 'node:sqlite';
 import camelCase from 'camelcase';
 import Debug from 'debug';
 import { DEBUG_NAMESPACE } from '../../../../debug.config.js';
@@ -9,7 +8,7 @@ import { getMinimumMillisBetweenRuns, getScheduledTaskMinutes } from '../../../.
 import { createOrUpdateFasterInventoryItem } from '../../database/createOrUpdateFasterInventoryItem.js';
 import { deleteExpiredRecords } from '../../database/deleteExpiredRecords.js';
 import getMaxFasterInventoryItemUpdateMillis from '../../database/getMaxFasterInventoryItemUpdateMillis.js';
-import { databasePath, timeoutMillis } from '../../database/helpers.database.js';
+import { getIntegrityCheckerDatabaseConnection } from '../../database/helpers.database.js';
 import { moduleName } from '../../helpers/module.helpers.js';
 export const taskName = 'Integrity Checker - FASTER Inventory Items';
 const debug = Debug(`${DEBUG_NAMESPACE}:${camelCase(moduleName)}:${camelCase(taskName)}`);
@@ -24,9 +23,7 @@ async function refreshFasterInventory() {
     const fasterAPI = new FasterUnofficialAPI(fasterWebConfig.tenantOrBaseUrl, fasterWebConfig.appUserName, fasterWebConfig.appPassword);
     const fasterInventoryResponse = await fasterAPI.getInventory();
     debug(`Updating cached ${fasterInventoryResponse.length} FASTER storerooms...`);
-    const database = new DatabaseSync(databasePath, {
-        timeout: timeoutMillis
-    });
+    const database = getIntegrityCheckerDatabaseConnection();
     const rightNowMillis = Date.now();
     for (const storeroom of fasterInventoryResponse) {
         if (storeroomFilter.length > 0 &&

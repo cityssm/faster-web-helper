@@ -2,7 +2,6 @@ import { DynamicsGP } from '@cityssm/dynamics-gp';
 import { FasterApi } from '@cityssm/faster-api';
 import fasterInventoryItemConstants from '@cityssm/faster-constants/inventory/items';
 import { FasterUnofficialAPI } from '@cityssm/faster-unofficial-api';
-import { DatabaseSync } from 'node:sqlite';
 import camelCase from 'camelcase';
 import Debug from 'debug';
 import { DEBUG_NAMESPACE } from '../../../../debug.config.js';
@@ -11,7 +10,7 @@ import { hasFasterApi } from '../../../../helpers/fasterWeb.helpers.js';
 import { createOrUpdateDynamicsGpInventoryItem } from '../../database/createOrUpdateDynamicsGpInventoryItem.js';
 import { deleteExpiredRecords } from '../../database/deleteExpiredRecords.js';
 import getDynamicsGpInventoryItemsToUpdateInFaster from '../../database/getDynamicsGpInventoryItemsToUpdateInFaster.js';
-import { databasePath, timeoutMillis } from '../../database/helpers.database.js';
+import { getIntegrityCheckerDatabaseConnection } from '../../database/helpers.database.js';
 import { moduleName } from '../module.helpers.js';
 const debug = Debug(`${DEBUG_NAMESPACE}:${camelCase(moduleName)}:inventoryValidation:dynamicsGp`);
 const fasterWebConfig = getConfigProperty('fasterWeb');
@@ -27,9 +26,7 @@ export async function refreshDynamicsGpInventory() {
     const dynamicsGpLocationCodes = Object.keys(gpLocationCodesToFasterStorerooms);
     const inventory = await dynamicsGp.getItemsByLocationCodes(dynamicsGpLocationCodes);
     debug(`Updating ${inventory.length} Dynamics GP inventory records...`);
-    const database = new DatabaseSync(databasePath, {
-        timeout: timeoutMillis
-    });
+    const database = getIntegrityCheckerDatabaseConnection();
     const rightNowMillis = Date.now();
     for (const item of inventory) {
         if (gpItemFilter?.(item) ?? true) {
@@ -108,7 +105,7 @@ export async function updateInventoryInFaster() {
                 warrantyLengthUnit: 'Year',
                 otherChargeTaxCost: 0,
                 otherChargeTypeId: '',
-                otherChargeUnitPrice: 0,
+                otherChargeUnitPrice: 0
             });
             if (!result.success) {
                 debug(`Error creating Dynamics GP item "${record.itemNumber} [${record.storeroom}]" in FASTER: ${result.error.title}`);

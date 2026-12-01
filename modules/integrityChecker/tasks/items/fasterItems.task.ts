@@ -1,6 +1,5 @@
 import { FasterUnofficialAPI } from '@cityssm/faster-unofficial-api'
 import { ScheduledTask } from '@cityssm/scheduled-task'
-import { DatabaseSync } from 'node:sqlite'
 import camelCase from 'camelcase'
 import Debug from 'debug'
 
@@ -13,7 +12,7 @@ import {
 import { createOrUpdateFasterInventoryItem } from '../../database/createOrUpdateFasterInventoryItem.js'
 import { deleteExpiredRecords } from '../../database/deleteExpiredRecords.js'
 import getMaxFasterInventoryItemUpdateMillis from '../../database/getMaxFasterInventoryItemUpdateMillis.js'
-import { databasePath, timeoutMillis } from '../../database/helpers.database.js'
+import { getIntegrityCheckerDatabaseConnection } from '../../database/helpers.database.js'
 import { moduleName } from '../../helpers/module.helpers.js'
 
 export const taskName = 'Integrity Checker - FASTER Inventory Items'
@@ -57,9 +56,8 @@ async function refreshFasterInventory(): Promise<void> {
     `Updating cached ${fasterInventoryResponse.length} FASTER storerooms...`
   )
 
-  const database = new DatabaseSync(databasePath, {
-    timeout: timeoutMillis
-  })
+  const database = getIntegrityCheckerDatabaseConnection()
+
   const rightNowMillis = Date.now()
 
   for (const storeroom of fasterInventoryResponse) {
@@ -116,9 +114,8 @@ async function refreshFasterInventory(): Promise<void> {
   )
 
   if (validationSource === 'dynamicsGp') {
-    const dynamicsGpValidation = await import(
-      '../../helpers/fasterItems/dynamicsGp.validation.js'
-    )
+    const dynamicsGpValidation =
+      await import('../../helpers/fasterItems/dynamicsGp.validation.js')
     await dynamicsGpValidation.refreshDynamicsGpInventory()
 
     if (
@@ -140,7 +137,7 @@ const scheduledTask = new ScheduledTask(taskName, refreshFasterInventory, {
     minute: getScheduledTaskMinutes('integrityChecker_fasterInventory'),
     second: 0
   },
-  
+
   lastRunMillis: getMaxFasterInventoryItemUpdateMillis(),
   minimumIntervalMillis: getMinimumMillisBetweenRuns(
     'integrityChecker_fasterInventory'

@@ -1,7 +1,6 @@
 import { FasterApi } from '@cityssm/faster-api';
 import { ScheduledTask } from '@cityssm/scheduled-task';
 import { isValidVin } from '@shaggytools/nhtsa-api-wrapper';
-import { DatabaseSync } from 'node:sqlite';
 import camelCase from 'camelcase';
 import Debug from 'debug';
 import { DEBUG_NAMESPACE } from '../../../../debug.config.js';
@@ -10,7 +9,7 @@ import { getMinimumMillisBetweenRuns, getScheduledTaskMinutes } from '../../../.
 import { createOrUpdateFasterAsset } from '../../database/createOrUpdateFasterAsset.js';
 import { deleteExpiredRecords } from '../../database/deleteExpiredRecords.js';
 import getMaxFasterAssetUpdateMillis from '../../database/getMaxFasterAssetUpdateMillis.js';
-import { databasePath, timeoutMillis } from '../../database/helpers.database.js';
+import { getIntegrityCheckerDatabaseConnection } from '../../database/helpers.database.js';
 import { moduleName } from '../../helpers/module.helpers.js';
 export const taskName = 'Integrity Checker - Active FASTER Assets';
 const debug = Debug(`${DEBUG_NAMESPACE}:${camelCase(moduleName)}:${camelCase(taskName)}`);
@@ -28,9 +27,7 @@ async function refreshFasterAssets() {
         return;
     }
     debug(`Caching ${fasterAssetsResponse.response.results.length} FASTER asset records...`);
-    const database = new DatabaseSync(databasePath, {
-        timeout: timeoutMillis
-    });
+    const database = getIntegrityCheckerDatabaseConnection();
     const rightNow = Date.now();
     for (const fasterAsset of fasterAssetsResponse.response.results) {
         const vinSerialIsValid = isValidVin(fasterAsset.vinSerial);

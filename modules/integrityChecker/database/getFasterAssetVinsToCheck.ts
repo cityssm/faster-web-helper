@@ -1,6 +1,4 @@
-import { DatabaseSync } from 'node:sqlite'
-
-import { databasePath } from './helpers.database.js'
+import { getIntegrityCheckerDatabaseConnection } from './helpers.database.js'
 
 type VinToCheck = {
   vinSerial: string
@@ -8,9 +6,7 @@ type VinToCheck = {
 }
 
 export default function getFasterAssetVinsToCheck(): VinToCheck[] {
-  const database = new DatabaseSync(databasePath, {
-    readOnly: true
-  })
+  const database = getIntegrityCheckerDatabaseConnection(true)
 
   const result = database
     .prepare(

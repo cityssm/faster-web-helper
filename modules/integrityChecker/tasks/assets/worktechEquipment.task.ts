@@ -1,6 +1,5 @@
 import { ScheduledTask } from '@cityssm/scheduled-task'
 import { WorkTechAPI } from '@cityssm/worktech-api'
-import { DatabaseSync } from 'node:sqlite'
 import camelCase from 'camelcase'
 import Debug from 'debug'
 
@@ -14,7 +13,7 @@ import { createOrUpdateWorktechEquipment } from '../../database/createOrUpdateWo
 import { deleteExpiredRecords } from '../../database/deleteExpiredRecords.js'
 import getFasterAssetNumbers from '../../database/getFasterAssetNumbers.js'
 import getMaxWorktechEquipmentUpdateMillis from '../../database/getMaxWorktechEquipmentUpdateMillis.js'
-import { databasePath, timeoutMillis } from '../../database/helpers.database.js'
+import { getIntegrityCheckerDatabaseConnection } from '../../database/helpers.database.js'
 import { moduleName } from '../../helpers/module.helpers.js'
 
 export const taskName = 'Integrity Checker - Active Worktech Equipment'
@@ -37,9 +36,7 @@ async function refreshWorktechEquipment(): Promise<void> {
     return
   }
 
-  const database = new DatabaseSync(databasePath, {
-    timeout: timeoutMillis
-  })
+  const database = getIntegrityCheckerDatabaseConnection()
 
   const rightNow = Date.now()
 
@@ -96,7 +93,7 @@ const scheduledTask = new ScheduledTask(taskName, refreshWorktechEquipment, {
     minute: getScheduledTaskMinutes('integrityChecker_worktechEquipment'),
     second: 0
   },
-  
+
   lastRunMillis: getMaxWorktechEquipmentUpdateMillis(),
   minimumIntervalMillis: getMinimumMillisBetweenRuns(
     'integrityChecker_worktechEquipment'

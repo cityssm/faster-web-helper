@@ -1,9 +1,6 @@
-import { DatabaseSync } from 'node:sqlite';
-import { databasePath } from './helpers.database.js';
+import { getIntegrityCheckerDatabaseConnection } from './helpers.database.js';
 export default function getWorktechEquipmentIntegrityRecords() {
-    const database = new DatabaseSync(databasePath, {
-        readOnly: true
-    });
+    const database = getIntegrityCheckerDatabaseConnection(true);
     const result = database
         .prepare(`select f.assetNumber, f.organization,
         f.vinSerial, f.vinSerialIsValid,

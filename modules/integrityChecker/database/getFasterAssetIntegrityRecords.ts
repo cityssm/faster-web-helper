@@ -2,12 +2,10 @@ import { DatabaseSync } from 'node:sqlite'
 
 import type { FasterAssetIntegrityRecord } from '../types.js'
 
-import { databasePath } from './helpers.database.js'
+import { getIntegrityCheckerDatabaseConnection } from './helpers.database.js'
 
 export default function getFasterAssetIntegrityRecords(): FasterAssetIntegrityRecord[] {
-  const database = new DatabaseSync(databasePath, {
-    readOnly: true
-  })
+  const database = getIntegrityCheckerDatabaseConnection(true)
 
   const result = database
     .prepare(

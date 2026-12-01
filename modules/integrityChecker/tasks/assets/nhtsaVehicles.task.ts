@@ -12,7 +12,7 @@ import {
 } from '../../../../helpers/tasks.helpers.js'
 import createOrUpdateNhtsaVehicle from '../../database/createOrUpdateNhtsaVehicle.js'
 import getFasterAssetVinsToCheck from '../../database/getFasterAssetVinsToCheck.js'
-import { databasePath, timeoutMillis } from '../../database/helpers.database.js'
+import { getIntegrityCheckerDatabaseConnection } from '../../database/helpers.database.js'
 import { moduleName } from '../../helpers/module.helpers.js'
 
 interface DecodeVinValuesResponse {
@@ -28,7 +28,7 @@ const variableKeys = {
   Make: 'Make',
   Model: 'Model',
   ModelYear: 'ModelYear',
-  
+
   ErrorCode: 'ErrorCode',
   ErrorText: 'ErrorText'
 }
@@ -44,9 +44,7 @@ async function refreshNhtsaVehicles(): Promise<void> {
 
   const database =
     vinNumbersToCheck.length > 0
-      ? new DatabaseSync(databasePath, {
-          timeout: timeoutMillis
-        })
+      ? getIntegrityCheckerDatabaseConnection()
       : undefined
 
   for (const vinNumberToCheck of vinNumbersToCheck) {

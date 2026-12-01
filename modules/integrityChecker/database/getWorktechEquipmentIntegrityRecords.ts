@@ -1,13 +1,9 @@
-import { DatabaseSync } from 'node:sqlite'
-
 import type { WorktechEquipmentIntegrityRecord } from '../types.js'
 
-import { databasePath } from './helpers.database.js'
+import { getIntegrityCheckerDatabaseConnection } from './helpers.database.js'
 
 export default function getWorktechEquipmentIntegrityRecords(): WorktechEquipmentIntegrityRecord[] {
-  const database = new DatabaseSync(databasePath, {
-    readOnly: true
-  })
+  const database = getIntegrityCheckerDatabaseConnection(true)
 
   const result = database
     .prepare(

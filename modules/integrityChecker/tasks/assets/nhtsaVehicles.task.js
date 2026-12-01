@@ -1,6 +1,5 @@
 import { ScheduledTask } from '@cityssm/scheduled-task';
 import { DecodeVinValues } from '@shaggytools/nhtsa-api-wrapper';
-import { DatabaseSync } from 'node:sqlite';
 import camelcase from 'camelcase';
 import Debug from 'debug';
 import { DEBUG_NAMESPACE } from '../../../../debug.config.js';
@@ -8,7 +7,7 @@ import { getConfigProperty } from '../../../../helpers/config.helpers.js';
 import { getMinimumMillisBetweenRuns, getScheduledTaskMinutes } from '../../../../helpers/tasks.helpers.js';
 import createOrUpdateNhtsaVehicle from '../../database/createOrUpdateNhtsaVehicle.js';
 import getFasterAssetVinsToCheck from '../../database/getFasterAssetVinsToCheck.js';
-import { databasePath, timeoutMillis } from '../../database/helpers.database.js';
+import { getIntegrityCheckerDatabaseConnection } from '../../database/helpers.database.js';
 import { moduleName } from '../../helpers/module.helpers.js';
 const variableKeys = {
     SuggestedVIN: 'SuggestedVIN',
@@ -23,9 +22,7 @@ const debug = Debug(`${DEBUG_NAMESPACE}:${camelcase(moduleName)}:${camelcase(tas
 async function refreshNhtsaVehicles() {
     const vinNumbersToCheck = getFasterAssetVinsToCheck();
     const database = vinNumbersToCheck.length > 0
-        ? new DatabaseSync(databasePath, {
-            timeout: timeoutMillis
-        })
+        ? getIntegrityCheckerDatabaseConnection()
         : undefined;
     for (const vinNumberToCheck of vinNumbersToCheck) {
         const decodedVin = (await DecodeVinValues(vinNumberToCheck.vinSerial, {

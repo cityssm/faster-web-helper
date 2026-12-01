@@ -11,7 +11,7 @@ const debug = Debug(
   `${DEBUG_NAMESPACE}:${camelcase(moduleName)}:databaseHelpers`
 )
 
-export const databasePath = 'data/integrityChecker.db'
+const databasePath = 'data/integrityChecker.db'
 
 export const timeoutMillis = minutesToMillis(15)
 
@@ -35,14 +35,14 @@ const createStatements = [
   `create table if not exists WorktechEquipment (
     equipmentSystemId integer primary key not null,
     equipmentId varchar not null,
-    
+
     vinSerial varchar,
     license varchar,
-    
+
     year integer,
     make varchar,
     model varchar,
-    
+
     recordUpdate_timeMillis integer not null)`,
 
   `create table if not exists NhtsaVehicles (
@@ -70,7 +70,7 @@ const createStatements = [
     quantityInStock integer not null,
 
     recordUpdate_timeMillis integer not null,
-    
+
     primary key (itemNumber, storeroom))`,
 
   `create table if not exists DynamicsGpInventoryItems (
@@ -88,16 +88,22 @@ const createStatements = [
     quantityOnHand integer not null,
 
     recordUpdate_timeMillis integer not null,
-    
+
     primary key (itemNumber, locationCode))`
 ]
+
+export function getIntegrityCheckerDatabaseConnection(
+  readOnly = false
+): DatabaseSync {
+  return new DatabaseSync(databasePath, { timeout: 5000, readOnly })
+}
 
 export function initializeIntegrityCheckerDatabase(): boolean {
   debug(`Checking for ${databasePath}`)
 
   let success = false
 
-  const database = new DatabaseSync(databasePath)
+  const database = getIntegrityCheckerDatabaseConnection()
 
   const row = database
     .prepare(
