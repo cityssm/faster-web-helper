@@ -5,9 +5,9 @@ import Debug from 'debug';
 import { DEBUG_NAMESPACE } from '../../../../debug.config.js';
 import { getConfigProperty } from '../../../../helpers/config.helpers.js';
 import { getMinimumMillisBetweenRuns, getScheduledTaskMinutes } from '../../../../helpers/tasks.helpers.js';
-import createOrUpdateItemValidation from '../../database-issue/createOrUpdateItemValidation.js';
-import deleteExpiredItemValidationRecords from '../../database-issue/deleteExpiredItemValidationRecords.js';
-import getMaxItemValidationRecordUpdateMillis from '../../database-issue/getMaxItemValidationRecordUpdateMillis.js';
+import createOrUpdateItemValidation from '../../databaseIssue/createOrUpdateItemValidation.js';
+import deleteExpiredItemValidationRecords from '../../databaseIssue/deleteExpiredItemValidationRecords.js';
+import getMaxItemValidationRecordUpdateMillis from '../../databaseIssue/getMaxItemValidationRecordUpdateMillis.js';
 import { moduleName } from '../../helpers/module.helpers.js';
 export const taskName = 'Inventory Validation - Dynamics GP';
 const debug = Debug(`${DEBUG_NAMESPACE}:${camelCase(moduleName)}:${camelCase(taskName)}`);
@@ -25,12 +25,10 @@ async function runUpdateItemValidationFromDynamicsGp() {
     if (items.length > 0) {
         debug(`Caching ${items.length} Dynamics GP inventory items...`);
         for (const item of items) {
-            // Skip records with invalid item numbers
             if (itemNumberRegex !== undefined &&
                 !itemNumberRegex.test(item.itemNumber)) {
                 continue;
             }
-            // Skip records filtered for other reasons
             if (taskConfig.gpItemFilter !== undefined &&
                 !taskConfig.gpItemFilter(item)) {
                 continue;

@@ -25,7 +25,6 @@ else {
             authenticator = new PlainTextAuthenticator(authenticationConfig.config);
             break;
         }
-        // eslint-disable-next-line @typescript-eslint/switch-exhaustiveness-check
         default: {
             debug('Unknown `login.authentication`.');
         }

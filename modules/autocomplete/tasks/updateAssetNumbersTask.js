@@ -13,13 +13,7 @@ const assetConfig = getConfigProperty('modules.autocomplete.reports.w114');
 let maxAssetDateMillis = 0;
 export default async function runUpdateAssetNumbersTask() {
     debug(`Running "${taskName}"...`);
-    /*
-     * Download files to temp
-     */
     const tempAssetReportFiles = await downloadFilesToTemp(assetConfig.ftpPath);
-    /*
-     * Loop through the files
-     */
     for (const reportFile of tempAssetReportFiles) {
         try {
             const report = parseW114ExcelReport(reportFile);

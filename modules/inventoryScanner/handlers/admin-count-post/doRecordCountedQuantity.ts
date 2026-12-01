@@ -2,7 +2,7 @@ import type { Request, Response } from 'express'
 
 import createOrUpdateInventoryBatchItem, {
   type InventoryBatchItemForm
-} from '../../database-count/createOrUpdateInventoryBatchItem.js'
+} from '../../databaseCount/createOrUpdateInventoryBatchItem.js'
 
 export default function handler(
   request: Request<unknown, unknown, InventoryBatchItemForm>,

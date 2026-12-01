@@ -13,12 +13,13 @@ function getUserByField(
 
   const user = database
     .prepare(
+      // eslint-disable-next-line unicorn/no-unsafe-sqlite-interpolation
       `select userName, fasterWebUserName, emailAddress, userKeyGuid
         from Users
         where recordDelete_timeMillis is null
         and ${userDataField} = ?`
     )
-    .get(userDataValue) as FasterWebHelperSessionUser | undefined
+    .get(userDataValue) as unknown as FasterWebHelperSessionUser | undefined
 
   if (user !== undefined) {
     user.settings = getUserSettings(user.userName, database)

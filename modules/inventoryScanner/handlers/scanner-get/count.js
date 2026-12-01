@@ -1,4 +1,4 @@
-import { getOpenedInventoryBatch } from '../../database-count/getInventoryBatch.js';
+import { getOpenedInventoryBatch } from '../../databaseCount/getInventoryBatch.js';
 export default function handler(request, response) {
     const openBatch = getOpenedInventoryBatch(false, false);
     if (openBatch === undefined) {

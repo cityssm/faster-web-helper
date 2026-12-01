@@ -68,7 +68,4 @@ const scheduledTask = new ScheduledTask(taskName, refreshOutstandingItemRequests
     minimumIntervalMillis: minutesToMillis(2),
     startTask: true
 });
-/*
- * Run the task on initialization.
- */
 await scheduledTask.runTask();

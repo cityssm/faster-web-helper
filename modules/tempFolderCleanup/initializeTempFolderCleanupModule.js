@@ -13,9 +13,6 @@ export function initializeTempFolderCleanupTask() {
     const tempFolderCleanupJob = nodeSchedule.scheduleJob(tempFolderCleanupTaskName, getConfigProperty('modules.tempFolderCleanup.schedule'), runTempFolderCleanupTask);
     const tempFolderCleanupFirstRunDate = new Date(tempFolderCleanupJob.nextInvocation()?.getTime() ?? 0);
     debug(`Scheduled to run "${tempFolderCleanupTaskName}" on ${dateToString(tempFolderCleanupFirstRunDate)} at ${dateToTimePeriodString(tempFolderCleanupFirstRunDate)}`);
-    /*
-     * Set up exit hook
-     */
     exitHook(() => {
         tempFolderCleanupJob.cancel();
     });

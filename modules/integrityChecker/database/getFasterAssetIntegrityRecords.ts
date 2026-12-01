@@ -27,7 +27,7 @@ export default function getFasterAssetIntegrityRecords(): FasterAssetIntegrityRe
         left join NhtsaVehicles n on f.vinSerial = n.vin
         order by f.assetNumber`
     )
-    .all() as FasterAssetIntegrityRecord[]
+    .all() as unknown as FasterAssetIntegrityRecord[]
 
   database.close()
 

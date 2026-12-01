@@ -1,5 +1,5 @@
-import { minutesToMillis } from '@cityssm/to-millis';
 import { DatabaseSync } from 'node:sqlite';
+import { minutesToMillis } from '@cityssm/to-millis';
 import camelcase from 'camelcase';
 import Debug from 'debug';
 import { DEBUG_NAMESPACE } from '../../../debug.config.js';

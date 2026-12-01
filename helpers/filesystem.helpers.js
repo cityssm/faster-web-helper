@@ -13,7 +13,6 @@ export async function doesFileExist(filePath) {
 }
 export async function ensureTempFolderExists() {
     if (!(await doesFileExist(tempFolderPath))) {
-        // eslint-disable-next-line security/detect-non-literal-fs-filename
         await fs.mkdir(tempFolderPath);
     }
 }

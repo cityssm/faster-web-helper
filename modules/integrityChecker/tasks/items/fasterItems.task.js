@@ -21,14 +21,8 @@ async function refreshFasterInventory() {
         debug('Missing FASTER app user configuration.');
         return;
     }
-    /*
-     * Call FASTER Unofficial API
-     */
     const fasterAPI = new FasterUnofficialAPI(fasterWebConfig.tenantOrBaseUrl, fasterWebConfig.appUserName, fasterWebConfig.appPassword);
     const fasterInventoryResponse = await fasterAPI.getInventory();
-    /*
-     * Update the database
-     */
     debug(`Updating cached ${fasterInventoryResponse.length} FASTER storerooms...`);
     const database = new DatabaseSync(databasePath, {
         timeout: timeoutMillis
@@ -53,17 +47,11 @@ async function refreshFasterInventory() {
             }, database);
         }
     }
-    /*
-     * Delete expired assets
-     */
     const deleteCount = deleteExpiredRecords('FasterInventoryItems', rightNowMillis, database);
     database.close();
     if (deleteCount > 0) {
         debug(`Deleted ${deleteCount} expired items.`);
     }
-    /*
-     * Run validation task
-     */
     const validationSource = getConfigProperty('modules.integrityChecker.fasterItems.validation.source');
     if (validationSource === 'dynamicsGp') {
         const dynamicsGpValidation = await import('../../helpers/fasterItems/dynamicsGp.validation.js');
@@ -87,7 +75,4 @@ const scheduledTask = new ScheduledTask(taskName, refreshFasterInventory, {
     minimumIntervalMillis: getMinimumMillisBetweenRuns('integrityChecker_fasterInventory'),
     startTask: true
 });
-/*
- * Run the task on initialization
- */
 await scheduledTask.runTask();

@@ -1,4 +1,4 @@
-import { updateScannerRecordSyncFields } from '../../database-issue/updateScannerRecordSyncFields.js'
+import { updateScannerRecordSyncFields } from '../../databaseIssue/updateScannerRecordSyncFields.js'
 import type { InventoryScannerRecord, WorkOrderType } from '../../types.js'
 
 export function updateMultipleScannerRecords(

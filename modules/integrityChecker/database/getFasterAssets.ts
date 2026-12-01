@@ -17,7 +17,7 @@ export default function getFasterAssets(): IntegrityFasterAsset[] {
         recordUpdate_timeMillis
         from FasterAssets`
     )
-    .all() as IntegrityFasterAsset[]
+    .all() as unknown as IntegrityFasterAsset[]
 
   database.close()
 

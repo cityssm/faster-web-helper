@@ -2,7 +2,7 @@ import { DatabaseSync } from 'node:sqlite'
 
 import { databasePath } from './helpers.database.js'
 
-interface VinToCheck {
+type VinToCheck = {
   vinSerial: string
   year: number
 }
@@ -18,7 +18,7 @@ export default function getFasterAssetVinsToCheck(): VinToCheck[] {
         where vinSerialIsValid = 1
         and vinSerial not in (select vin from NhtsaVehicles)`
     )
-    .all() as VinToCheck[]
+    .all() as unknown as VinToCheck[]
 
   database.close()
 

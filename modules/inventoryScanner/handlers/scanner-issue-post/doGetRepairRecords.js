@@ -1,4 +1,4 @@
-import getWorkOrderValidationRecords from '../../database-issue/getWorkOrderValidationRecords.js';
+import getWorkOrderValidationRecords from '../../databaseIssue/getWorkOrderValidationRecords.js';
 import { getWorkOrderTypeFromWorkOrderNumber } from '../../helpers/workOrders.helpers.js';
 export default function handler(request, response) {
     const workOrderType = getWorkOrderTypeFromWorkOrderNumber(request.body.workOrderNumber);
@@ -6,7 +6,7 @@ export default function handler(request, response) {
     if (records.length === 0) {
         const destinationTaskName = workOrderType === 'worktech'
             ? 'inventoryScanner_workOrderValidation_worktech'
-            : 'inventoryScanner_workOrderValidation_fasterApi'; // eslint-disable-line no-secrets/no-secrets
+            : 'inventoryScanner_workOrderValidation_fasterApi';
         const workerMessage = {
             destinationTaskName,
             messageType: request.body.workOrderNumber,

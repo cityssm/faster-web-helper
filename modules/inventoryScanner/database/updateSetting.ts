@@ -1,8 +1,12 @@
 import { DatabaseSync } from 'node:sqlite'
+
 import Debug from 'debug'
 
 import { DEBUG_NAMESPACE } from '../../../debug.config.js'
-import { type SettingName, databasePath } from '../helpers/database.helpers.js'
+import {
+  getDatabaseConnection,
+  type SettingName
+} from '../helpers/database.helpers.js'
 import { moduleName } from '../helpers/module.helpers.js'
 
 const debug = Debug(`${DEBUG_NAMESPACE}:${moduleName}:updateSetting`)
@@ -22,14 +26,14 @@ export default function updateSetting(
     return false
   }
 
-  let database: DatabaseSync | undefined = undefined
+  let database: DatabaseSync | undefined
 
   try {
-    database = new DatabaseSync(databasePath)
+    database = getDatabaseConnection()
 
     const result = database
       .prepare(
-        `update InventoryScannerSettings
+        /* sql */ `update InventoryScannerSettings
           set previousSettingValue = settingValue,
           settingValue = ?,
           recordUpdate_timeMillis = ?
@@ -40,7 +44,7 @@ export default function updateSetting(
     if (result.changes <= 0) {
       database
         .prepare(
-          `insert into InventoryScannerSettings
+          /* sql */ `insert into InventoryScannerSettings
             (settingName, previousSettingValue, settingValue, recordUpdate_timeMillis)
             values (?, null, ?, ?)`
         )

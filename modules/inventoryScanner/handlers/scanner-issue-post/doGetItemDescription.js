@@ -1,4 +1,4 @@
-import { getItemValidationRecordsByItemNumber } from '../../database-issue/getItemValidationRecords.js';
+import { getItemValidationRecordsByItemNumber } from '../../databaseIssue/getItemValidationRecords.js';
 export default function handler(request, response) {
     const itemValidationRecords = getItemValidationRecordsByItemNumber(request.body.itemNumber, '');
     if (itemValidationRecords.length === 0) {

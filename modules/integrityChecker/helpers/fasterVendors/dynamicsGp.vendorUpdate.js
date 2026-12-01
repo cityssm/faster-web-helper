@@ -13,17 +13,11 @@ const fasterWebConfig = getConfigProperty('fasterWeb');
 const dynamicsGpConfig = getConfigProperty('dynamicsGP');
 const vendorCodesToIgnore = getConfigProperty('modules.integrityChecker.fasterVendors.update.vendorCodesToIgnore');
 export async function updateVendorsInFaster(fasterVendors) {
-    /*
-     * Connect to Dynamics GP
-     */
     if (dynamicsGpConfig === undefined) {
         debug('Missing Dynamics GP configuration.');
         return;
     }
     const dynamicsGp = new DynamicsGP(dynamicsGpConfig);
-    /*
-     * Update the vendors in FASTER that are in GP
-     */
     const fasterApi = new FasterApi(fasterWebConfig.tenantOrBaseUrl, fasterWebConfig.apiUserName ?? '', fasterWebConfig.apiPassword ?? '');
     let syncQueue = [];
     const maxQueueSize = 500;

@@ -8,11 +8,11 @@ import Debug from 'debug'
 import { DEBUG_NAMESPACE } from '../../../debug.config.js'
 import { getConfigProperty } from '../../../helpers/config.helpers.js'
 import { hasFasterUnofficialApi } from '../../../helpers/fasterWeb.helpers.js'
-import createSyncErrorLogRecord from '../database-issue/createSyncErrorLogRecord.js'
-import getLatestSyncErrorLog from '../database-issue/getLatestSyncErrorLog.js'
-import getScannerRecords from '../database-issue/getScannerRecords.js'
-import { updateScannerRecordSyncFields } from '../database-issue/updateScannerRecordSyncFields.js'
-import { databasePath } from '../helpers/database.helpers.js'
+import createSyncErrorLogRecord from '../databaseIssue/createSyncErrorLogRecord.js'
+import getLatestSyncErrorLog from '../databaseIssue/getLatestSyncErrorLog.js'
+import getScannerRecords from '../databaseIssue/getScannerRecords.js'
+import { updateScannerRecordSyncFields } from '../databaseIssue/updateScannerRecordSyncFields.js'
+import { getDatabaseConnection } from '../helpers/database.helpers.js'
 import { moduleName } from '../helpers/module.helpers.js'
 import type { InventoryScannerRecord } from '../types.js'
 
@@ -64,7 +64,7 @@ async function downloadFasterMessageLog(): Promise<void> {
    * Get the last recorded log id
    */
 
-  const database = new DatabaseSync(databasePath)
+  const database = getDatabaseConnection()
 
   const latestLogEntry = getLatestSyncErrorLog('faster', database)
 

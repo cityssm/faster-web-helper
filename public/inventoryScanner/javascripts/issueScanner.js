@@ -1,17 +1,12 @@
 (() => {
-    var _a, _b;
-    const scannerUrlPrefix = `${(_b = (_a = document.querySelector('main')) === null || _a === void 0 ? void 0 : _a.dataset.urlPrefix) !== null && _b !== void 0 ? _b : ''}/apps/inventoryScanner`;
+    const scannerUrlPrefix = `${document.querySelector('main')?.dataset.urlPrefix ?? ''}/apps/inventoryScanner`;
     const formElement = document.querySelector('#form--scanner');
     const successMessageElement = document.querySelector('#scanner--successMessage');
     function hideSuccessMessage() {
         successMessageElement.classList.add('is-hidden');
     }
-    /*
-     * Scanner Key
-     */
     let scannerKey = globalThis.localStorage.getItem('scannerKey');
     if (scannerKey === null) {
-        // eslint-disable-next-line sonarjs/pseudo-random, @typescript-eslint/no-magic-numbers
         scannerKey = Math.random().toString(36).slice(2, 10).toUpperCase();
         globalThis.localStorage.setItem('scannerKey', scannerKey);
     }
@@ -19,9 +14,6 @@
     formElement.querySelector('#scanner--scannerKey').value = scannerKey;
     document.querySelector('#about--scannerKey').textContent =
         scannerKey;
-    /*
-     * Repair refresh
-     */
     const workOrderNumberInputElement = formElement.querySelector('#scanner--workOrderNumber');
     const workOrderNumberValidateIconElement = formElement.querySelector('#scanner--workOrderNumber-validateIcon');
     const itemNumberElement = formElement.querySelector('#scanner--itemNumber');
@@ -97,20 +89,17 @@
     refreshRepairIdSelect();
     workOrderNumberInputElement.addEventListener('keyup', refreshRepairIdSelect);
     workOrderNumberInputElement.addEventListener('keypress', jumpToItemNumberInput);
-    /*
-     * Item Type Toggle
-     */
     const itemTypeTabElements = document.querySelectorAll('#scanner--itemTypeTabs a');
     const itemDescriptionElement = formElement.querySelector('#scanner--itemDescription');
     const unitPriceElement = formElement.querySelector('#scanner--unitPrice');
     function toggleItemTypeFieldsets() {
-        var _a, _b, _c, _d;
         for (const itemTypeTabElement of itemTypeTabElements) {
-            const tabIsActive = (_b = (_a = itemTypeTabElement.closest('li')) === null || _a === void 0 ? void 0 : _a.classList.contains('is-active')) !== null && _b !== void 0 ? _b : false;
-            document.querySelector(`#itemTypeTab--${(_c = itemTypeTabElement.dataset.itemType) !== null && _c !== void 0 ? _c : ''} fieldset`).disabled = !tabIsActive;
+            const tabIsActive = itemTypeTabElement.closest('li')?.classList.contains('is-active') ??
+                false;
+            document.querySelector(`#itemTypeTab--${itemTypeTabElement.dataset.itemType ?? ''} fieldset`).disabled = !tabIsActive;
             if (tabIsActive) {
                 ;
-                document.querySelector('#scanner--itemType').value = (_d = itemTypeTabElement.dataset.itemType) !== null && _d !== void 0 ? _d : '';
+                document.querySelector('#scanner--itemType').value = itemTypeTabElement.dataset.itemType ?? '';
             }
         }
     }
@@ -118,9 +107,6 @@
     for (const itemTypeTabElement of itemTypeTabElements) {
         itemTypeTabElement.addEventListener('click', toggleItemTypeFieldsets);
     }
-    /*
-     * Item Number
-     */
     const quantityElement = formElement.querySelector('#scanner--quantity');
     function jumpToQuantityInput(inputEvent) {
         if (inputEvent.key === 'Enter') {
@@ -133,9 +119,6 @@
         }
     }
     itemNumberElement.addEventListener('keypress', jumpToQuantityInput);
-    /*
-     * Item Description
-     */
     let lastSearchedItemNumber = '';
     const itemDescriptionSpanElement = formElement.querySelector('#scanner--itemDescriptionSpan');
     const unitPriceSpanElement = formElement.querySelector('#scanner--unitPriceSpan');
@@ -168,9 +151,6 @@
     }
     refreshItemDescription();
     itemNumberElement.addEventListener('keyup', refreshItemDescription);
-    /*
-     * Quantity Multiplier
-     */
     const quantityLabelElement = formElement.querySelector('label[for="scanner--quantity"]');
     const quantityMultiplierElement = formElement.querySelector('#scanner--quantityMultiplier');
     const quantityMultiplierToggleElement = formElement.querySelector('#is-toggle-quantity-multiplier');
@@ -196,14 +176,11 @@
     });
     quantityMultiplierElement.value = '1';
     renderQuantityMultiplier();
-    /*
-     * Clear buttons
-     */
     function clearFieldAndFocus(event) {
-        var _a;
         event.preventDefault();
-        const inputElement = (_a = event.currentTarget
-            .closest('.field')) === null || _a === void 0 ? void 0 : _a.querySelector('input, select');
+        const inputElement = event.currentTarget
+            .closest('.field')
+            ?.querySelector('input, select');
         inputElement.value = '';
         if (inputElement.name === workOrderNumberInputElement.name) {
             refreshRepairIdSelect();
@@ -214,9 +191,6 @@
     for (const clearButtonElement of clearButtonElements) {
         clearButtonElement.addEventListener('click', clearFieldAndFocus);
     }
-    /*
-     * Form submit
-     */
     formElement.addEventListener('submit', (formEvent) => {
         formEvent.preventDefault();
         if (!formElement.checkValidity()) {

@@ -1,5 +1,5 @@
-import deleteScannerRecord from '../../database-issue/deleteScannerRecord.js';
-import getScannerRecords from '../../database-issue/getScannerRecords.js';
+import deleteScannerRecord from '../../databaseIssue/deleteScannerRecord.js';
+import getScannerRecords from '../../databaseIssue/getScannerRecords.js';
 export default function handler(request, response) {
     let deleteCount = 0;
     for (const recordId of request.body.recordIds) {

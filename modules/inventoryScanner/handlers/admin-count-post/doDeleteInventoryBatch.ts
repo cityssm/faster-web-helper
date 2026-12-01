@@ -1,6 +1,6 @@
 import type { Request, Response } from 'express'
 
-import deleteInventoryBatch from '../../database-count/deleteInventoryBatch.js'
+import deleteInventoryBatch from '../../databaseCount/deleteInventoryBatch.js'
 
 export default function handler(
   request: Request<unknown, unknown, { batchId: number | string }>,

@@ -4,7 +4,7 @@ import exitHook from 'exit-hook';
 import { DEBUG_ENABLE_NAMESPACES, DEBUG_NAMESPACE } from '../../../../debug.config.js';
 import { getConfigProperty } from '../../../../helpers/config.helpers.js';
 import { sendNtfyMessage } from '../../../../helpers/ntfy.helpers.js';
-import getScannerRecords from '../../database-issue/getScannerRecords.js';
+import getScannerRecords from '../../databaseIssue/getScannerRecords.js';
 import getSetting from '../../database/getSetting.js';
 import updateSetting from '../../database/updateSetting.js';
 import { syncScannerRecordsWithFaster } from '../../helpers/issueSync/fasterWeb.syncHelpers.js';
@@ -43,7 +43,6 @@ async function syncScannerRecordsTask() {
             case 'faster': {
                 await syncScannerRecordsWithFaster(records);
                 process.send?.({
-                    // eslint-disable-next-line no-secrets/no-secrets
                     destinationTaskName: 'inventoryScanner_downloadFasterMessageLog',
                     timeMillis: Date.now()
                 });
@@ -57,9 +56,6 @@ async function syncScannerRecordsTask() {
     }
     debug(`Finished "${taskName}", synced ${recordsToSyncList.length} record(s).`);
 }
-/*
- * Run the task if not already running.
- */
 const isRunningSettingName = 'syncScannerRecords.isRunning';
 const isRunning = getSetting(isRunningSettingName) ?? '0';
 if (isRunning === '1') {
@@ -68,7 +64,6 @@ if (isRunning === '1') {
 else {
     try {
         await sendNtfySyncMessage('Syncing scanner records...');
-        // Mark the task as running
         updateSetting(isRunningSettingName, '1');
         await syncScannerRecordsTask();
     }
@@ -77,7 +72,6 @@ else {
         await sendNtfySyncMessage('Sync finished with errors.');
     }
     finally {
-        // Mark the task as not running
         updateSetting(isRunningSettingName, '0');
         debug(`"${taskName}" completed.`);
         await sendNtfySyncMessage('Sync finished.');
@@ -85,6 +79,5 @@ else {
 }
 exitHook(() => {
     debug(`Exiting "${taskName}"...`);
-    // Ensure the task is marked as not running on exit
     updateSetting(isRunningSettingName, '0');
 });

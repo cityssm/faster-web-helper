@@ -28,7 +28,7 @@ export default function getWorktechEquipmentIntegrityRecords(): WorktechEquipmen
         left join WorktechEquipment w on f.assetNumber = w.equipmentId
         order by f.assetNumber`
     )
-    .all() as WorktechEquipmentIntegrityRecord[]
+    .all() as unknown as WorktechEquipmentIntegrityRecord[]
 
   database.close()
 

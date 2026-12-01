@@ -1,10 +1,10 @@
 import { nodeSchedule, ScheduledTask } from '@cityssm/scheduled-task';
 import { minutesToMillis } from '@cityssm/to-millis';
 import { getConfigProperty } from '../../../helpers/config.helpers.js';
-import { getItemValidationRecordsByItemNumber } from '../database-issue/getItemValidationRecords.js';
-import getScannerRecords from '../database-issue/getScannerRecords.js';
-import getWorkOrderValidationRecords from '../database-issue/getWorkOrderValidationRecords.js';
-import { updateScannerRecordField } from '../database-issue/updateScannerRecordField.js';
+import { getItemValidationRecordsByItemNumber } from '../databaseIssue/getItemValidationRecords.js';
+import getScannerRecords from '../databaseIssue/getScannerRecords.js';
+import getWorkOrderValidationRecords from '../databaseIssue/getWorkOrderValidationRecords.js';
+import { updateScannerRecordField } from '../databaseIssue/updateScannerRecordField.js';
 export const taskName = 'Update Records from Validation';
 export const taskUserName = 'validationTask';
 function updateRecordsFromValidation() {
@@ -52,13 +52,7 @@ const scheduledTask = new ScheduledTask(taskName, updateRecordsFromValidation, {
     minimumIntervalMillis: minutesToMillis(2),
     startTask: true
 });
-/*
- * Listen for messages
- */
 process.on('message', (_message) => {
     void scheduledTask.runTask();
 });
-/*
- * Run the task on initialization
- */
 await scheduledTask.runTask();

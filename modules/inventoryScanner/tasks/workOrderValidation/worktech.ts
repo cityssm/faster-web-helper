@@ -13,9 +13,9 @@ import {
   getScheduledTaskMinutes
 } from '../../../../helpers/tasks.helpers.js'
 import type { TaskWorkerMessage } from '../../../../types/tasks.types.js'
-import createOrUpdateWorkOrderValidation from '../../database-issue/createOrUpdateWorkOrderValidation.js'
-import getMaxWorkOrderValidationRecordUpdateMillis from '../../database-issue/getMaxWorkOrderValidationRecordUpdateMillis.js'
-import getScannerRecords from '../../database-issue/getScannerRecords.js'
+import createOrUpdateWorkOrderValidation from '../../databaseIssue/createOrUpdateWorkOrderValidation.js'
+import getMaxWorkOrderValidationRecordUpdateMillis from '../../databaseIssue/getMaxWorkOrderValidationRecordUpdateMillis.js'
+import getScannerRecords from '../../databaseIssue/getScannerRecords.js'
 import { moduleName } from '../../helpers/module.helpers.js'
 
 export const taskName = 'Work Order Validation - Worktech'

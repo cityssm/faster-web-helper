@@ -1,5 +1,5 @@
-import fasterInventoryItemConstants from '@cityssm/faster-constants/inventory/items';
 import { DatabaseSync } from 'node:sqlite';
+import fasterInventoryItemConstants from '@cityssm/faster-constants/inventory/items';
 import { databasePath } from './helpers.database.js';
 export default function getDynamicsGpInventoryItemsToUpdateInFaster() {
     const database = new DatabaseSync(databasePath, {

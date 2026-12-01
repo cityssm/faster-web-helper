@@ -46,9 +46,6 @@ async function refreshWorktechEquipment() {
             recordUpdate_timeMillis: rightNow
         }, database);
     }
-    /*
-     * Delete expired records
-     */
     const deleteCount = deleteExpiredRecords('WorktechEquipment', rightNow, database);
     if (deleteCount > 0) {
         debug(`Deleted ${deleteCount} expired Worktech equipment records.`);

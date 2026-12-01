@@ -1,11 +1,9 @@
-import getScannerRecords from '../../database-issue/getScannerRecords.js';
-import { markSyncErrorScannerRecordForPending } from '../../database-issue/markSyncErrorScannerRecordForPending.js';
+import getScannerRecords from '../../databaseIssue/getScannerRecords.js';
+import { markSyncErrorScannerRecordForPending } from '../../databaseIssue/markSyncErrorScannerRecordForPending.js';
 export default function handler(request, response) {
     let returnCount = 0;
     for (const recordId of request.body.recordIds) {
-        if (markSyncErrorScannerRecordForPending(recordId, 
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
-        request.session.user)) {
+        if (markSyncErrorScannerRecordForPending(recordId, request.session.user)) {
             returnCount += 1;
         }
     }

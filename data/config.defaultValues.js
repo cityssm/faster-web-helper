@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-magic-numbers */
 import { hoursToMillis } from '@cityssm/to-millis';
 import integrityCheckerDefaultValues from '../modules/integrityChecker/config/defaultValues.js';
 import inventoryScannerDefaultValues from '../modules/inventoryScanner/config/defaultValues.js';
@@ -17,24 +16,12 @@ export const configDefaultValues = {
     worktech: undefined,
     'sectorFlow.apiKey': '',
     'ntfy.server': '',
-    /*
-     * Autocomplete
-     */
     'modules.autocomplete.isEnabled': false,
     'modules.autocomplete.runOnStartup': true,
     'modules.autocomplete.reports.w114': undefined,
     'modules.autocomplete.reports.w200': undefined,
-    /*
-     * Inventory Scanner
-     */
     ...inventoryScannerDefaultValues,
-    /*
-     * Integrity Checker
-     */
     ...integrityCheckerDefaultValues,
-    /*
-     * Temp Folder Cleanup
-     */
     'modules.tempFolderCleanup.isEnabled': true,
     'modules.tempFolderCleanup.maxAgeDays': 35,
     'modules.tempFolderCleanup.schedule': {

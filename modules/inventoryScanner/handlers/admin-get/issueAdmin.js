@@ -1,5 +1,5 @@
-import getItemValidationRecords from '../../database-issue/getItemValidationRecords.js';
-import getScannerRecords from '../../database-issue/getScannerRecords.js';
+import getItemValidationRecords from '../../databaseIssue/getItemValidationRecords.js';
+import getScannerRecords from '../../databaseIssue/getScannerRecords.js';
 import getSetting from '../../database/getSetting.js';
 export default function handler(request, response) {
     const pendingRecords = getScannerRecords({ isSynced: false }, { limit: -1 });

@@ -11,17 +11,8 @@ const debug = Debug(`${DEBUG_NAMESPACE}:${camelcase(moduleName)}:tasks`);
 export default function initializeInventoryScannerTasks() {
     debug(`Initializing "${moduleName}"...`);
     initializeInventoryScannerDatabase();
-    /*
-     * On Demand Task Resets
-     */
     updateSetting('syncScannerRecords.isRunning', '0');
-    /*
-     * Child Processes
-     */
     const childProcesses = {};
-    /*
-     * Item Validation
-     */
     const itemValidationConfig = getConfigProperty('modules.inventoryScanner.items.validation');
     if (itemValidationConfig !== undefined) {
         let itemValidationTaskPath = '';
@@ -36,13 +27,9 @@ export default function initializeInventoryScannerTasks() {
             debug(`Item validation not implemented: ${itemValidationConfig.source}`);
         }
         if (itemValidationTaskPath !== '') {
-            // eslint-disable-next-line security/detect-object-injection
             childProcesses[itemValidationTaskName] = fork(itemValidationTaskPath);
         }
     }
-    /*
-     * Work Order Validation
-     */
     const workOrderValidationSources = getConfigProperty('modules.inventoryScanner.workOrders.validationSources');
     for (const workOrderValidationSource of workOrderValidationSources) {
         let workOrderValidationTaskPath = '';
@@ -53,7 +40,6 @@ export default function initializeInventoryScannerTasks() {
                     workOrderValidationTaskPath =
                         './modules/inventoryScanner/tasks/workOrderValidation/fasterApi.js';
                     workOrderValidationTaskName =
-                        // eslint-disable-next-line no-secrets/no-secrets
                         'inventoryScanner_workOrderValidation_fasterApi';
                 }
                 else {
@@ -73,14 +59,10 @@ export default function initializeInventoryScannerTasks() {
             debug(`Work order validation not implemented: ${workOrderValidationSource}`);
         }
         else {
-            // eslint-disable-next-line security/detect-object-injection
             childProcesses[workOrderValidationTaskName] = fork(workOrderValidationTaskPath);
         }
     }
     childProcesses.inventoryScanner_updateRecordsFromValidation = fork('./modules/inventoryScanner/tasks/updateRecordsFromValidation.task.js');
-    /*
-     * FASTER Tasks
-     */
     if (hasFasterApi &&
         getConfigProperty('modules.inventoryScanner.fasterItemRequests.isEnabled')) {
         childProcesses.inventoryScanner_outstandingItemRequests = fork('./modules/inventoryScanner/tasks/outstandingItemRequests.task.js');

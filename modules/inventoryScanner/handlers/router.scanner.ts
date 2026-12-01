@@ -1,6 +1,6 @@
 import { Router } from 'express'
 
-import { getOpenedInventoryBatch } from '../database-count/getInventoryBatch.js'
+import { getOpenedInventoryBatch } from '../databaseCount/getInventoryBatch.js'
 
 import handler_doRecordCountedQuantity from './scanner-count-post/doRecordCountedQuantity.js'
 import handler_countScanner from './scanner-get/count.js'

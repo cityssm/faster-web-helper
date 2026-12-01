@@ -8,6 +8,6 @@ export function createOrUpdateWorktechEquipment(worktechEquipment, connectedData
     ) 
     values (?, ?, ?, ?, ?, ?, ?, ?)`;
     const statement = connectedDatabase.prepare(sql);
-    const success = statement.run(worktechEquipment.equipmentSystemId, worktechEquipment.equipmentId, worktechEquipment.vinSerial, worktechEquipment.license, worktechEquipment.year, worktechEquipment.make, worktechEquipment.model, worktechEquipment.recordUpdate_timeMillis);
+    const success = statement.run(worktechEquipment.equipmentSystemId, worktechEquipment.equipmentId, worktechEquipment.vinSerial ?? '', worktechEquipment.license ?? '', worktechEquipment.year ?? null, worktechEquipment.make ?? '', worktechEquipment.model ?? '', worktechEquipment.recordUpdate_timeMillis);
     return success.changes > 0;
 }

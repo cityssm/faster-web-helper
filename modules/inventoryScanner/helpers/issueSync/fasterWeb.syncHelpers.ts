@@ -26,8 +26,8 @@ import {
   tempFolderPath
 } from '../../../../helpers/filesystem.helpers.js'
 import { uploadFile } from '../../../../helpers/sftp.helpers.js'
-import getWorkOrderValidationJsonData from '../../database-issue/getWorkOrderValidationJsonData.js'
-import { updateScannerRecordSyncFields } from '../../database-issue/updateScannerRecordSyncFields.js'
+import getWorkOrderValidationJsonData from '../../databaseIssue/getWorkOrderValidationJsonData.js'
+import { updateScannerRecordSyncFields } from '../../databaseIssue/updateScannerRecordSyncFields.js'
 import type { InventoryScannerRecord } from '../../types.js'
 import { moduleName } from '../module.helpers.js'
 

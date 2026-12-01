@@ -1,5 +1,5 @@
 import { getConfigProperty } from '../../../../helpers/config.helpers.js';
-import getItemValidationJsonData from '../../database-issue/getItemValidationJsonData.js';
+import getItemValidationJsonData from '../../databaseIssue/getItemValidationJsonData.js';
 export default function handler(request, response) {
     const jsonData = getItemValidationJsonData(request.body.itemStoreroom, request.body.itemNumber);
     if (jsonData === undefined || Object.keys(jsonData).length === 0) {

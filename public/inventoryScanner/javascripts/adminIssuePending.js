@@ -1,24 +1,17 @@
-// eslint-disable-next-line @eslint-community/eslint-comments/disable-enable-pair
-/* eslint-disable max-lines */
 (() => {
-    var _a, _b, _c;
-    const moduleUrlPrefix = `${(_b = (_a = document.querySelector('main')) === null || _a === void 0 ? void 0 : _a.dataset.urlPrefix) !== null && _b !== void 0 ? _b : ''}/modules/inventoryScanner`;
-    // eslint-disable-next-line @typescript-eslint/no-magic-numbers
-    const fiveMinutesMillis = 5 * 60000;
-    /*
-     * Item Requests
-     */
+    const moduleUrlPrefix = `${document.querySelector('main')?.dataset.urlPrefix ?? ''}/modules/inventoryScanner`;
+    const fiveMinutesMillis = 5 * 60_000;
     const itemRequestsElement = document.querySelector('#itemRequests--column');
     let itemRequestsCount = exports.itemRequestsCount;
     function renderItemRequests() {
         ;
-        (itemRequestsElement === null || itemRequestsElement === void 0 ? void 0 : itemRequestsElement.querySelector('span')).textContent =
+        (itemRequestsElement?.querySelector('span')).textContent =
             itemRequestsCount.toString();
         if (itemRequestsCount === 0) {
-            itemRequestsElement === null || itemRequestsElement === void 0 ? void 0 : itemRequestsElement.classList.add('is-hidden');
+            itemRequestsElement?.classList.add('is-hidden');
         }
         else {
-            itemRequestsElement === null || itemRequestsElement === void 0 ? void 0 : itemRequestsElement.classList.remove('is-hidden');
+            itemRequestsElement?.classList.remove('is-hidden');
         }
     }
     function refreshItemRequests() {
@@ -30,9 +23,6 @@
     }
     renderItemRequests();
     globalThis.setInterval(refreshItemRequests, fiveMinutesMillis);
-    /*
-     * Pending Scanner Records
-     */
     let pendingRecords = exports.pendingRecords;
     let unknownCount = 0;
     let errorCount = 0;
@@ -41,10 +31,10 @@
     const pendingRecordsTbodyElement = document.querySelector('#tbody--pending');
     const syncRecordsButtonElement = document.querySelector('#pending--doSync');
     function unlockField(clickEvent) {
-        var _a;
         clickEvent.preventDefault();
-        const inputOrSelectElement = (_a = clickEvent.currentTarget
-            .closest('.field')) === null || _a === void 0 ? void 0 : _a.querySelector('input, select');
+        const inputOrSelectElement = clickEvent.currentTarget
+            .closest('.field')
+            ?.querySelector('input, select');
         inputOrSelectElement.removeAttribute('readonly');
         if (inputOrSelectElement.tagName === 'SELECT') {
             const optionElements = inputOrSelectElement.querySelectorAll('option');
@@ -151,15 +141,13 @@
         });
     }
     function openUpdateScannerRecord(clickEvent) {
-        var _a, _b;
         clickEvent.preventDefault();
-        const recordIndex = Number.parseInt((_b = (_a = clickEvent.currentTarget.closest('tr')) === null || _a === void 0 ? void 0 : _a.dataset.recordIndex) !== null && _b !== void 0 ? _b : '');
+        const recordIndex = Number.parseInt(clickEvent.currentTarget.closest('tr')?.dataset
+            .recordIndex ?? '');
         lastSearchedWorkOrderNumber = '';
-        // eslint-disable-next-line security/detect-object-injection
         const pendingRecord = pendingRecords[recordIndex];
         cityssm.openHtmlModal('scannerRecordEdit', {
             onshow(modalElement) {
-                var _a, _b, _c, _d;
                 ;
                 modalElement.querySelector('#updatePending--recordId').value = pendingRecord.recordId.toString();
                 modalElement.querySelector('#updatePending--recordIdSpan').textContent = pendingRecord.recordId.toString();
@@ -167,13 +155,13 @@
                     `${pendingRecord.scanDateString} ${pendingRecord.scanTimeString}`;
                 modalElement.querySelector('#updatePending--workOrderNumber').value = pendingRecord.workOrderNumber;
                 const repairSelectElement = modalElement.querySelector('#updatePending--repairId');
-                repairSelectElement.innerHTML = `<option value="${cityssm.escapeHTML((_b = (_a = pendingRecord.repairId) === null || _a === void 0 ? void 0 : _a.toString()) !== null && _b !== void 0 ? _b : '')}">
-          ${cityssm.escapeHTML(pendingRecord.repairId === null ? '(Auto-Detect)' : (_c = pendingRecord.repairDescription) !== null && _c !== void 0 ? _c : `(Unknown Repair ID: ${pendingRecord.repairId})`)}
+                repairSelectElement.innerHTML = `<option value="${cityssm.escapeHTML(pendingRecord.repairId?.toString() ?? '')}">
+          ${cityssm.escapeHTML(pendingRecord.repairId === null ? '(Auto-Detect)' : pendingRecord.repairDescription ?? `(Unknown Repair ID: ${pendingRecord.repairId})`)}
           </option>`;
                 modalElement.querySelector('#updatePending--itemNumberSpan').innerHTML = `${pendingRecord.itemNumberPrefix === ''
                     ? ''
                     : `<span class="tag">${cityssm.escapeHTML(pendingRecord.itemNumberPrefix)}</span> -`} ${cityssm.escapeHTML(pendingRecord.itemNumber)}`;
-                modalElement.querySelector('#updatePending--itemDescription').value = (_d = pendingRecord.itemDescription) !== null && _d !== void 0 ? _d : '';
+                modalElement.querySelector('#updatePending--itemDescription').value = pendingRecord.itemDescription ?? '';
                 modalElement.querySelector('#updatePending--quantity').value = pendingRecord.quantity.toString();
                 modalElement.querySelector('#updatePending--unitPrice').value =
                     pendingRecord.unitPrice === null
@@ -181,11 +169,11 @@
                         : pendingRecord.unitPrice.toFixed(2);
             },
             onshown(modalElement, closeModalFunction) {
-                var _a, _b, _c;
                 bulmaJS.toggleHtmlClipped();
                 bulmaJS.init(modalElement);
-                (_a = modalElement
-                    .querySelector('form')) === null || _a === void 0 ? void 0 : _a.addEventListener('submit', (formEvent) => {
+                modalElement
+                    .querySelector('form')
+                    ?.addEventListener('submit', (formEvent) => {
                     formEvent.preventDefault();
                     updatePendingRecord(formEvent.currentTarget, closeModalFunction);
                 });
@@ -193,13 +181,15 @@
                 for (const unlockButtonElement of unlockButtonElements) {
                     unlockButtonElement.addEventListener('click', unlockField);
                 }
-                (_b = modalElement
-                    .querySelector('#updatePending--workOrderNumber')) === null || _b === void 0 ? void 0 : _b.addEventListener('keyup', () => {
+                modalElement
+                    .querySelector('#updatePending--workOrderNumber')
+                    ?.addEventListener('keyup', () => {
                     refreshRepairIdSelect(true);
                 });
                 refreshRepairIdSelect(false);
-                (_c = modalElement
-                    .querySelector('.is-delete-button')) === null || _c === void 0 ? void 0 : _c.addEventListener('click', (deleteClickEvent) => {
+                modalElement
+                    .querySelector('.is-delete-button')
+                    ?.addEventListener('click', (deleteClickEvent) => {
                     deleteClickEvent.preventDefault();
                     deletePendingRecord(pendingRecord.recordId, closeModalFunction);
                 });
@@ -221,15 +211,12 @@
             (record.workOrderType === 'worktech' && record.itemNumberPrefix !== ''));
     }
     function openInventoryItem(clickEvent) {
-        var _a;
         clickEvent.preventDefault();
-        (_a = clickEvent.currentTarget) === null || _a === void 0 ? void 0 : _a.dispatchEvent(new Event(exports.openInventoryItemEventName, {
+        clickEvent.currentTarget?.dispatchEvent(new Event(exports.openInventoryItemEventName, {
             bubbles: true
         }));
     }
-    // eslint-disable-next-line complexity
     function renderPendingRecords() {
-        var _a, _b, _c, _d, _e;
         const rowElements = [];
         unknownCount = 0;
         errorCount = 0;
@@ -248,7 +235,6 @@
           <small title="Scanner Record ID">#${cityssm.escapeHTML(record.recordId.toString())}</small>
         </td>`;
             const workOrderCellElement = document.createElement('td');
-            // eslint-disable-next-line no-unsanitized/property
             workOrderCellElement.innerHTML =
                 record.workOrderType === 'faster'
                     ? `<a href="${exports.fasterWorkOrderUrl.replace('{workOrderNumber}', record.workOrderNumber)}"
@@ -280,37 +266,30 @@
           <small>Repair ID: ${cityssm.escapeHTML(record.repairId.toString())}</small>`;
             }
             rowElement.append(repairCellElement);
-            /*
-             * Item Number
-             */
             const itemNumberCellElement = document.createElement('td');
             const isInventoryItem = record.itemStoreroom !== null && record.itemStoreroom !== '';
             if (record.workOrderType === 'worktech' &&
                 record.itemNumberPrefix !== '') {
                 itemNumberCellElement.classList.add('has-background-danger-light');
             }
-            else if (((_a = record.itemDescription) !== null && _a !== void 0 ? _a : '') === '') {
+            else if ((record.itemDescription ?? '') === '') {
                 itemNumberCellElement.classList.add('has-background-warning-light');
             }
-            // eslint-disable-next-line no-unsanitized/method
             itemNumberCellElement.insertAdjacentHTML('beforeend', record.itemNumberPrefix === ''
                 ? ''
                 : `<span class="tag">${cityssm.escapeHTML(record.itemNumberPrefix)}</span> -`);
-            // eslint-disable-next-line no-unsanitized/method
             itemNumberCellElement.insertAdjacentHTML('beforeend', isInventoryItem
-                ? `<a href="#" data-item-number="${cityssm.escapeHTML(record.itemNumber)}" data-item-storeroom="${cityssm.escapeHTML((_b = record.itemStoreroom) !== null && _b !== void 0 ? _b : '')}"
+                ? `<a href="#" data-item-number="${cityssm.escapeHTML(record.itemNumber)}" data-item-storeroom="${cityssm.escapeHTML(record.itemStoreroom ?? '')}"
               title="Open Inventory Item">${cityssm.escapeHTML(record.itemNumber)}</a>`
                 : cityssm.escapeHTML(record.itemNumber));
             itemNumberCellElement.insertAdjacentHTML('beforeend', `<br />
-          <small>${cityssm.escapeHTML((_c = record.itemDescription) !== null && _c !== void 0 ? _c : '(Unknown Item)')}</small>`);
+          <small>${cityssm.escapeHTML(record.itemDescription ?? '(Unknown Item)')}</small>`);
             rowElement.append(itemNumberCellElement);
             if (isInventoryItem) {
-                (_d = itemNumberCellElement
-                    .querySelector('a')) === null || _d === void 0 ? void 0 : _d.addEventListener('click', openInventoryItem);
+                itemNumberCellElement
+                    .querySelector('a')
+                    ?.addEventListener('click', openInventoryItem);
             }
-            /*
-             * Quantity
-             */
             const quantityCellElement = document.createElement('td');
             quantityCellElement.className = 'has-text-right';
             if (record.quantity <= 0) {
@@ -325,9 +304,6 @@
             }
             quantityCellElement.textContent = record.quantity.toString();
             rowElement.append(quantityCellElement);
-            /*
-             * Unit Price
-             */
             const unitPriceCellElement = document.createElement('td');
             unitPriceCellElement.className = 'has-text-right';
             if (record.unitPrice === null) {
@@ -338,16 +314,14 @@
                 unitPriceCellElement.textContent = `$${record.unitPrice.toFixed(2)}`;
             }
             rowElement.append(unitPriceCellElement);
-            /*
-             * Options
-             */
             rowElement.insertAdjacentHTML('beforeend', `<td class="has-text-centered">
           <button class="button" type="button" title="Record Options">
             <i class="fa-solid fa-gear" aria-hidden="true"></i>
           </button>
         </td>`);
-            (_e = rowElement
-                .querySelector('button')) === null || _e === void 0 ? void 0 : _e.addEventListener('click', openUpdateScannerRecord);
+            rowElement
+                .querySelector('button')
+                ?.addEventListener('click', openUpdateScannerRecord);
             rowElements.push(rowElement);
         }
         pendingRecordsTbodyElement.replaceChildren(...rowElements);
@@ -392,8 +366,9 @@
         pendingRecords = exports.pendingRecords;
         renderPendingRecords();
     });
-    (_c = document
-        .querySelector('#pending--doRefresh')) === null || _c === void 0 ? void 0 : _c.addEventListener('click', refreshPendingRecords);
+    document
+        .querySelector('#pending--doRefresh')
+        ?.addEventListener('click', refreshPendingRecords);
     globalThis.setInterval(autoRefreshPendingRecords, fiveMinutesMillis);
     function syncScannerRecords() {
         cityssm.postJSON(`${moduleUrlPrefix}/doSyncScannerRecords`, {}, (rawResponseJSON) => {

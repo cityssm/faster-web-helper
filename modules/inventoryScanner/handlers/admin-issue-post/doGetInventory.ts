@@ -1,6 +1,6 @@
 import type { Request, Response } from 'express'
 
-import getItemValidationRecords from '../../database-issue/getItemValidationRecords.js'
+import getItemValidationRecords from '../../databaseIssue/getItemValidationRecords.js'
 import type { ItemValidationRecord } from '../../types.js'
 
 export default function handler(

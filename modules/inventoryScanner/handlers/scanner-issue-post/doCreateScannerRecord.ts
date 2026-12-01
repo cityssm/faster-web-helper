@@ -1,8 +1,8 @@
 import type { Request, Response } from 'express'
 
 import type { TaskWorkerMessage } from '../../../../types/tasks.types.js'
-import createOrUpdateScannerRecord from '../../database-issue/createOrUpdateScannerRecord.js'
-import getScannerRecords from '../../database-issue/getScannerRecords.js'
+import createOrUpdateScannerRecord from '../../databaseIssue/createOrUpdateScannerRecord.js'
+import getScannerRecords from '../../databaseIssue/getScannerRecords.js'
 
 type DoCreateScannerRecordForm = {
   scannerKey: string

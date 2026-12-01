@@ -1,7 +1,7 @@
 import type { Request, Response } from 'express'
 
-import deleteScannerRecord from '../../database-issue/deleteScannerRecord.js'
-import getScannerRecords from '../../database-issue/getScannerRecords.js'
+import deleteScannerRecord from '../../databaseIssue/deleteScannerRecord.js'
+import getScannerRecords from '../../databaseIssue/getScannerRecords.js'
 
 interface DoDeleteSyncErrorRecordsForm {
   recordIds: string[]

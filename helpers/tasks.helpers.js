@@ -1,5 +1,3 @@
-// eslint-disable-next-line @eslint-community/eslint-comments/disable-enable-pair
-/* eslint-disable no-secrets/no-secrets */
 import { minutesToMillis } from '@cityssm/to-millis';
 const scheduledTaskMinutes = {
     5: ['inventoryScanner_workOrderValidation_fasterApi'],
@@ -34,6 +32,5 @@ export function getMinimumMillisBetweenRuns(taskName) {
     }
     const scheduledRunsPerHour = minutes.length;
     const allowedRunsPerHour = scheduledRunsPerHour * 2;
-    // eslint-disable-next-line @typescript-eslint/no-magic-numbers
     return Math.floor(minutesToMillis(Math.max(60 / allowedRunsPerHour - 5, 0)));
 }

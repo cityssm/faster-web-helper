@@ -5,9 +5,6 @@ import router from './handlers/router.js';
 import scannerRouter from './handlers/router.scanner.js';
 const urlPrefix = getConfigProperty('webServer.urlPrefix');
 export default function initializeInventoryScannerAppHandlers(app) {
-    /*
-     * Initialize router for admin interface
-     */
     app.use(`${urlPrefix}/modules/inventoryScanner`, (request, response, nextFunction) => {
         if ((request.session.user?.settings.inventoryScanner_hasAccess ??
             'false') === 'true') {
@@ -16,9 +13,6 @@ export default function initializeInventoryScannerAppHandlers(app) {
         }
         response.redirect(`${urlPrefix}/dashboard`);
     }, router);
-    /*
-     * Initialize router for scanner
-     */
     app.use(`${urlPrefix}/apps/inventoryScanner`, (request, response, nextFunction) => {
         const requestIp = request.ip ?? '';
         const requestIpRegex = getConfigProperty('modules.inventoryScanner.scannerIpAddressRegex');
@@ -31,9 +25,6 @@ export default function initializeInventoryScannerAppHandlers(app) {
             requestIp
         });
     }, scannerRouter);
-    /*
-     * Initialize router for api
-     */
     app.use(`${urlPrefix}/api/inventoryScanner`, (request, response, nextFunction) => {
         const requestIp = request.ip ?? '';
         const requestIpRegex = getConfigProperty('modules.inventoryScanner.apiIpAddressRegex');

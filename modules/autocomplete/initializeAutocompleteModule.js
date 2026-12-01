@@ -26,9 +26,6 @@ export async function initializeAutocompleteTasks() {
             await runUpdateItemNumbersTask();
         }
     }
-    /*
-     * Schedule Jobs
-     */
     let updateAssetNumbersJob;
     if (assetNumbersConfig !== undefined) {
         updateAssetNumbersJob = schedule.scheduleJob(updateAssetNumbersTaskName, assetNumbersConfig.schedule, runUpdateAssetNumbersTask);
@@ -41,9 +38,6 @@ export async function initializeAutocompleteTasks() {
         const updateItemNumbersFirstRunDate = new Date(updateItemNumbersJob.nextInvocation()?.getTime() ?? 0);
         debug(`Scheduled to run "${updateItemNumbersTaskName}" on ${dateToString(updateItemNumbersFirstRunDate)} at ${dateToTimePeriodString(updateItemNumbersFirstRunDate)}`);
     }
-    /*
-     * Set up exit hook
-     */
     exitHook(() => {
         if (updateAssetNumbersJob !== undefined) {
             updateAssetNumbersJob.cancel();

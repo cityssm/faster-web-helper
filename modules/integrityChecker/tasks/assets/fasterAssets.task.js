@@ -21,18 +21,12 @@ async function refreshFasterAssets() {
         debug('Missing FASTER API user configuration.');
         return;
     }
-    /*
-     * Call FASTER API
-     */
     const fasterApi = new FasterApi(fasterWebConfig.tenantOrBaseUrl, fasterWebConfig.apiUserName, fasterWebConfig.apiPassword);
     const fasterAssetsResponse = await fasterApi.getActiveAssets();
     if (!fasterAssetsResponse.success) {
         debug(`API Error: ${fasterAssetsResponse.error.title}`);
         return;
     }
-    /*
-     * Update the database
-     */
     debug(`Caching ${fasterAssetsResponse.response.results.length} FASTER asset records...`);
     const database = new DatabaseSync(databasePath, {
         timeout: timeoutMillis
@@ -52,17 +46,11 @@ async function refreshFasterAssets() {
             recordUpdate_timeMillis: rightNow
         }, database);
     }
-    /*
-     * Delete expired assets
-     */
     const deleteCount = deleteExpiredRecords('FasterAssets', rightNow, database);
     if (deleteCount > 0) {
         debug(`Deleted ${deleteCount} expired assets.`);
     }
     database.close();
-    /*
-     * Trigger Tasks
-     */
     if (process.send !== undefined) {
         if (getConfigProperty('modules.integrityChecker.nhtsaVehicles.isEnabled')) {
             debug('Triggering NHTSA Vehicles Task.');
@@ -91,7 +79,4 @@ const scheduledTask = new ScheduledTask(taskName, refreshFasterAssets, {
     minimumIntervalMillis: getMinimumMillisBetweenRuns('integrityChecker_fasterAssets'),
     startTask: true
 });
-/*
- * Run the task on initialization
- */
 await scheduledTask.runTask();

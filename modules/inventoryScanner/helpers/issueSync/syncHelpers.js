@@ -1,4 +1,4 @@
-import { updateScannerRecordSyncFields } from '../../database-issue/updateScannerRecordSyncFields.js';
+import { updateScannerRecordSyncFields } from '../../databaseIssue/updateScannerRecordSyncFields.js';
 export function updateMultipleScannerRecords(records, recordIdsToSkip, fields) {
     for (const record of records) {
         if (recordIdsToSkip.has(record.recordId)) {

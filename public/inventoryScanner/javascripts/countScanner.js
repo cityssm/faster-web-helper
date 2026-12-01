@@ -1,15 +1,11 @@
 (() => {
-    var _a, _b;
-    const scannerUrlPrefix = `${(_b = (_a = document.querySelector('main')) === null || _a === void 0 ? void 0 : _a.dataset.urlPrefix) !== null && _b !== void 0 ? _b : ''}/apps/inventoryScanner`;
+    const scannerUrlPrefix = `${document.querySelector('main')?.dataset.urlPrefix ?? ''}/apps/inventoryScanner`;
     const formElement = document.querySelector('#form--scanner');
     const successMessageElement = document.querySelector('#scanner--successMessage');
     const scannerMessageTextElement = successMessageElement.querySelector('strong');
     function hideSuccessMessage() {
         successMessageElement.classList.add('is-hidden');
     }
-    /*
-     * Item Number
-     */
     const itemNumberElement = formElement.querySelector('#scanner--itemNumber');
     const countedQuantityElement = formElement.querySelector('#scanner--countedQuantity');
     function jumpToQuantityInput(inputEvent) {
@@ -23,9 +19,6 @@
         }
     }
     itemNumberElement.addEventListener('keypress', jumpToQuantityInput);
-    /*
-     * Item Description
-     */
     let lastSearchedItemNumber = '';
     const itemDescriptionSpanElement = formElement.querySelector('#scanner--itemDescriptionSpan');
     const unitPriceSpanElement = formElement.querySelector('#scanner--unitPriceSpan');
@@ -58,14 +51,11 @@
     }
     refreshItemDescription();
     itemNumberElement.addEventListener('keyup', refreshItemDescription);
-    /*
-     * Clear buttons
-     */
     function clearFieldAndFocus(event) {
-        var _a;
         event.preventDefault();
-        const inputElement = (_a = event.currentTarget
-            .closest('.field')) === null || _a === void 0 ? void 0 : _a.querySelector('input');
+        const inputElement = event.currentTarget
+            .closest('.field')
+            ?.querySelector('input');
         inputElement.value = '';
         inputElement.focus();
     }
@@ -73,9 +63,6 @@
     for (const clearButtonElement of clearButtonElements) {
         clearButtonElement.addEventListener('click', clearFieldAndFocus);
     }
-    /*
-     * Form Submit
-     */
     formElement.addEventListener('submit', (formEvent) => {
         formEvent.preventDefault();
         if (!formElement.checkValidity()) {

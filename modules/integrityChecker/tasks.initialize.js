@@ -11,9 +11,6 @@ export default function initializeIntegrityCheckerTasks() {
     debug(`Initializing "${moduleName}"...`);
     initializeIntegrityCheckerDatabase();
     const childProcesses = {};
-    /*
-     * Faster Assets
-     */
     if (hasFasterApi) {
         if (getConfigProperty('modules.integrityChecker.fasterAssets.isEnabled')) {
             const taskPath = './modules/integrityChecker/tasks/assets/fasterAssets.task.js';
@@ -23,32 +20,20 @@ export default function initializeIntegrityCheckerTasks() {
     else {
         debug('FASTER API configuration is not set up. Skipping FASTER tasks.');
     }
-    /*
-     * NHTSA Vehicles
-     */
     if (getConfigProperty('modules.integrityChecker.nhtsaVehicles.isEnabled')) {
         const taskPath = './modules/integrityChecker/tasks/assets/nhtsaVehicles.task.js';
         childProcesses.integrityChecker_nhtsaVehicles = fork(taskPath);
     }
-    /*
-     * Worktech Equipment
-     */
     if (getConfigProperty('worktech') !== undefined &&
         getConfigProperty('modules.integrityChecker.worktechEquipment.isEnabled')) {
         const taskPath = './modules/integrityChecker/tasks/assets/worktechEquipment.task.js';
         childProcesses.integrityChecker_worktechEquipment = fork(taskPath);
     }
-    /*
-     * Faster Inventory
-     */
     if (hasFasterUnofficialApi &&
         getConfigProperty('modules.integrityChecker.fasterItems.isEnabled')) {
         const taskPath = './modules/integrityChecker/tasks/items/fasterItems.task.js';
         childProcesses.integrityChecker_fasterInventory = fork(taskPath);
     }
-    /*
-     * Faster Vendors
-     */
     if (hasFasterApi && getConfigProperty('modules.integrityChecker.fasterVendors.isEnabled')) {
         const taskPath = './modules/integrityChecker/tasks/vendors/fasterVendors.task.js';
         childProcesses.integrityChecker_fasterVendors = fork(taskPath);

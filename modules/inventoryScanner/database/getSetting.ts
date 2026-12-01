@@ -1,13 +1,11 @@
 import { DatabaseSync } from 'node:sqlite'
 
-import { type SettingName, databasePath } from '../helpers/database.helpers.js'
+import { type SettingName, getDatabaseConnection } from '../helpers/database.helpers.js'
 
 export default function getSetting(
   settingName: SettingName
 ): string | null | undefined {
-  const database = new DatabaseSync(databasePath, {
-    readOnly: true
-  })
+  const database = getDatabaseConnection()
 
   const setting = database
     .prepare(
@@ -15,14 +13,14 @@ export default function getSetting(
         from InventoryScannerSettings
         where settingName = ?`
     )
-    .get(settingName) as { settingValue: string | null } | undefined
+    .get(settingName) as unknown as { settingValue: string | null } | undefined
 
   database.close()
 
   return setting?.settingValue
 }
 
-interface SettingValues {
+type SettingValues = {
   settingValue: string | null
 
   previousSettingValue: string | null
@@ -31,9 +29,7 @@ interface SettingValues {
 export function getSettingValues(
   settingName: SettingName
 ): SettingValues | undefined {
-  const database = new DatabaseSync(databasePath, {
-    readOnly: true
-  })
+  const database = getDatabaseConnection()
 
   const settingValues = database
     .prepare(
@@ -41,7 +37,7 @@ export function getSettingValues(
         from InventoryScannerSettings
         where settingName = ?`
     )
-    .get(settingName) as SettingValues | undefined
+    .get(settingName) as unknown as SettingValues | undefined
 
   database.close()
 

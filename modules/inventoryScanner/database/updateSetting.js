@@ -1,7 +1,6 @@
-import { DatabaseSync } from 'node:sqlite';
 import Debug from 'debug';
 import { DEBUG_NAMESPACE } from '../../../debug.config.js';
-import { databasePath } from '../helpers/database.helpers.js';
+import { getDatabaseConnection } from '../helpers/database.helpers.js';
 import { moduleName } from '../helpers/module.helpers.js';
 const debug = Debug(`${DEBUG_NAMESPACE}:${moduleName}:updateSetting`);
 const maxRetries = 3;
@@ -10,9 +9,9 @@ export default function updateSetting(settingName, settingValue, retriesRemainin
         debug(`Failed to update setting "${settingName}" with value "${settingValue}" after multiple attempts.`);
         return false;
     }
-    let database = undefined;
+    let database;
     try {
-        database = new DatabaseSync(databasePath);
+        database = getDatabaseConnection();
         const result = database
             .prepare(`update InventoryScannerSettings
           set previousSettingValue = settingValue,

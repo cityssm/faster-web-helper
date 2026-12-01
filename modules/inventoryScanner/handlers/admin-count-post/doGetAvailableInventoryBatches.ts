@@ -1,6 +1,6 @@
 import type { Request, Response } from 'express'
 
-import { getAvailableInventoryBatches } from '../../database-count/getInventoryBatches.js'
+import { getAvailableInventoryBatches } from '../../databaseCount/getInventoryBatches.js'
 import type { InventoryBatch } from '../../types.js'
 
 export default function handler(

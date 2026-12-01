@@ -6,7 +6,7 @@ export function createOrUpdateFasterAsset(
   fasterAsset: IntegrityFasterAsset,
   connectedDatabase: DatabaseSync
 ): boolean {
-  const sql = `insert or replace into FasterAssets (
+  const sql = /* sql */ `insert or replace into FasterAssets (
       assetNumber, organization,
       vinSerial, vinSerialIsValid,
       license,
@@ -20,12 +20,12 @@ export function createOrUpdateFasterAsset(
   const success = statement.run(
     fasterAsset.assetNumber,
     fasterAsset.organization,
-    fasterAsset.vinSerial,
+    fasterAsset.vinSerial ?? '',
     fasterAsset.vinSerialIsValid,
-    fasterAsset.license,
-    fasterAsset.year,
-    fasterAsset.make,
-    fasterAsset.model,
+    fasterAsset.license ?? '',
+    fasterAsset.year ?? null,
+    fasterAsset.make ?? '',
+    fasterAsset.model ?? '',
     fasterAsset.recordUpdate_timeMillis
   )
 

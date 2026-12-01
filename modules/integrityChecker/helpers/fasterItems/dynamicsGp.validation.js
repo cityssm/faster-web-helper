@@ -23,15 +23,9 @@ export async function refreshDynamicsGpInventory() {
         debug('Missing Dynamics GP configuration.');
         return false;
     }
-    /*
-     * Call Dynamics GP API
-     */
     const dynamicsGp = new DynamicsGP(dynamicsGPConfig);
     const dynamicsGpLocationCodes = Object.keys(gpLocationCodesToFasterStorerooms);
     const inventory = await dynamicsGp.getItemsByLocationCodes(dynamicsGpLocationCodes);
-    /*
-     * Update the database
-     */
     debug(`Updating ${inventory.length} Dynamics GP inventory records...`);
     const database = new DatabaseSync(databasePath, {
         timeout: timeoutMillis
@@ -54,9 +48,6 @@ export async function refreshDynamicsGpInventory() {
             }, database);
         }
     }
-    /*
-     * Delete expired assets
-     */
     const deleteCount = deleteExpiredRecords('DynamicsGpInventoryItems', rightNowMillis, database);
     database.close();
     if (deleteCount > 0) {
@@ -66,11 +57,7 @@ export async function refreshDynamicsGpInventory() {
 }
 const notFoundInDynamicsGpBinLocation = 'NOT FOUND';
 const createInvoiceDefaults = getConfigProperty('modules.integrityChecker.fasterItems.validation.createInvoiceDefaults');
-// eslint-disable-next-line complexity
 export async function updateInventoryInFaster() {
-    /*
-     * Declare FASTER APIs
-     */
     if (fasterWebConfig.appUserName === undefined ||
         fasterWebConfig.appPassword === undefined) {
         debug('Missing FASTER app user configuration.');
@@ -86,9 +73,6 @@ export async function updateInventoryInFaster() {
         debug('Missing create invoice defaults configuration.');
         return;
     }
-    /*
-     * Get records to update
-     */
     const recordsToUpdate = getDynamicsGpInventoryItemsToUpdateInFaster();
     if (recordsToUpdate.length === 0) {
         debug('No records to update.');

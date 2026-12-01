@@ -1,12 +1,11 @@
 (() => {
-    var _a, _b;
-    const moduleUrlPrefix = `${(_b = (_a = document.querySelector('main')) === null || _a === void 0 ? void 0 : _a.dataset.urlPrefix) !== null && _b !== void 0 ? _b : ''}/admin`;
+    const moduleUrlPrefix = `${document.querySelector('main')?.dataset.urlPrefix ?? ''}/admin`;
     let users = exports.users;
     const userSettingNames = exports.userSettingNames;
     const usersContainerElement = document.querySelector('#container--users');
     function openEditUserModal(clickEvent) {
-        var _a, _b;
-        const userIndex = Number.parseInt((_b = (_a = clickEvent.currentTarget.closest('tr')) === null || _a === void 0 ? void 0 : _a.dataset.userIndex) !== null && _b !== void 0 ? _b : '-1', 10);
+        const userIndex = Number.parseInt(clickEvent.currentTarget.closest('tr')?.dataset
+            .userIndex ?? '-1', 10);
         const user = users[userIndex];
         let closeModalFunction;
         function doUpdateUser(formEvent) {
@@ -16,7 +15,7 @@
                 if (responseJSON.success) {
                     users = responseJSON.users;
                     renderUsers();
-                    closeModalFunction === null || closeModalFunction === void 0 ? void 0 : closeModalFunction();
+                    closeModalFunction?.();
                 }
                 else {
                     bulmaJS.alert({
@@ -29,14 +28,13 @@
         }
         cityssm.openHtmlModal('userEdit', {
             onshow(modalElement) {
-                var _a, _b, _c;
                 const formElement = modalElement.querySelector('form');
                 const userNameInputElement = formElement.querySelector('#updateUser--userName');
                 userNameInputElement.value = user.userName;
                 const fasterWebUserNameInputElement = formElement.querySelector('#updateUser--fasterWebUserName');
-                fasterWebUserNameInputElement.value = (_a = user.fasterWebUserName) !== null && _a !== void 0 ? _a : '';
+                fasterWebUserNameInputElement.value = user.fasterWebUserName ?? '';
                 const emailAddressInputElement = formElement.querySelector('#updateUser--emailAddress');
-                emailAddressInputElement.value = (_b = user.emailAddress) !== null && _b !== void 0 ? _b : '';
+                emailAddressInputElement.value = user.emailAddress ?? '';
                 const settingsTbodyElement = formElement.querySelector('#updateUser--settingsTableBody');
                 for (const settingName of userSettingNames) {
                     const trElement = document.createElement('tr');
@@ -48,18 +46,18 @@
             <td>
               <input class="input"  name="${cityssm.escapeHTML(settingName)}"
                 id="updateUserSetting--${cityssm.escapeHTML(settingName)}"
-                value="${cityssm.escapeHTML((_c = user.settings[settingName]) !== null && _c !== void 0 ? _c : '')}"
+                value="${cityssm.escapeHTML(user.settings[settingName] ?? '')}"
                 maxlength="500" />
             </td>`;
                     settingsTbodyElement.append(trElement);
                 }
             },
             onshown(modalElement, _closeModalFunction) {
-                var _a;
                 bulmaJS.toggleHtmlClipped();
                 closeModalFunction = _closeModalFunction;
-                (_a = modalElement
-                    .querySelector('form')) === null || _a === void 0 ? void 0 : _a.addEventListener('submit', doUpdateUser);
+                modalElement
+                    .querySelector('form')
+                    ?.addEventListener('submit', doUpdateUser);
             },
             onremoved() {
                 bulmaJS.toggleHtmlClipped();
@@ -67,7 +65,6 @@
         });
     }
     function renderUsers() {
-        var _a, _b, _c, _d;
         usersContainerElement.replaceChildren();
         const tableElement = document.createElement('table');
         tableElement.className = 'table is-fullwidth is-hoverable';
@@ -90,15 +87,15 @@
                 tagElement.className = 'control';
                 tagElement.innerHTML = `<div class="tags has-addons">
           <span class="tag is-light">${cityssm.escapeHTML(settingName)}</span>
-          <span class="tag is-primary">${cityssm.escapeHTML(settingValue !== null && settingValue !== void 0 ? settingValue : '')}</span>
+          <span class="tag is-primary">${cityssm.escapeHTML(settingValue ?? '')}</span>
           </div>`;
                 userSettingTagsElement.append(tagElement);
             }
             const trElement = document.createElement('tr');
             trElement.dataset.userIndex = userIndex.toString();
             trElement.innerHTML = `<td>${cityssm.escapeHTML(user.userName)}</td>
-        <td>${cityssm.escapeHTML((_a = user.fasterWebUserName) !== null && _a !== void 0 ? _a : '')}</td>
-        <td>${cityssm.escapeHTML((_b = user.emailAddress) !== null && _b !== void 0 ? _b : '')}</td>
+        <td>${cityssm.escapeHTML(user.fasterWebUserName ?? '')}</td>
+        <td>${cityssm.escapeHTML(user.emailAddress ?? '')}</td>
         <td class="container--tags"></td>
         <td>
           <button class="button is-small is-info" type="button">
@@ -108,10 +105,12 @@
             <span>Edit</span>
           </button>
         </td>`;
-            (_c = trElement
-                .querySelector('.container--tags')) === null || _c === void 0 ? void 0 : _c.append(userSettingTagsElement);
-            (_d = trElement
-                .querySelector('button')) === null || _d === void 0 ? void 0 : _d.addEventListener('click', openEditUserModal);
+            trElement
+                .querySelector('.container--tags')
+                ?.append(userSettingTagsElement);
+            trElement
+                .querySelector('button')
+                ?.addEventListener('click', openEditUserModal);
             tbodyElement.append(trElement);
         }
         usersContainerElement.append(tableElement);

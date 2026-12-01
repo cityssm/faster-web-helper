@@ -5,9 +5,9 @@ import Debug from 'debug';
 import { DEBUG_NAMESPACE } from '../../../../debug.config.js';
 import { getConfigProperty } from '../../../../helpers/config.helpers.js';
 import { getMinimumMillisBetweenRuns, getScheduledTaskMinutes } from '../../../../helpers/tasks.helpers.js';
-import createOrUpdateWorkOrderValidation from '../../database-issue/createOrUpdateWorkOrderValidation.js';
-import deleteWorkOrderValidation from '../../database-issue/deleteWorkOrderValidation.js';
-import getMaxWorkOrderValidationRecordUpdateMillis from '../../database-issue/getMaxWorkOrderValidationRecordUpdateMillis.js';
+import createOrUpdateWorkOrderValidation from '../../databaseIssue/createOrUpdateWorkOrderValidation.js';
+import deleteWorkOrderValidation from '../../databaseIssue/deleteWorkOrderValidation.js';
+import getMaxWorkOrderValidationRecordUpdateMillis from '../../databaseIssue/getMaxWorkOrderValidationRecordUpdateMillis.js';
 import { getRepairIdsToRefresh } from '../../helpers/faster.helpers.js';
 import { moduleName } from '../../helpers/module.helpers.js';
 export const taskName = 'Work Order Validation - FASTER API';
@@ -51,7 +51,6 @@ async function updateWorkOrderValidationFromFasterApi() {
         debug(`FASTER API error: ${error}`);
     }
 }
-// eslint-disable-next-line no-secrets/no-secrets
 const programTaskName = 'inventoryScanner_workOrderValidation_fasterApi';
 const scheduledTask = new ScheduledTask(taskName, updateWorkOrderValidationFromFasterApi, {
     schedule: {
@@ -64,14 +63,8 @@ const scheduledTask = new ScheduledTask(taskName, updateWorkOrderValidationFromF
     minimumIntervalMillis: getMinimumMillisBetweenRuns(programTaskName),
     startTask: true
 });
-/*
- * Listen for messages
- */
 process.on('message', (_message) => {
     debug('Received message.');
     void scheduledTask.runTask();
 });
-/*
- * Run the task on initialization
- */
 await scheduledTask.runTask();

@@ -1,5 +1,5 @@
 import Papa from 'papaparse';
-import getScannerRecords from '../../database-issue/getScannerRecords.js';
+import getScannerRecords from '../../databaseIssue/getScannerRecords.js';
 export default function handler(request, response) {
     const filters = {
         workOrderType: request.query.workOrderType === ''

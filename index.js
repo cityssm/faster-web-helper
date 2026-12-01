@@ -26,9 +26,6 @@ const debug = Debug(`${DEBUG_NAMESPACE}:www:${process.pid}`);
 process.title = 'FASTER Web Helper (Primary)';
 debug(`Primary pid:   ${process.pid}`);
 debug(`Primary title: ${process.title}`);
-/**
- * Initialize module tasks
- */
 async function initializeModuleTasks() {
     const promises = [];
     if (getConfigProperty('modules.autocomplete.isEnabled')) {
@@ -57,9 +54,6 @@ async function initializeModuleTasks() {
     });
 }
 const maxAppProcesses = 4;
-/**
- * Initialize app workers
- */
 function initializeAppWorkers() {
     const processCount = Math.min(os.cpus().length * 2, maxAppProcesses);
     debug(`Launching ${processCount} web app processes`);

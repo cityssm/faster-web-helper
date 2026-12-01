@@ -1,7 +1,7 @@
 import type { Request, Response } from 'express'
 
 import type { TaskWorkerMessage } from '../../../../types/tasks.types.js'
-import getWorkOrderValidationRecords from '../../database-issue/getWorkOrderValidationRecords.js'
+import getWorkOrderValidationRecords from '../../databaseIssue/getWorkOrderValidationRecords.js'
 import { getWorkOrderTypeFromWorkOrderNumber } from '../../helpers/workOrders.helpers.js'
 
 interface DoGetRepairIdsForm {

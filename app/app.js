@@ -16,13 +16,7 @@ import router_dashboard from '../routers/dashboard.js';
 import router_login from '../routers/login.js';
 import { version } from '../version.js';
 const debug = Debug(`${DEBUG_NAMESPACE}:app:${process.pid}`);
-/*
- * Initialize databases
- */
 initializeUserDatabase();
-/*
- * Initialize app
- */
 export const app = express();
 app.set('views', path.join('views'));
 app.set('view engine', 'ejs');
@@ -35,9 +29,6 @@ app.use(express.urlencoded({
     extended: false
 }));
 app.use(cookieParser());
-/*
- * Initialize static routes
- */
 const urlPrefix = configHelpers.getConfigProperty('webServer.urlPrefix');
 if (urlPrefix !== '') {
     debug(`urlPrefix = ${urlPrefix}`);
@@ -51,9 +42,6 @@ app.use(`${urlPrefix}/lib/bulma`, express.static(path.join('node_modules', 'bulm
 app.use(`${urlPrefix}/lib/jsbarcode`, express.static(path.join('node_modules', 'jsbarcode', 'dist')));
 app.use(`${urlPrefix}/lib/cityssm-bulma-js`, express.static(path.join('node_modules', '@cityssm', 'bulma-js', 'dist')));
 app.use(`${urlPrefix}/lib/cityssm-bulma-webapp-js`, express.static(path.join('node_modules', '@cityssm', 'bulma-webapp-js', 'dist')));
-/*
- * SESSION MANAGEMENT
- */
 const sessionCookieName = configHelpers.getConfigProperty('webServer.session.cookieName');
 const FileStoreSession = FileStore(session);
 app.use(session({
@@ -72,7 +60,6 @@ app.use(session({
         sameSite: 'strict'
     }
 }));
-// Clear cookie if no corresponding session
 app.use((request, response, next) => {
     if (request.cookies[sessionCookieName] !== undefined &&
         request.session.user === undefined) {
@@ -80,9 +67,6 @@ app.use((request, response, next) => {
     }
     next();
 });
-/*
- * Initialize login / dashboard
- */
 app.use((request, response, next) => {
     response.locals.user = request.session.user;
     response.locals.configHelpers = configHelpers;
@@ -115,9 +99,6 @@ app.get(`${urlPrefix}/logout`, (request, response) => {
         response.redirect(`${urlPrefix}/login`);
     }
 });
-/*
- * Initialize modules
- */
 if (configHelpers.getConfigProperty('modules.autocomplete.isEnabled')) {
     const initializeAutocompleteModule = await import('../modules/autocomplete/initializeAutocompleteModule.js');
     initializeAutocompleteModule.initializeAutocompleteAppHandlers(app);
@@ -130,20 +111,13 @@ if (configHelpers.getConfigProperty('modules.integrityChecker.isEnabled')) {
     const initializeIntegrityCheckerModule = await import('../modules/integrityChecker/handlers.initialize.js');
     initializeIntegrityCheckerModule.default(app);
 }
-/*
- * Error handling
- */
-// Catch 404 and forward to error handler
 app.use((_request, _response, next) => {
     next(createError(404));
 });
-// Error handler
 app.use((error, request, response, _next) => {
-    // Set locals, only providing error in development
     response.locals.message = error.message;
     response.locals.error =
         request.app.get('env') === 'development' ? error : {};
-    // Render the error page
     response.status(error.status ?? 500);
     response.render('error');
 });

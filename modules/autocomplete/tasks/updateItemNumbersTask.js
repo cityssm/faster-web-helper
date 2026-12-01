@@ -13,13 +13,7 @@ const inventoryConfig = getConfigProperty('modules.autocomplete.reports.w200');
 let maxInventoryDateMillis = 0;
 export default async function runUpdateItemNumbersTask() {
     debug(`Running "${taskName}"...`);
-    /*
-     * Download files to temp
-     */
     const tempInventoryReportFiles = await downloadFilesToTemp(inventoryConfig.ftpPath);
-    /*
-     * Loop through the files
-     */
     for (const reportFile of tempInventoryReportFiles) {
         try {
             const report = parseW200ExcelReport(reportFile);

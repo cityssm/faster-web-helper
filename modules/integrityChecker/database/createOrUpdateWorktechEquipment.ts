@@ -6,7 +6,7 @@ export function createOrUpdateWorktechEquipment(
   worktechEquipment: IntegrityWorktechEquipment,
   connectedDatabase: DatabaseSync
 ): boolean {
-  const sql = `insert or replace into WorktechEquipment (
+  const sql = /* sql */ `insert or replace into WorktechEquipment (
       equipmentSystemId, equipmentId,
       vinSerial,
       license,
@@ -20,11 +20,11 @@ export function createOrUpdateWorktechEquipment(
   const success = statement.run(
     worktechEquipment.equipmentSystemId,
     worktechEquipment.equipmentId,
-    worktechEquipment.vinSerial,
-    worktechEquipment.license,
-    worktechEquipment.year,
-    worktechEquipment.make,
-    worktechEquipment.model,
+    worktechEquipment.vinSerial ?? '',
+    worktechEquipment.license ?? '',
+    worktechEquipment.year ?? null,
+    worktechEquipment.make ?? '',
+    worktechEquipment.model ?? '',
     worktechEquipment.recordUpdate_timeMillis
   )
 

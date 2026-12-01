@@ -6,7 +6,7 @@ export default function createOrUpdateNhtsaVehicle(
   nhtsaVehicle: NhtsaVehicle,
   connectedDatabase: DatabaseSync
 ): boolean {
-  const sql = `insert or replace into NhtsaVehicles (
+  const sql = /* sql */ `insert or replace into NhtsaVehicles (
       vin, suggestedVin,
       make, model, year,
       errorCode, errorText,
@@ -18,10 +18,10 @@ export default function createOrUpdateNhtsaVehicle(
 
   const success = statement.run(
     nhtsaVehicle.vin,
-    nhtsaVehicle.suggestedVin,
-    nhtsaVehicle.make,
-    nhtsaVehicle.model,
-    nhtsaVehicle.year,
+    nhtsaVehicle.suggestedVin ?? '',
+    nhtsaVehicle.make ?? '',
+    nhtsaVehicle.model ?? '',
+    nhtsaVehicle.year ?? null,
     nhtsaVehicle.errorCode,
     nhtsaVehicle.errorText,
     nhtsaVehicle.recordUpdate_timeMillis

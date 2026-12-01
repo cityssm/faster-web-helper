@@ -21,3 +21,5 @@ data/session-secret.txt
 public/autocomplete/*.json
 
 temp/*
+
+.tsbuildinfo

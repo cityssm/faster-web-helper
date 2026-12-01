@@ -1,4 +1,4 @@
-import getInventoryBatch from '../../database-count/getInventoryBatch.js';
+import getInventoryBatch from '../../databaseCount/getInventoryBatch.js';
 import { countBatchToCSV } from '../../helpers/countExport.helpers.js';
 export default function handler(request, response) {
     const batchId = request.params.batchId;

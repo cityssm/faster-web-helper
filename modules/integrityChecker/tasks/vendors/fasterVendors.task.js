@@ -15,9 +15,6 @@ async function refreshFasterVendors() {
         debug('Missing FASTER API user configuration.');
         return;
     }
-    /*
-     * Call FASTER API
-     */
     const fasterApi = new FasterApi(fasterWebConfig.tenantOrBaseUrl, fasterWebConfig.apiUserName, fasterWebConfig.apiPassword);
     const fasterVendorsResponse = await fasterApi.getVendors();
     if (!fasterVendorsResponse.success) {
@@ -25,9 +22,6 @@ async function refreshFasterVendors() {
         return;
     }
     debug(`Updating ${fasterVendorsResponse.response.results.length} FASTER vendors...`);
-    /*
-     * Update FASTER vendors
-     */
     const updateSource = getConfigProperty('modules.integrityChecker.fasterVendors.update.source');
     if (updateSource === 'dynamicsGp') {
         const dynamicsGpUpdate = await import('../../helpers/fasterVendors/dynamicsGp.vendorUpdate.js');
@@ -47,7 +41,4 @@ const scheduledTask = new ScheduledTask(taskName, refreshFasterVendors, {
     },
     startTask: true
 });
-/*
- * Run the task on initialization
- */
 await scheduledTask.runTask();

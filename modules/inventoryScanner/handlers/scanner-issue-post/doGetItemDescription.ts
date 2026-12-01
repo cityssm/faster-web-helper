@@ -1,6 +1,6 @@
 import type { Request, Response } from 'express'
 
-import { getItemValidationRecordsByItemNumber } from '../../database-issue/getItemValidationRecords.js'
+import { getItemValidationRecordsByItemNumber } from '../../databaseIssue/getItemValidationRecords.js'
 
 interface DoGetItemDescriptionForm {
   itemNumber: string

@@ -21,7 +21,6 @@ export async function downloadFilesToTemp(ftpPath) {
             if (fileOrDirectory.isFile &&
                 fileOrDirectory.name.startsWith(ftpPath.filePrefix ?? '') &&
                 fileOrDirectory.name.endsWith(ftpPath.fileSuffix ?? '')) {
-                // Ensure file doesn't already exist
                 let localFileName = fileOrDirectory.name;
                 while (await doesFileExist(path.join(os.tmpdir(), localFileName))) {
                     localFileName = randomUUID().slice(0, 9) + fileOrDirectory.name;

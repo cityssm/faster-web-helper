@@ -1,8 +1,8 @@
 import type { Request, Response } from 'express'
 
-import getInventoryBatch from '../../database-count/getInventoryBatch.js'
-import type { GetInventoryBatchItemsFilters } from '../../database-count/getInventoryBatchItems.js'
-import reopenInventoryBatch from '../../database-count/reopenInventoryBatch.js'
+import getInventoryBatch from '../../databaseCount/getInventoryBatch.js'
+import type { GetInventoryBatchItemsFilters } from '../../databaseCount/getInventoryBatchItems.js'
+import reopenInventoryBatch from '../../databaseCount/reopenInventoryBatch.js'
 
 export default function handler(
   request: Request<unknown, unknown, GetInventoryBatchItemsFilters & { batchId: number | string }>,

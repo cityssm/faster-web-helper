@@ -4,7 +4,10 @@ import Debug from 'debug';
 import { DEBUG_NAMESPACE } from '../../../debug.config.js';
 import { moduleName } from './module.helpers.js';
 const debug = Debug(`${DEBUG_NAMESPACE}:${camelcase(moduleName)}:databaseHelpers`);
-export const databasePath = 'data/inventoryScanner.db';
+const databasePath = 'data/inventoryScanner.db';
+export function getDatabaseConnection(readOnly = false) {
+    return new DatabaseSync(databasePath, { readOnly, timeout: 5000 });
+}
 const createStatements = [
     `create table if not exists ItemValidationRecords (
     itemStoreroom varchar(3) not null,
@@ -50,7 +53,7 @@ const createStatements = [
     itemDescription varchar(40),
     quantity integer not null,
     unitPrice decimal(18, 4),
-    
+
     recordSync_userName varchar(20),
     recordSync_timeMillis integer,
     recordSync_isSuccessful bit,
@@ -83,12 +86,12 @@ const createStatements = [
 
     scannerSyncedRecordId varchar(50),
     scannerRecordId integer,
-    
+
     recordCreate_userName varchar(20) not null default '',
     recordCreate_timeMillis integer not null,
     recordDelete_userName varchar(20),
     recordDelete_timeMillis integer,
-    
+
     unique (workOrderType, logId))`,
     `create table if not exists InventoryScannerSettings (
     settingName varchar(100) not null primary key,
@@ -101,10 +104,10 @@ const createStatements = [
     openTime integer not null,
     closeDate integer,
     closeTime integer,
-    
+
     recordSync_userName varchar(20),
     recordSync_timeMillis integer,
-    
+
     recordCreate_userName varchar(20) not null default '',
     recordCreate_timeMillis integer not null,
     recordUpdate_userName varchar(20) not null default '',
@@ -127,13 +130,13 @@ const createStatements = [
     recordUpdate_timeMillis integer not null,
     recordDelete_userName varchar(20),
     recordDelete_timeMillis integer,
-    
+
     primary key (batchId, itemStoreroom, itemNumber))`
 ];
 export function initializeInventoryScannerDatabase() {
     debug(`Checking for ${databasePath}`);
     let success = false;
-    const database = new DatabaseSync(databasePath);
+    const database = getDatabaseConnection();
     database.exec('PRAGMA journal_mode = WAL');
     const row = database
         .prepare(`select name from sqlite_master

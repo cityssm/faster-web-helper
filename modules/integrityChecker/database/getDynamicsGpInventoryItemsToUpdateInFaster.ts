@@ -1,9 +1,10 @@
-import fasterInventoryItemConstants from '@cityssm/faster-constants/inventory/items'
 import { DatabaseSync } from 'node:sqlite'
+
+import fasterInventoryItemConstants from '@cityssm/faster-constants/inventory/items'
 
 import { databasePath } from './helpers.database.js'
 
-interface DynamicsGpInventoryItemToUpdate {
+type DynamicsGpInventoryItemToUpdate = {
   itemNumber: string
   storeroom: string
 
@@ -25,6 +26,7 @@ export default function getDynamicsGpInventoryItemsToUpdateInFaster(): DynamicsG
 
   const result = database
     .prepare(
+      // eslint-disable-next-line unicorn/no-unsafe-sqlite-interpolation
       `select
         ifnull(f.itemNumber, gp.itemNumber) as itemNumber,
         ifnull(f.storeroom, gp.fasterStoreroom) as storeroom,
@@ -50,7 +52,7 @@ export default function getDynamicsGpInventoryItemsToUpdateInFaster(): DynamicsG
           
         order by gpItemName desc`
     )
-    .all() as DynamicsGpInventoryItemToUpdate[]
+    .all() as unknown as DynamicsGpInventoryItemToUpdate[]
 
   database.close()
 

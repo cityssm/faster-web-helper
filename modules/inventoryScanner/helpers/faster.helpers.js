@@ -1,11 +1,8 @@
-import getMaxWorkOrderValidationRepairId from '../database-issue/getMaxWorkOrderValidationRecordRepairId.js';
-import getUnsyncedWorkOrderNumbersAndRepairIds from '../database-issue/getUnsyncedWorkOrderNumbersAndRepairIds.js';
-import getWorkOrderValidationRepairIds from '../database-issue/getWorkOrderValidationRepairIds.js';
+import getMaxWorkOrderValidationRepairId from '../databaseIssue/getMaxWorkOrderValidationRecordRepairId.js';
+import getUnsyncedWorkOrderNumbersAndRepairIds from '../databaseIssue/getUnsyncedWorkOrderNumbersAndRepairIds.js';
+import getWorkOrderValidationRepairIds from '../databaseIssue/getWorkOrderValidationRepairIds.js';
 const lookAheadRepairIdCount = 100;
 export function getRepairIdsToRefresh() {
-    /*
-     * Include any repair ids for unsent scanner records
-     */
     const unsyncedNumbers = getUnsyncedWorkOrderNumbersAndRepairIds('faster');
     const repairIdSet = new Set(unsyncedNumbers.repairIds.values());
     if (unsyncedNumbers.workOrderNumbers.length > 0) {
@@ -14,16 +11,10 @@ export function getRepairIdsToRefresh() {
             repairIdSet.add(possibleRepairId.repairId);
         }
     }
-    /*
-     * Add look ahead repair ids
-     */
     const maxRepairId = getMaxWorkOrderValidationRepairId('faster');
     for (let repairId = maxRepairId + 1; repairId <= maxRepairId + lookAheadRepairIdCount; repairId += 1) {
         repairIdSet.add(repairId);
     }
-    /*
-     * Return set as array
-     */
     return [...repairIdSet.values()];
 }
 export function summarizeItemRequests(itemRequestsResponse) {

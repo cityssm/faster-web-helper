@@ -1,5 +1,3 @@
-// eslint-disable-next-line @eslint-community/eslint-comments/disable-enable-pair
-/* eslint-disable unicorn/no-null */
 import { ScheduledTask } from '@cityssm/scheduled-task';
 import { WorkTechAPI } from '@cityssm/worktech-api';
 import camelcase from 'camelcase';
@@ -7,9 +5,9 @@ import Debug from 'debug';
 import { DEBUG_NAMESPACE } from '../../../../debug.config.js';
 import { getConfigProperty } from '../../../../helpers/config.helpers.js';
 import { getMinimumMillisBetweenRuns, getScheduledTaskMinutes } from '../../../../helpers/tasks.helpers.js';
-import createOrUpdateWorkOrderValidation from '../../database-issue/createOrUpdateWorkOrderValidation.js';
-import getMaxWorkOrderValidationRecordUpdateMillis from '../../database-issue/getMaxWorkOrderValidationRecordUpdateMillis.js';
-import getScannerRecords from '../../database-issue/getScannerRecords.js';
+import createOrUpdateWorkOrderValidation from '../../databaseIssue/createOrUpdateWorkOrderValidation.js';
+import getMaxWorkOrderValidationRecordUpdateMillis from '../../databaseIssue/getMaxWorkOrderValidationRecordUpdateMillis.js';
+import getScannerRecords from '../../databaseIssue/getScannerRecords.js';
 import { moduleName } from '../../helpers/module.helpers.js';
 export const taskName = 'Work Order Validation - Worktech';
 const debug = Debug(`${DEBUG_NAMESPACE}:${camelcase(moduleName)}:${camelcase(taskName)}`);
@@ -51,13 +49,7 @@ const scheduledTask = new ScheduledTask(taskName, updateWorkOrderValidationFromW
     minimumIntervalMillis: getMinimumMillisBetweenRuns('inventoryScanner_workOrderValidation_worktech'),
     startTask: true
 });
-/*
- * Listen for messages
- */
 process.on('message', (_message) => {
     void scheduledTask.runTask();
 });
-/*
- * Run the task on initialization
- */
 await scheduledTask.runTask();

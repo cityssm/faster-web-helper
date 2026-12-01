@@ -1,8 +1,5 @@
-/* eslint-disable runtime-cleanup/no-unmanaged-event-listeners */
-/* eslint-disable max-lines */
-var _a, _b;
 {
-    const moduleUrlPrefix = `${(_b = (_a = document.querySelector('main')) === null || _a === void 0 ? void 0 : _a.dataset.urlPrefix) !== null && _b !== void 0 ? _b : ''}/modules/inventoryScanner`;
+    const moduleUrlPrefix = `${document.querySelector('main')?.dataset.urlPrefix ?? ''}/modules/inventoryScanner`;
     let currentBatch = exports.openBatch;
     const currentBatchButtonElement = document.querySelector('#inventory--currentBatch');
     const currentBatchDetailsElement = document.querySelector('#inventory--currentBatchDetails');
@@ -15,7 +12,7 @@ var _a, _b;
         }
         function doCloseBatch() {
             cityssm.postJSON(`${moduleUrlPrefix}/doCloseInventoryBatch`, {
-                batchId: currentBatch === null || currentBatch === void 0 ? void 0 : currentBatch.batchId,
+                batchId: currentBatch?.batchId,
                 itemsToInclude: itemsToIncludeSelectElement.value,
                 itemNumberFilter: itemNumberFilterElement.value,
                 itemNumberFilterType: itemNumberFilterTypeSelectElement.value
@@ -48,18 +45,18 @@ var _a, _b;
         }
         function doReopenBatch() {
             cityssm.postJSON(`${moduleUrlPrefix}/doReopenInventoryBatch`, {
-                batchId: currentBatch === null || currentBatch === void 0 ? void 0 : currentBatch.batchId,
+                batchId: currentBatch?.batchId,
                 itemsToInclude: itemsToIncludeSelectElement.value,
                 itemNumberFilter: itemNumberFilterElement.value,
                 itemNumberFilterType: itemNumberFilterTypeSelectElement.value
             }, (rawResponseJSON) => {
-                var _a;
                 const responseJSON = rawResponseJSON;
                 bulmaJS.alert({
                     contextualColorName: responseJSON.success ? 'success' : 'danger',
                     message: responseJSON.success
                         ? 'The inventory batch has been reopened.'
-                        : (_a = responseJSON.message) !== null && _a !== void 0 ? _a : 'There was an error reopening the inventory batch. Please try again.'
+                        : responseJSON.message ??
+                            'There was an error reopening the inventory batch. Please try again.'
                 });
                 if (responseJSON.batch !== undefined) {
                     currentBatch = responseJSON.batch;
@@ -82,7 +79,7 @@ var _a, _b;
         }
         function doSyncBatch() {
             cityssm.postJSON(`${moduleUrlPrefix}/doSyncInventoryBatch`, {
-                batchId: currentBatch === null || currentBatch === void 0 ? void 0 : currentBatch.batchId,
+                batchId: currentBatch?.batchId,
                 itemsToInclude: itemsToIncludeSelectElement.value,
                 itemNumberFilter: itemNumberFilterElement.value,
                 itemNumberFilterType: itemNumberFilterTypeSelectElement.value
@@ -116,14 +113,14 @@ var _a, _b;
             return;
         }
         function doDeleteBatch() {
-            cityssm.postJSON(`${moduleUrlPrefix}/doDeleteInventoryBatch`, { batchId: currentBatch === null || currentBatch === void 0 ? void 0 : currentBatch.batchId }, (rawResponseJSON) => {
-                var _a;
+            cityssm.postJSON(`${moduleUrlPrefix}/doDeleteInventoryBatch`, { batchId: currentBatch?.batchId }, (rawResponseJSON) => {
                 const responseJSON = rawResponseJSON;
                 bulmaJS.alert({
                     contextualColorName: responseJSON.success ? 'success' : 'danger',
                     message: responseJSON.success
                         ? 'The inventory batch has been deleted.'
-                        : (_a = responseJSON.message) !== null && _a !== void 0 ? _a : 'There was an error deleting the inventory batch. Please try again.'
+                        : responseJSON.message ??
+                            'There was an error deleting the inventory batch. Please try again.'
                 });
                 if (responseJSON.success) {
                     currentBatch = undefined;
@@ -147,7 +144,6 @@ var _a, _b;
         let removeRow = false;
         function doUpdate() {
             cityssm.postJSON(`${moduleUrlPrefix}/doRecordCountedQuantity`, formElement, (rawResponseJSON) => {
-                var _a;
                 const responseJSON = rawResponseJSON;
                 bulmaJS.alert({
                     message: responseJSON.message,
@@ -162,8 +158,9 @@ var _a, _b;
                         rowElement.classList.remove('is-warning');
                     }
                     if (!hasUnsavedChanges()) {
-                        (_a = itemFormElement
-                            .querySelector('fieldset')) === null || _a === void 0 ? void 0 : _a.removeAttribute('disabled');
+                        itemFormElement
+                            .querySelector('fieldset')
+                            ?.removeAttribute('disabled');
                     }
                 }
             });
@@ -193,15 +190,11 @@ var _a, _b;
         return false;
     }
     function highlightUpdatedRow(keyboardEvent) {
-        var _a, _b;
         const targetElement = keyboardEvent.currentTarget;
-        (_a = targetElement.closest('tr')) === null || _a === void 0 ? void 0 : _a.classList.add('is-warning');
-        (_b = itemFormElement.querySelector('fieldset')) === null || _b === void 0 ? void 0 : _b.setAttribute('disabled', 'true');
+        targetElement.closest('tr')?.classList.add('is-warning');
+        itemFormElement.querySelector('fieldset')?.setAttribute('disabled', 'true');
         cityssm.enableNavBlocker();
     }
-    /*
-     * Render Batches
-     */
     const itemNumberFilterTypeSelectElement = itemFormElement.querySelector('#inventory--itemNumberFilterType');
     const itemNumberFilterElement = itemFormElement.querySelector('#inventory--itemNumberFilter');
     function renderUndefinedBatch() {
@@ -211,20 +204,12 @@ var _a, _b;
       <p class="message-body">No inventory batch has been selected.</p>
       </div>`;
     }
-    // eslint-disable-next-line complexity
     function renderCurrentBatch() {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q;
         if (currentBatch === undefined) {
             renderUndefinedBatch();
             return;
         }
-        /*
-         * Render Button
-         */
         currentBatchButtonElement.value = `Batch #${currentBatch.batchId}`;
-        /*
-         * Render Details
-         */
         currentBatchDetailsElement.innerHTML = `<p class="mb-4">
         <strong>Open Date</strong><br />
         ${cityssm.escapeHTML(currentBatch.openDateString)}
@@ -245,17 +230,17 @@ var _a, _b;
             </button>
           </div>
         </div>`);
-            (_a = currentBatchDetailsElement
-                .querySelector('#inventory--closeBatchButton')) === null || _a === void 0 ? void 0 : _a.addEventListener('click', confirmCloseBatch);
+            currentBatchDetailsElement
+                .querySelector('#inventory--closeBatchButton')
+                ?.addEventListener('click', confirmCloseBatch);
         }
         else {
-            // eslint-disable-next-line no-unsanitized/method
             currentBatchDetailsElement.insertAdjacentHTML('beforeend', `<div class="columns is-vcentered">
           <div class="column">
             <p>
               <strong>Close Date</strong><br />
-              ${cityssm.escapeHTML((_b = currentBatch.closeDateString) !== null && _b !== void 0 ? _b : '')}
-              ${cityssm.escapeHTML((_c = currentBatch.closeTimeString) !== null && _c !== void 0 ? _c : '')}
+              ${cityssm.escapeHTML(currentBatch.closeDateString ?? '')}
+              ${cityssm.escapeHTML(currentBatch.closeTimeString ?? '')}
             </p>
           </div>
           ${currentBatch.recordSync_timeMillis === null
@@ -282,18 +267,20 @@ var _a, _b;
               </button>
             </div>
           </div>`);
-                (_d = currentBatchDetailsElement
-                    .querySelector('#inventory--syncBatchButton')) === null || _d === void 0 ? void 0 : _d.addEventListener('click', confirmSyncBatch);
-                (_e = currentBatchDetailsElement
-                    .querySelector('#inventory--reopenBatchButton')) === null || _e === void 0 ? void 0 : _e.addEventListener('click', confirmReopenBatch);
+                currentBatchDetailsElement
+                    .querySelector('#inventory--syncBatchButton')
+                    ?.addEventListener('click', confirmSyncBatch);
+                currentBatchDetailsElement
+                    .querySelector('#inventory--reopenBatchButton')
+                    ?.addEventListener('click', confirmReopenBatch);
             }
         }
         if (currentBatch.recordSync_timeMillis === null) {
-            (_f = currentBatchDetailsElement
-                .querySelector('#inventory--deleteBatchButton')) === null || _f === void 0 ? void 0 : _f.addEventListener('click', confirmDeleteBatch);
+            currentBatchDetailsElement
+                .querySelector('#inventory--deleteBatchButton')
+                ?.addEventListener('click', confirmDeleteBatch);
         }
         else {
-            // eslint-disable-next-line no-unsanitized/method
             currentBatchDetailsElement.insertAdjacentHTML('beforeend', `<div class="columns is-vcentered">
             <div class="column">
               <strong>Synced</strong>
@@ -307,10 +294,7 @@ var _a, _b;
             </div>
           </div>`);
         }
-        /*
-         * Render Items
-         */
-        (_g = itemFormElement.querySelector('fieldset')) === null || _g === void 0 ? void 0 : _g.removeAttribute('disabled');
+        itemFormElement.querySelector('fieldset')?.removeAttribute('disabled');
         if (currentBatch.batchItems === undefined ||
             currentBatch.batchItems.length === 0) {
             currentBatchItemsContainerElement.innerHTML = `<div class="message is-info">
@@ -320,7 +304,6 @@ var _a, _b;
         }
         const tableElement = document.createElement('table');
         tableElement.className = 'table is-fullwidth is-striped is-hoverable';
-        // eslint-disable-next-line no-unsanitized/property
         tableElement.innerHTML = `<thead>
         <tr>
           <th>Storeroom</th>
@@ -338,7 +321,7 @@ var _a, _b;
         </td>
         <td>
           ${cityssm.escapeHTML(batchItem.itemNumber)}<br />
-          <span class="is-size-7">${cityssm.escapeHTML((_h = batchItem.itemDescription) !== null && _h !== void 0 ? _h : '')}</span>
+          <span class="is-size-7">${cityssm.escapeHTML(batchItem.itemDescription ?? '')}</span>
         </td>`;
             if (currentBatch.closeDate === null) {
                 rowElement.insertAdjacentHTML('beforeend', `<td class="has-text-right">
@@ -352,7 +335,7 @@ var _a, _b;
                     type="text" inputmode="numeric"
                     pattern="^[0-9]+" autocomplete="off"
                     maxlength="5"
-                    value="${cityssm.escapeHTML((_k = (_j = batchItem.countedQuantity) === null || _j === void 0 ? void 0 : _j.toString()) !== null && _k !== void 0 ? _k : '')}" />
+                    value="${cityssm.escapeHTML(batchItem.countedQuantity?.toString() ?? '')}" />
                 </div>
                 <div class="control">
                   <button class="button" type="submit" title="Update Counted Quantity" tabindex="-1">
@@ -376,16 +359,19 @@ var _a, _b;
                 </button>
               </form>
             </td>`);
-                (_l = rowElement
-                    .querySelector('.is-update-form')) === null || _l === void 0 ? void 0 : _l.addEventListener('submit', updateCountedQuantity);
-                (_m = rowElement
-                    .querySelector('.is-delete-form')) === null || _m === void 0 ? void 0 : _m.addEventListener('submit', updateCountedQuantity);
-                (_o = rowElement
-                    .querySelector('.is-update-form input[name="countedQuantity"]')) === null || _o === void 0 ? void 0 : _o.addEventListener('change', highlightUpdatedRow);
+                rowElement
+                    .querySelector('.is-update-form')
+                    ?.addEventListener('submit', updateCountedQuantity);
+                rowElement
+                    .querySelector('.is-delete-form')
+                    ?.addEventListener('submit', updateCountedQuantity);
+                rowElement
+                    .querySelector('.is-update-form input[name="countedQuantity"]')
+                    ?.addEventListener('change', highlightUpdatedRow);
             }
             else {
                 rowElement.insertAdjacentHTML('beforeend', `<td class="has-text-right">
-              ${cityssm.escapeHTML((_q = (_p = batchItem.countedQuantity) === null || _p === void 0 ? void 0 : _p.toString()) !== null && _q !== void 0 ? _q : '')}
+              ${cityssm.escapeHTML(batchItem.countedQuantity?.toString() ?? '')}
             </td>`);
             }
             tbodyElement.append(rowElement);
@@ -405,7 +391,7 @@ var _a, _b;
         }, (rawResponseJSON) => {
             const responseJSON = rawResponseJSON;
             currentBatch = responseJSON.batch;
-            callbackFunction === null || callbackFunction === void 0 ? void 0 : callbackFunction();
+            callbackFunction?.();
             renderCurrentBatch();
         });
     }
@@ -422,17 +408,13 @@ var _a, _b;
     itemsToIncludeSelectElement.addEventListener('change', reloadCurrentBatch);
     itemNumberFilterTypeSelectElement.addEventListener('change', reloadCurrentBatch);
     itemNumberFilterElement.addEventListener('change', reloadCurrentBatch);
-    /*
-     * Batch Select
-     */
     function openSelectBatchModal() {
         let modalElement;
         let closeModalFunction;
         function selectBatch(clickEvent) {
-            var _a;
             clickEvent.preventDefault();
             const targetElement = clickEvent.currentTarget;
-            const batchId = Number.parseInt((_a = targetElement.dataset.batchId) !== null && _a !== void 0 ? _a : '', 10);
+            const batchId = Number.parseInt(targetElement.dataset.batchId ?? '', 10);
             itemFormElement.reset();
             getBatchByBatchId(batchId, closeModalFunction);
         }
@@ -441,7 +423,7 @@ var _a, _b;
             cityssm.postJSON(`${moduleUrlPrefix}/doOpenNewInventoryBatch`, {}, (rawResponseJSON) => {
                 const responseJSON = rawResponseJSON;
                 currentBatch = responseJSON.batch;
-                closeModalFunction === null || closeModalFunction === void 0 ? void 0 : closeModalFunction();
+                closeModalFunction?.();
                 renderCurrentBatch();
             });
         }
@@ -450,9 +432,8 @@ var _a, _b;
                 return;
             }
             cityssm.postJSON(`${moduleUrlPrefix}/doGetAvailableInventoryBatches`, {}, (rawResponseJSON) => {
-                var _a;
                 const responseJSON = rawResponseJSON;
-                const containerElement = modalElement === null || modalElement === void 0 ? void 0 : modalElement.querySelector('#container--inventoryBatchSelect');
+                const containerElement = modalElement?.querySelector('#container--inventoryBatchSelect');
                 containerElement.replaceChildren();
                 let hasOpenBatch = false;
                 if (responseJSON.inventoryBatches.length === 0) {
@@ -486,8 +467,7 @@ var _a, _b;
                   <span>Synced</span>
                   </span>`;
                         }
-                        // eslint-disable-next-line browser-security/no-innerhtml
-                        panelBlockElement.innerHTML = /* html */ `<div class="columns is-mobile">
+                        panelBlockElement.innerHTML = `<div class="columns is-mobile">
                   <div class="column is-narrow">
                     <i class="fas fa-list-check" aria-hidden="true"></i>
                   </div>
@@ -503,7 +483,7 @@ var _a, _b;
                   <div class="column is-narrow has-text-right">
                     <div class="tags">
                       <span class="tag is-light" title="Item Count">
-                        ${cityssm.escapeHTML(((_a = inventoryBatch.batchItemCount) !== null && _a !== void 0 ? _a : 0).toLocaleString())}
+                        ${cityssm.escapeHTML((inventoryBatch.batchItemCount ?? 0).toLocaleString())}
                       </span>
                       ${statusTagHtml}
                     </div>

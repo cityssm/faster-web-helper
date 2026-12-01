@@ -1,11 +1,11 @@
 import type { Request, Response } from 'express'
 
 import type { TaskWorkerMessage } from '../../../../types/tasks.types.js'
-import getScannerRecords from '../../database-issue/getScannerRecords.js'
+import getScannerRecords from '../../databaseIssue/getScannerRecords.js'
 import {
   type UpdateScannerRecordForm,
   updateScannerRecord
-} from '../../database-issue/updateScannerRecord.js'
+} from '../../databaseIssue/updateScannerRecord.js'
 
 export default function handler(
   request: Request<unknown, unknown, UpdateScannerRecordForm>,

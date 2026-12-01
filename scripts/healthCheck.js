@@ -1,5 +1,3 @@
-// eslint-disable-next-line @eslint-community/eslint-comments/disable-enable-pair
-/* eslint-disable no-console */
 import mssql from '@cityssm/mssql-multi-pool';
 import { getConfigProperty } from '../helpers/config.helpers.js';
 import { hasFasterApi, hasFasterUnofficialApi } from '../helpers/fasterWeb.helpers.js';
@@ -37,7 +35,6 @@ async function outputDatabaseStatuses() {
     console.log();
     console.log('DATABASE STATUS');
     console.log('===============');
-    // Dynamics GP
     const dynamicsGPConfig = getConfigProperty('dynamicsGP');
     if (dynamicsGPConfig === undefined) {
         console.log('🔴 - Dynamics GP database is not configured');
@@ -53,7 +50,6 @@ async function outputDatabaseStatuses() {
             console.log('\t🔴 - Dynamics GP API is not responding');
         }
     }
-    // Worktech
     const worktechConfig = getConfigProperty('worktech');
     if (worktechConfig === undefined) {
         console.log('🔴 - Worktech database is not configured');

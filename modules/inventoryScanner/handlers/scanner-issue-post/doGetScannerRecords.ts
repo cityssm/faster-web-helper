@@ -1,6 +1,6 @@
 import type { Request, Response } from 'express'
 
-import getScannerRecords from '../../database-issue/getScannerRecords.js'
+import getScannerRecords from '../../databaseIssue/getScannerRecords.js'
 
 interface DoGetScannerRecordsForm {
   scannerKey: string

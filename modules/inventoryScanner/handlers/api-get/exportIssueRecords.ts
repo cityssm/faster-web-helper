@@ -4,7 +4,7 @@ import Papa from 'papaparse'
 
 import getScannerRecords, {
   type GetScannerRecordsFilters
-} from '../../database-issue/getScannerRecords.js'
+} from '../../databaseIssue/getScannerRecords.js'
 import type { InventoryScannerRecord, WorkOrderType } from '../../types.js'
 
 interface ExportIssueRecordsOptions {

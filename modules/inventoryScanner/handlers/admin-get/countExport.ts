@@ -1,6 +1,6 @@
 import type { Request, Response } from 'express'
 
-import getInventoryBatch from '../../database-count/getInventoryBatch.js'
+import getInventoryBatch from '../../databaseCount/getInventoryBatch.js'
 import { countBatchToCSV } from '../../helpers/countExport.helpers.js'
 
 export default function handler(

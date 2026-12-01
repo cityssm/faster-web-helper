@@ -9,7 +9,7 @@ import {
 import { getConfigProperty } from '../../../../helpers/config.helpers.js'
 import { sendNtfyMessage } from '../../../../helpers/ntfy.helpers.js'
 import type { TaskWorkerMessage } from '../../../../types/tasks.types.js'
-import getScannerRecords from '../../database-issue/getScannerRecords.js'
+import getScannerRecords from '../../databaseIssue/getScannerRecords.js'
 import getSetting from '../../database/getSetting.js'
 import updateSetting from '../../database/updateSetting.js'
 import { syncScannerRecordsWithFaster } from '../../helpers/issueSync/fasterWeb.syncHelpers.js'

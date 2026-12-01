@@ -1,17 +1,16 @@
 import { extractInventoryImportErrors } from '@cityssm/faster-report-parser/advanced';
 import { FasterUnofficialAPI } from '@cityssm/faster-unofficial-api';
 import { ScheduledTask } from '@cityssm/scheduled-task';
-import { DatabaseSync } from 'node:sqlite';
 import camelcase from 'camelcase';
 import Debug from 'debug';
 import { DEBUG_NAMESPACE } from '../../../debug.config.js';
 import { getConfigProperty } from '../../../helpers/config.helpers.js';
 import { hasFasterUnofficialApi } from '../../../helpers/fasterWeb.helpers.js';
-import createSyncErrorLogRecord from '../database-issue/createSyncErrorLogRecord.js';
-import getLatestSyncErrorLog from '../database-issue/getLatestSyncErrorLog.js';
-import getScannerRecords from '../database-issue/getScannerRecords.js';
-import { updateScannerRecordSyncFields } from '../database-issue/updateScannerRecordSyncFields.js';
-import { databasePath } from '../helpers/database.helpers.js';
+import createSyncErrorLogRecord from '../databaseIssue/createSyncErrorLogRecord.js';
+import getLatestSyncErrorLog from '../databaseIssue/getLatestSyncErrorLog.js';
+import getScannerRecords from '../databaseIssue/getScannerRecords.js';
+import { updateScannerRecordSyncFields } from '../databaseIssue/updateScannerRecordSyncFields.js';
+import { getDatabaseConnection } from '../helpers/database.helpers.js';
 import { moduleName } from '../helpers/module.helpers.js';
 export const taskName = 'Download FASTER Message Log';
 export const taskUser = 'faster.w603';
@@ -22,9 +21,6 @@ async function downloadFasterMessageLog() {
         debug('Missing user configuration.');
         return;
     }
-    /*
-     * Get the message log errors from the past seven days
-     */
     const fasterApi = new FasterUnofficialAPI(fasterWebConfig.tenantOrBaseUrl, fasterWebConfig.appUserName ?? '', fasterWebConfig.appPassword ?? '');
     const today = new Date();
     const windowDate = new Date();
@@ -39,15 +35,9 @@ async function downloadFasterMessageLog() {
         debug('No IIU log errors identified in the past four months.');
         return;
     }
-    /*
-     * Get the last recorded log id
-     */
-    const database = new DatabaseSync(databasePath);
+    const database = getDatabaseConnection();
     const latestLogEntry = getLatestSyncErrorLog('faster', database);
     const lastRecordedLogId = latestLogEntry === undefined ? 0 : Number.parseInt(latestLogEntry.logId, 10);
-    /*
-     * Loop through the message log errors
-     */
     let errorsRecords = 0;
     const scannerRecordsCache = new Map();
     for (const iiuError of iiuErrors) {
@@ -66,9 +56,6 @@ async function downloadFasterMessageLog() {
             errorsRecords += 1;
         }
         else {
-            /*
-             * Get the scanner records
-             */
             let scannerRecords = scannerRecordsCache.get(iiuError.fileName);
             if (scannerRecords === undefined) {
                 scannerRecords = getScannerRecords({
@@ -78,21 +65,14 @@ async function downloadFasterMessageLog() {
                 }, {}, database);
                 scannerRecordsCache.set(iiuError.fileName, scannerRecords);
             }
-            /*
-             * Attempt to find a matching scanner record
-             */
             const matchingScannerRecord = scannerRecords.find((possibleMatch) => {
                 const itemNumber = (possibleMatch.itemNumberPrefix === ''
                     ? ''
                     : `${possibleMatch.itemNumberPrefix}-`) + possibleMatch.itemNumber;
-                return (
-                // Invoice Number - Left padded with Xs
-                iiuError.message.includes(`${possibleMatch.recordId},`) &&
+                return (iiuError.message.includes(`${possibleMatch.recordId},`) &&
                     iiuError.message.includes(`,${possibleMatch.quantity},`) &&
                     iiuError.message.includes(`,${itemNumber},`) &&
-                    // Repair ID - Includes a space ahead of it
                     iiuError.message.includes(`${possibleMatch.repairId},`) &&
-                    // Work Order Number - Last item, no following comma
                     iiuError.message.includes(`,${possibleMatch.workOrderNumber}`));
             });
             try {
@@ -135,9 +115,6 @@ const scheduledTask = new ScheduledTask(taskName, downloadFasterMessageLog, {
     startTask: true
 });
 await scheduledTask.runTask();
-/*
- * Listen for messages
- */
 process.on('message', (_message) => {
     void scheduledTask.runTask();
 });

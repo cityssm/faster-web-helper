@@ -8,7 +8,6 @@ await describe('faster-web-helper', async () => {
         if ((process.env.CYPRESS_RECORD_KEY ?? '') !== '') {
             cypressCommand += ` --tag "chrome,${process.version}" --record`;
         }
-        // eslint-disable-next-line security/detect-child-process, sonarjs/os-command
         const childProcess = exec(cypressCommand);
         childProcess.stdout?.on('data', (data) => {
             console.log(data);
@@ -22,7 +21,6 @@ await describe('faster-web-helper', async () => {
                 appProcess.kill();
             }
             catch {
-                // ignore
             }
             assert.ok(code === 0);
             done();

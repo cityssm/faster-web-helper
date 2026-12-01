@@ -10,12 +10,12 @@ export function getUsers(): FasterWebHelperSessionUser[] {
 
   const users = database
     .prepare(
-      `select userName, fasterWebUserName, emailAddress, userKeyGuid
+      /* sql */ `select userName, fasterWebUserName, emailAddress, userKeyGuid
         from Users
         where recordDelete_timeMillis is null
         order by userName`
     )
-    .all() as FasterWebHelperSessionUser[]
+    .all() as unknown as FasterWebHelperSessionUser[]
 
   for (const user of users) {
     user.settings = getUserSettings(user.userName, database)

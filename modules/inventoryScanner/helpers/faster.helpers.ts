@@ -4,9 +4,9 @@ import type {
   ItemRequestResult
 } from '@cityssm/faster-api'
 
-import getMaxWorkOrderValidationRepairId from '../database-issue/getMaxWorkOrderValidationRecordRepairId.js'
-import getUnsyncedWorkOrderNumbersAndRepairIds from '../database-issue/getUnsyncedWorkOrderNumbersAndRepairIds.js'
-import getWorkOrderValidationRepairIds from '../database-issue/getWorkOrderValidationRepairIds.js'
+import getMaxWorkOrderValidationRepairId from '../databaseIssue/getMaxWorkOrderValidationRecordRepairId.js'
+import getUnsyncedWorkOrderNumbersAndRepairIds from '../databaseIssue/getUnsyncedWorkOrderNumbersAndRepairIds.js'
+import getWorkOrderValidationRepairIds from '../databaseIssue/getWorkOrderValidationRepairIds.js'
 
 const lookAheadRepairIdCount = 100
 

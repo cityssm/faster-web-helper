@@ -18,5 +18,5 @@ export function deleteExpiredRecords(
     )
     .run(recordUpdateTimeMillis)
 
-  return changeCount.changes
+  return changeCount.changes as number
 }

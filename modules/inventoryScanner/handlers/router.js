@@ -21,26 +21,17 @@ import handler_doSyncScannerRecords from './admin-issue-post/doSyncScannerRecord
 import handler_doUpdatePendingRecord from './admin-issue-post/doUpdatePendingRecord.js';
 import handler_doRecordCountedQuantity from './scanner-count-post/doRecordCountedQuantity.js';
 export const router = Router();
-/*
- * Issue Scanner
- */
 router.get('/', handler_issueAdmin);
 router.post('/doGetItemRequestsCount', handler_doGetItemRequestsCount);
-// Pending Records
 router.post('/doGetPendingRecords', handler_doGetPendingRecords);
 router.post('/doGetRepairRecords', handler_doGetRepairRecords);
 router.post('/doUpdatePendingRecord', handler_doUpdatePendingRecord);
 router.post('/doDeletePendingRecord', handler_doDeletePendingRecord);
 router.post('/doSyncScannerRecords', handler_doSyncScannerRecords);
-// Sync Errors
 router.post('/doReturnSyncErrorRecordsToPending', handler_doReturnSyncErrorRecordsToPending);
 router.post('/doDeleteSyncErrorRecords', handler_doDeleteSyncErrorRecords);
-// Inventory View
 router.post('/doGetInventory', handler_doGetInventory);
 router.post('/doGetInventoryItemDetails', handler_doGetInventoryItemDetails);
-/*
- * Count Scanner
- */
 router.get('/count', handler_countAdmin);
 router.post('/doGetAvailableInventoryBatches', handler_goGetAvailableInventoryBatches);
 router.post('/doOpenNewInventoryBatch', handler_doOpenNewInventoryBatch);
@@ -51,7 +42,4 @@ router.post('/doCloseInventoryBatch', handler_doCloseInventoryBatch);
 router.post('/doReopenInventoryBatch', handler_reopenInventoryBatch);
 router.post('/doSyncInventoryBatch', handler_doSyncInventoryBatch);
 router.get('/count/:batchId/export', handler_countExport);
-/*
- * Export the router
- */
 export default router;
