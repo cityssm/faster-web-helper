@@ -81,7 +81,7 @@
     "cypress-axe": "^1.7.0",
     "eslint-config-cityssm": "^62.1.0",
     "nodemon": "^3.1.14",
-    "prettier-config-cityssm": "^3.0.0"
+    "prettier-config-cityssm": "^3.0.1"
   },
   "optionalDependencies": {
     "@cityssm/faster-api": "github:cityssm/node-faster-api#v1.5.0",
